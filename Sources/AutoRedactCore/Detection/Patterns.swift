@@ -11,6 +11,9 @@ enum Patterns {
     /// Lowercase particles inside a name: "van der", "de la", "von".
     static let nameParticle = #"(?:(?:de la|de los|de las|van der|van den|van de|von der|von|van|den|ter|ten|del|della|dello|di|da|du|de|le|la)\s+)"#
 
+    /// A single word that may stand between the words of a name: a particle or an initial ("de", "A.").
+    static let particleOrInitial = #"(?:\p{Lu}\.?|de|la|los|las|van|der|den|von|ter|ten|del|della|dello|di|da|du|le)"#
+
     /// Initials in front of a surname: "J." or "J.P.".
     static let initials = #"(?:\p{Lu}\.\s?){1,3}"#
 

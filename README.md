@@ -19,6 +19,8 @@ The documents shown here are synthetic test data.
 ## Features
 
 - **Automatic detection** of names, postal addresses, IBANs and other bank details, phone numbers, e-mail addresses, and labelled numbers such as customer, contract, meter, invoice or tax numbers.
+- **QR codes, barcodes and faces**: payment codes repeat the name and IBAN in machine-readable form, and ID cards carry a photo. Both are found with the on-device image models built into macOS and iOS.
+- **Uses Apple Intelligence where it is available**: on devices with Apple's on-device language model (macOS 26 or iOS 26 and later), the model reads the lines that could contain a name and finds people the rules miss, such as board members in a letter footer. It runs on the device like everything else, adds a second or two per page, and detection works without it on other devices.
 - **Works on scans and photos**: text is read with the on-device OCR built into macOS and iOS, so image files and image-only PDFs work like digital PDFs.
 - **Scan with the iPhone or iPad camera**: capture one or more pages, or pick photos and files, and get a single redacted PDF to share with any app.
 - **Review before export**: every finding is listed and marked on the page. Click a marker to keep that text visible, or drag on the page to add your own redaction.
@@ -30,7 +32,7 @@ The documents shown here are synthetic test data.
 ## Limitations
 
 - Detection is rule-based and will miss things or redact too much now and then. **Always review the result before you share a document.**
-- Signatures, handwriting, logos and photos are not detected. Add a manual redaction for those.
+- Signatures, handwriting and logos are not detected. Add a manual redaction for those.
 - Because pages are exported as images, text in the redacted PDF can no longer be selected or searched.
 - Documents in other languages than German, English, French, Spanish, Italian and Dutch are not covered yet.
 
@@ -112,13 +114,13 @@ Keep in mind:
 - **Give Claude the path, not the file.** A file that you attach to the chat, drag into it or reference with `@` is sent to Claude as it is, before any tool can run.
 - The tool description tells Claude not to read the original. That is an instruction, not a technical barrier.
 - Detection is automatic and can miss things. Check the redacted PDF before you share it with other people.
-- The command-line tool prints only counts by default. `--verbose` also prints the redacted values.
+- The command-line tool prints only counts by default. `--verbose` also prints the redacted values, and `--no-model` turns the on-device language model off.
 
 ## How it works
 
 1. **Load**: every PDF page or image is rendered to a bitmap (`DocumentLoader`).
 2. **Read**: Apple's Vision framework recognizes the text and the position of every word (`TextRecognizer`).
-3. **Detect**: a chain of small detectors decides what is sensitive (`Detector`). They take their labels, formats and word lists from one vocabulary per language. A name found once is redacted everywhere in the document.
+3. **Detect**: a chain of small detectors decides what is sensitive (`Detector`). They take their labels, formats and word lists from one vocabulary per language. A name found once is redacted everywhere in the document. Where the system has an on-device language model, it suggests further names (`NameModel`). Vision also looks at the page itself for QR codes, barcodes and faces (`VisualDetector`).
 4. **Export**: the selected areas are painted black on the bitmap, and the pages are written to a new PDF (`Exporter`).
 
 The repository is laid out like this:

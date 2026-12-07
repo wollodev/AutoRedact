@@ -1,6 +1,6 @@
 /// Redacts a name everywhere once it has been found somewhere, across all pages:
 /// "Herr Bergmann" in the letter text after "Maximilian Bergmann" in the address block.
-/// Only names found by a rule count; guesses of the language model are not repeated.
+/// Only names found by a rule count; guesses of a language model are not repeated.
 struct RepeatedNameDetector {
     let lexicon: Lexicon
     /// Shorter words are too likely to be ordinary words.

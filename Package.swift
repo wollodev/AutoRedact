@@ -15,6 +15,7 @@ let package = Package(
         .executableTarget(name: "autoredact-cli", dependencies: ["AutoRedactCore"]),
         // Local MCP server, so AI assistants can redact a document before reading it.
         .executableTarget(name: "autoredact-mcp", dependencies: ["AutoRedactCore"]),
-        .testTarget(name: "AutoRedactCoreTests", dependencies: ["AutoRedactCore"]),
+        // The labelled sample documents in Corpus/ measure how well the detector works.
+        .testTarget(name: "AutoRedactCoreTests", dependencies: ["AutoRedactCore"], resources: [.copy("Corpus")]),
     ]
 )

@@ -1,0 +1,49 @@
+# Council tax bill (UK)
+Northfield Borough Council | Revenues and Benefits
+{address?:Civic Centre, 2 Market Square}, {address?:Northfield NF1 4AB}
+Ms {name:Priya Raman}
+{address:Flat 6, 27 Canal Street}
+{address:Northfield NF3 8QT}
+Account reference: {id:7104 5582 31} | Date of issue: 9 March 2026
+Council Tax Bill 2026/27
+Property band: C | Annual charge £1,842.16
+Single person discount 25% | -£460.54
+Amount payable | £1,381.62
+Payable in 10 instalments of £138.16 starting 1 April 2026
+Your Direct Debit will be collected from sort code {bank:40-11-62} account {bank:31926819}
+If you have moved, tell us on {contact?:0161 496 0321} or {contact?:counciltax@northfield.example}
+All payments are due on the first working day of the month.
+
+# Medical statement (US)
+Lakeside Family Clinic | Patient Statement
+{address?:4410 Harbor View Drive}, {address?:Madison, WI 53703} | Phone {contact?:(608) 555-0142}
+Patient: {name:Daniel Okafor} | Date of birth: {id:04/18/1985}
+{address:1289 Willow Creek Lane, Apt 4B}
+{address:Madison, WI 53711}
+Patient ID: {id:MRN-00482917} | Statement date: 02/03/2026
+Insurance: Great Lakes Health Plan | Member ID {id:GLH882047113}
+Date | Description | Charge | Insurance paid | You owe
+01/14/2026 | Office visit, established patient | $185.00 | $148.00 | $37.00
+01/14/2026 | Lipid panel | $64.00 | $51.20 | $12.80
+Total due by 03/05/2026 | $49.80
+Provider: {name?:Dr. Hannah Lindqvist}, MD
+Questions about this bill? Email {contact?:billing@lakesidefamily.example}
+We will contact you at {contact:(608) 555-0177} or {contact:daniel.okafor@example.com}
+SSN on file: {id:521-44-9087}
+
+# Payslip (UK)
+Brightwater Logistics Ltd | Payslip
+Employee: {name:Thomas Whitfield} | Employee No: {id:004417}
+NI Number: {id:QQ 12 34 56 C} | Tax code: {id?:1257L}
+Pay date: 28 November 2025 | Period: 08
+Description | Units | Rate | Amount
+Basic pay | 160.00 | 16.50 | 2,640.00
+Overtime | 12.00 | 24.75 | 297.00
+Gross pay | 2,937.00
+PAYE tax | 352.40
+National Insurance | 191.76
+Pension | 146.85
+Net pay | 2,245.99
+Paid by BACS to {bank:20-45-77} {bank:55779911}
+Home address: {address:8 Orchard Close}, {address:Leeds LS6 2AB}
+Year to date gross 23,496.00 | Year to date tax 2,819.20

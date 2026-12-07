@@ -13,9 +13,10 @@ extension Vocabulary {
             #"Nombre(?:\sy\sapellidos)?"#, "Apellidos", #"Titular(?:\sde\sla\scuenta|\sdel\scontrato)?"#,
             #"Inquilin[oa]"#, #"Arrendatari[oa]"#, #"Arrendador(?:a)?"#, #"Propietari[oa]"#, #"Destinatari[oa]"#,
             #"Beneficiari[oa]"#, "Contacto", #"Administrador(?:a)?"#, #"Asegurad[oa]"#, "Tomador", "Interesado",
+            #"Trabajador(?:a)?"#, #"Emplead[oa]"#, "Paciente",
         ],
         phoneLabels: [#"Tel[ée]fono"#, #"Tfno"#, #"Tlf"#, #"M[óo]vil"#, #"Tel[ée]f"#],
-        birthLabels: [#"fecha\sde\snacimiento"#, #"nacid[oa]\sel"#],
+        birthLabels: [#"fecha\sde\snacimiento(?:\s(?:de\sla|del)\s\p{L}+)?"#, #"nacid[oa](?:\sen\s\p{Lu}[\p{L}'’\- ]{1,30}?)?\sel"#],
         titles: [#"Sr\b\.?"#, #"Sra\b\.?"#, #"Srta\b\.?"#, "Señor", "Señora", "Señorita", "Don", "Doña", #"D\."#, #"Dña\b\.?"#, "Dª"],
         greetings: ["Estimado", "Estimada", "Estimados", "Estimadas", "Querido", "Querida", "Hola", "Apreciado", "Apreciada"],
         nameConnectors: ["y"],
@@ -51,7 +52,7 @@ extension Vocabulary {
     /// What a number belongs to, in labels such as "N.º de cliente" or "Número de contrato".
     private static let spanishNumberSubjects = [
         "cliente", "contrato", "cuenta", "factura", #"p[óo]liza"#, "expediente", "suministro", "contador", "abonado",
-        "socio", #"afiliaci[óo]n"#, "pedido", #"identificaci[óo]n"#, #"inquilin[oa]"#, "referencia", "catastral",
+        "socio", #"afiliaci[óo]n(?:\s(?:a\sla\s)?Seguridad\sSocial)?"#, "pedido", #"identificaci[óo]n"#, #"inquilin[oa]"#, "referencia", "catastral",
         #"seguridad\ssocial"#, "serie", "colegiado", "usuario", "mandato", "recibo", "finca", "vivienda",
     ]
 
@@ -60,5 +61,5 @@ extension Vocabulary {
 
     /// The floor and door after a house number: ", 3º B", ", 2ª izq.", ", esc. A, puerta 4".
     private static let spanishFloorAndDoor =
-        #"(?:,?\s*\d{1,2}\s?[ºª°]\s?(?:[A-Za-z]\b|(?i:izq|izda|dcha|der|ext|int)\b\.?)?)?(?:,?\s*(?i:piso|planta|puerta|esc\.?|escalera|bajo|ático|bloque|portal)\s?\w{1,3}\b)*"#
+        #"(?:,?\s*\d{1,2}\s?[ºª°]\s?(?:[A-Za-z]\b|(?i:izquierda|izq|izda|derecha|dcha|der|centro|ext|int)\b\.?)?)?(?:,?\s*(?i:piso|planta|puerta|esc\.?|escalera|bajo|ático|bloque|portal)\s?\w{1,3}\b)*"#
 }

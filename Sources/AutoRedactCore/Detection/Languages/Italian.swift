@@ -13,9 +13,10 @@ extension Vocabulary {
             #"Nome(?:\se\scognome)?"#, "Cognome", "Intestatario", #"Inquilin[oa]"#, #"Condutt(?:ore|rice)"#,
             #"Locat(?:ore|rice)"#, #"Proprietari[oa]"#, "Destinatario", "Beneficiario", "Referente",
             #"Amministra(?:tore|trice)"#, #"Assicurat[oa]"#, "Contraente", "Condomino",
+            "Dipendente", #"Lavora(?:tore|trice)"#, "Paziente",
         ],
         phoneLabels: ["Telefono", #"Cellulare"#, #"Cell"#, "Recapito"],
-        birthLabels: [#"data\sdi\snascita"#, #"nat[oa]\sil"#],
+        birthLabels: [#"data\sdi\snascita"#, #"nat[oa](?:\sa\s\p{Lu}[\p{L}'’\- ]{1,30}?)?\sil"#],
         titles: [
             #"Sig\.ra"#, #"Sig\.na"#, #"Sigg\."#, #"Sig\."#, "Signora", "Signorina", "Signor",
             #"Dott\.ssa"#, #"Dott\."#, #"Avv\."#, #"Geom\."#, #"Rag\."#, #"Prof\.ssa"#,

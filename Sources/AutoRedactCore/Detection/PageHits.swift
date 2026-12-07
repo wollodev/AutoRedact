@@ -5,7 +5,7 @@ struct Hit {
     var range: Range<String.Index>
     let category: RedactionCategory
     /// Whether the hit is certain enough to be searched for in the rest of the document.
-    /// A guess by the language model is not: repeating it would multiply its mistakes.
+    /// A guess by a language model is not: repeating it would multiply its mistakes.
     var isConfirmed = true
 }
 

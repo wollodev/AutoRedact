@@ -1,0 +1,27 @@
+# Mobilfunkrechnung (DE)
+Telnova Deutschland GmbH · {address?:Postfach 10 20 30} · {address?:40001 Düsseldorf}
+Frau Dr. {name:Miriam Schönfeld}
+{address:Am Mühlenbach 12b}
+{address:48143 Münster}
+Ihre Rechnung vom 05.02.2026 | Kundenkonto: {id:1.4477.20931}
+Rufnummer: {contact:0151 23456789} | Rechnungsnr.: {id?:9004471182}
+Tarif Allnet Flat M | 01.01.2026 – 31.01.2026 | 24,99 €
+Datenoption 10 GB | 5,00 €
+Verbindungen ins Ausland | 12 Min. | 3,48 €
+Rechnungsbetrag | 33,47 €
+Der Betrag wird per SEPA-Lastschrift eingezogen. Mandatsreferenz: {id:TN-000447712}
+IBAN: {bank:DE02 5001 0517 0137 0750 30} | Gläubiger-ID: {id?:DE98ZZZ09999999999}
+Mein Telnova: Verwalten Sie Ihren Vertrag online unter www.telnova.example
+
+# Mietvertrag, Auszug (DE)
+Mietvertrag über Wohnraum
+zwischen {name:Gerhard und Ilse Brandt}, {address:Lindenallee 4}, {address:01099 Dresden} – Vermieter –
+und Herrn {name:Tobias Krüger}, geboren am {id:11.07.1994}, derzeit wohnhaft {address:Hechtstraße 27}, {address:01097 Dresden} – Mieter –
+§ 1 Mietsache
+Vermietet wird die Wohnung im 2. Obergeschoss links, {address:Königsbrücker Straße 55}, {address:01099 Dresden}, 3 Zimmer, 74 m².
+§ 2 Miete
+Die Grundmiete beträgt monatlich 820,00 €. Die Vorauszahlung auf die Betriebskosten beträgt 180,00 €.
+Die Miete ist auf das Konto {bank:DE02 3002 0900 0106 5310 65} bei der Targobank zu zahlen.
+§ 3 Kaution
+Der Mieter leistet eine Kaution in Höhe von 2.460,00 €.
+Dresden, den 01.09.2025

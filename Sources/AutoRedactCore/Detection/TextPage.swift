@@ -3,6 +3,8 @@ import CoreGraphics
 /// One page of recognized text, plus the layout questions detectors ask about it.
 struct TextPage {
     let lines: [TextLine]
+    /// The names of people that the system's language model found on this page, or nil if it was not asked.
+    var suggestedNames: [String]?
 
     enum Direction { case right, below, above }
 

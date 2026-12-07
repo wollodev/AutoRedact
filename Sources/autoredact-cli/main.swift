@@ -3,13 +3,15 @@ import Foundation
 
 var args = Array(CommandLine.arguments.dropFirst())
 let verbose = args.contains("--verbose")
-args.removeAll { $0 == "--verbose" }
+let useLanguageModel = !args.contains("--no-model")
+args.removeAll { $0 == "--verbose" || $0 == "--no-model" }
 guard let first = args.first else {
     print("""
-    Usage: autoredact-cli [--verbose] <input.pdf|image> [output.pdf]
+    Usage: autoredact-cli [--verbose] [--no-model] <input.pdf|image> [output.pdf]
 
     Writes a redacted PDF and prints how much was redacted.
       --verbose   Also print the redacted values (sensitive!).
+      --no-model  Do not ask the system's on-device language model for names.
     """)
     exit(64)
 }
@@ -19,7 +21,7 @@ let output = args.count >= 2
     : input.deletingPathExtension().appendingPathExtension("redacted.pdf")
 
 do {
-    let document = try Pipeline.process(url: input)
+    let document = try await Pipeline.process(url: input, useLanguageModel: useLanguageModel)
     if verbose {
         for finding in document.findings {
             let category = finding.category.rawValue.padding(toLength: 8, withPad: " ", startingAt: 0)

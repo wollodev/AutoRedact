@@ -1,0 +1,25 @@
+# Relevé de compte
+Banque du Littoral | Relevé de compte n° 02
+Mme {name:Nathalie Girard}
+{address:8 bis rue Victor Hugo}
+{address:33000 Bordeaux}
+Titulaire du compte : {name:Nathalie Girard} | Numéro de compte : {bank:00012345678}
+IBAN : {bank:FR76 3000 6000 0112 3456 7890 189} | BIC : {bank:AGRIFRPP}
+Période du 01/01/2026 au 31/01/2026
+Date | Libellé | Débit | Crédit
+03/01 | Prélèvement Lumière du Sud | 124,18 |
+05/01 | Carte Monoprix Bordeaux | 56,30 |
+28/01 | Virement salaire Atelier Vasseur | | 1 904,76
+Solde au 31/01/2026 | 2 318,44
+Votre conseiller : {name?:Hugo Lemaire}, {contact?:05 56 00 12 34}
+
+# Attestation d'assurance
+Mutuelle des Alpes | Attestation d'assurance habitation
+Nous certifions que Monsieur {name:Karim Benali}, né le {id:02/11/1987},
+demeurant {address:15 chemin des Vignes}, {address:38000 Grenoble},
+est assuré au titre du contrat n° {id:HAB-4471-2290} depuis le 01/09/2022.
+Garanties : incendie, dégât des eaux, responsabilité civile
+Cotisation annuelle | 186,40 €
+Fait à Grenoble, le 6 janvier 2026
+Pour toute question : {contact?:04 76 00 22 33}
+Numéro d'adhérent : {id:778 201 445}

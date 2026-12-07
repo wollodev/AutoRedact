@@ -1,0 +1,23 @@
+# Bankafschrift
+Zuiderbank N.V. | Rekeningafschrift
+Mevrouw {name:Lotte Visser}
+{address:Oudegracht 112 bis}
+{address:3511 AW Utrecht}
+Rekeningnummer: {bank:NL02 ABNA 0123 4567 89} | BIC: {bank:ABNANL2A}
+Periode: 1 januari 2026 t/m 31 januari 2026
+Datum | Omschrijving | Af | Bij
+02-01 | Incasso Noordzee Energie | 145,00 |
+09-01 | Betaalautomaat Albert Heijn 1482 | 38,75 |
+24-01 | Salaris Bakkerij Jansen | | 2.119,88
+Eindsaldo | 2.845,13 €
+Kaart kwijt? Bel {contact?:088 226 26 26}
+
+# Huurovereenkomst (uittreksel)
+Huurovereenkomst woonruimte
+Verhuurder: {name:Willem Hendriks}, wonende te {address:Parklaan 8}, {address:6211 JK Maastricht}
+Huurder: {name:Yara El Amrani}, geboren op {id:30-06-1995}, BSN {id:987654321}
+Het gehuurde: {address:Brusselsestraat 77-B}, {address:6211 PC Maastricht}
+De huurprijs bedraagt € 975,00 per maand, te voldoen op rekening {bank:NL20 INGB 0001 2345 67} t.n.v. {name:W. Hendriks}
+Waarborgsom: € 1.950,00
+Telefoon huurder: {contact:06-23456789}
+Maastricht, 15 januari 2026

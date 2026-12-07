@@ -40,7 +40,8 @@ The detectors, in the order they run:
 | `ShortPostcodeDetector` | Four-digit postcodes, only in an address context |
 | `NamePhraseDetector` | Names after a title, a letter opening or a label |
 | `AddressBlockNameDetector` | The name line of an address block |
-| `LanguageModelNameDetector` | Names known to the on-device language model |
+| `SuggestedNameDetector` | Full names suggested by the system's on-device language model (`NameModel`), where it is available |
+| `NameTaggerDetector` | Full names known to the system's small name tagger; the fallback without the language model |
 | `RepeatedNameDetector` | Every further occurrence of a name that was found once |
 
 ## Improving detection
@@ -51,6 +52,31 @@ The detectors, in the order they run:
 - **A new kind of reasoning is needed**: add a detector in `Detectors/` and list it in `Detector.swift`.
 
 Patterns are written as raw strings (`#"..."#`), so backslashes appear exactly as in any regex reference.
+
+## Measuring detection
+
+`Tests/AutoRedactCoreTests/Corpus/` holds invented sample documents in every supported language. In them, everything sensitive is marked:
+
+```
+Herrn {name:Jonas Wiedemann}
+Kundennummer: {id:300 4471 882} | Rechnungsdatum: 14.01.2026
+Fragen? Rufen Sie an: {contact?:0800 555 0199}
+```
+
+- `{category:text}` must be redacted. The categories are `name`, `address`, `bank`, `contact` and `id`.
+- `{category?:text}` may be redacted but need not be, such as the sender's own phone number.
+- ` | ` separates the cells of one row, as in a table or a form.
+- A line starting with `#` begins a new document. The file name starts with the language code.
+
+Run the measurement with:
+
+```bash
+swift test --filter CorpusTests
+```
+
+It prints how much of the sensitive text was found and how much of the redacted text needed redacting, per language and category, followed by every miss and every needless redaction. The test fails when the totals drop below the limits in `CorpusTests.swift`.
+
+When you write new sample documents, measure first and fix rules afterwards: the score on documents the rules have never seen is the honest one. A language model is a good tool for drafting such documents, as long as every name, number and address in them is made up.
 
 ## Adding a language
 

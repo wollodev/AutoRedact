@@ -5,7 +5,7 @@ import Foundation
 // It lets an AI assistant redact a document on this Mac *before* looking at it: the assistant passes
 // file paths and gets back only the redacted result, never the original content.
 
-let serverVersion = "0.3.1"
+let serverVersion = "0.4.0"
 let defaultProtocolVersion = "2025-06-18"
 let maxPageImages = 10
 
@@ -88,7 +88,7 @@ func uniqueURL(_ url: URL) -> URL {
     return candidate
 }
 
-func redactDocument(_ arguments: [String: Any]) throws -> [[String: Any]] {
+func redactDocument(_ arguments: [String: Any]) async throws -> [[String: Any]] {
     var paths = arguments["paths"] as? [String] ?? []
     if let single = arguments["path"] as? String { paths.append(single) }
     guard !paths.isEmpty else { throw ToolError(message: "Missing argument: paths") }
@@ -105,7 +105,7 @@ func redactDocument(_ arguments: [String: Any]) throws -> [[String: Any]] {
         output = uniqueURL(inputs[0].deletingPathExtension().appendingPathExtension("redacted.pdf"))
     }
 
-    let document = try Pipeline.process(inputs: inputs.map(DocumentInput.file))
+    let document = try await Pipeline.process(inputs: inputs.map(DocumentInput.file))
     try Exporter.exportPDF(document, to: output)
 
     // Only counts are reported. The redacted values themselves never leave this process.
@@ -166,7 +166,8 @@ while let line = readLine(strippingNewline: true) {
             continue
         }
         do {
-            respond(id, result: ["content": try redactDocument(params["arguments"] as? [String: Any] ?? [:]), "isError": false])
+            let content = try await redactDocument(params["arguments"] as? [String: Any] ?? [:])
+            respond(id, result: ["content": content, "isError": false])
         } catch {
             respond(id, result: ["content": [["type": "text", "text": "Redaction failed: \(error.localizedDescription)"]], "isError": true])
         }

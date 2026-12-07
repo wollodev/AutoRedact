@@ -23,7 +23,7 @@ struct PatternRule {
 /// Label lists hold regular-expression fragments and are matched case-insensitively.
 /// To support another language, add a file in `Languages/` and list it in `Vocabulary.all`.
 struct Vocabulary {
-    /// The language of the on-device name model, if it has one for this language.
+    /// The language of the system's name tagger, if it has one for this language.
     var language: NLLanguage?
     /// The language code for text recognition, such as "de-DE".
     var ocrLanguage: String?

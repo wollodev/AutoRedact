@@ -1,0 +1,49 @@
+# Facture d'électricité
+Lumière du Sud SA | Service clients {contact?:09 69 39 00 00}
+{address?:12 avenue de la République}, {address?:13001 Marseille}
+{name?:M.} {name:Julien Marchand}
+{address:27 rue des Lilas}
+{address:69003 Lyon}
+Référence client : {id:6 012 345 678} | Facture n° {id?:F2026-0098812}
+Date de la facture : 12/02/2026
+Point de livraison : {id:19 245 730 912 844}
+Votre facture d'électricité du 01/12/2025 au 31/01/2026
+Abonnement | 2 mois | 25,48 €
+Consommation heures pleines | 612 kWh | 128,89 €
+Consommation heures creuses | 344 kWh | 55,21 €
+Total TTC | 248,37 €
+Montant prélevé le 27/02/2026 sur le compte {bank:FR76 3000 6000 0112 3456 7890 189}
+Tous les prix sont indiqués toutes taxes comprises.
+Une question ? Contactez {contact?:serviceclient@lumieredusud.example}
+
+# Bulletin de paie
+Bulletin de paie | Période du 01/10/2025 au 31/10/2025
+Employeur : Atelier Vasseur SARL, {address?:8 rue du Port}, {address?:44000 Nantes}
+SIRET {id?:812 345 678 00027}
+Salariée : Mme {name:Camille Durand}
+{address:14 allée des Tilleuls}, {address:44300 Nantes}
+N° de sécurité sociale : {id:2 91 07 44 109 216 43} | Matricule : {id:000317}
+Emploi : Comptable | Date d'entrée : 02/05/2018
+Salaire de base | 151,67 h | 2 480,00
+Prime d'ancienneté | 74,40
+Salaire brut | 2 554,40
+Cotisations salariales | 561,97
+Net à payer avant impôt | 1 992,43
+Impôt sur le revenu prélevé à la source | 87,67
+Net payé par virement | 1 904,76
+IBAN : {bank:FR14 2004 1010 0505 0001 3M02 606} | BIC : {bank:PSSTFRPPLIL}
+
+# Avis d'échéance de loyer
+Agence Immobilière du Parc | {address?:5 place Bellecour}, {address?:69002 Lyon}
+Tél. : {contact?:04 72 00 11 22}
+Locataire : Madame {name:Élodie Fontaine}
+Logement : {address:3 impasse des Cerisiers, appartement 12}, {address:69100 Villeurbanne}
+Avis d'échéance | Mars 2026
+Chère Madame {name:Fontaine},
+Loyer hors charges | 780,00 €
+Provision pour charges | 95,00 €
+Total à régler avant le 05/03/2026 | 875,00 €
+Numéro de dossier : {id:LOC-2023-00456}
+Vous pouvez nous joindre au {contact:06 12 34 56 78} si ce numéro est toujours le vôtre.
+Courriel enregistré : {contact:elodie.fontaine@example.fr}
+Paiement par virement sur le compte {bank?:FR76 3000 6000 0112 3456 7890 189}

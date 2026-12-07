@@ -3,7 +3,7 @@ import Foundation
 
 /// What kind of sensitive information a finding covers.
 public enum RedactionCategory: String, CaseIterable, Sendable {
-    case name, address, bank, contact, id, manual
+    case name, address, bank, contact, id, code, face, manual
 
     /// Localized display name. Translations live in the app bundle; the fallback is English.
     public var title: String {
@@ -13,6 +13,8 @@ public enum RedactionCategory: String, CaseIterable, Sendable {
         case .bank: return NSLocalizedString("Bank details", tableName: "Core", comment: "Redaction category")
         case .contact: return NSLocalizedString("Contact", tableName: "Core", comment: "Redaction category")
         case .id: return NSLocalizedString("Numbers & IDs", tableName: "Core", comment: "Redaction category")
+        case .code: return NSLocalizedString("QR & barcodes", tableName: "Core", comment: "Redaction category")
+        case .face: return NSLocalizedString("Faces", tableName: "Core", comment: "Redaction category")
         case .manual: return NSLocalizedString("Manual", tableName: "Core", comment: "Redaction category")
         }
     }

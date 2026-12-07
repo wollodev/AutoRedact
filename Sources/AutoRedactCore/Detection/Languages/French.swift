@@ -6,16 +6,18 @@ extension Vocabulary {
         numberLabels: [
             // "N° client", "Numéro de contrat", "Référence client", "Code abonné"
             #"(?:N[°ºo]\.?|Num[ée]ro|R[ée]f(?:[ée]rence)?\.?|Code|Identifiant)\s*(?:de\sla\s|de\s|du\s|d['’]\s?)?"# + Regex.anyOf(frenchNumberSubjects),
-            "SIRET", "SIREN", "RUM", "ICS", "Matricule", "Identifiant", #"Num[ée]ro\sfiscal"#,
+            // "contrat n° HAB-4471", "dossier numéro 12"
+            Regex.anyOf(frenchNumberSubjects) + #"\s(?:n[°ºo]\.?|num[ée]ro)(?!\p{L})"#,
+            "SIRET", "SIREN", "RUM", "ICS", "Matricule", #"Point\sde\slivraison"#, "PDL", "PCE", "Identifiant", #"Num[ée]ro\sfiscal"#,
             #"Votre\sr[ée]f[ée]rence"#, #"Notre\sr[ée]f[ée]rence"#, #"R[ée]f(?:[ée]rences?)?\.?(?=\s*:)"#,
         ],
         nameLabels: [
             #"Nom(?:\set\spr[ée]nom)?"#, #"Pr[ée]nom"#, "Locataire", "Bailleur", #"Propri[ée]taire"#,
             #"Titulaire(?:\sdu\scompte|\sdu\scontrat)?"#, "Destinataire", #"B[ée]n[ée]ficiaire"#, "Interlocuteur",
-            "Gestionnaire", #"Assur[ée]e?"#, "Souscripteur", "Syndic", #"Occupant"#,
+            "Gestionnaire", #"Salari[ée]e?"#, #"Employ[ée]e?"#, #"Patiente?"#, #"Assur[ée]e?"#, "Souscripteur", "Syndic", #"Occupant"#,
         ],
         phoneLabels: [#"T[ée]l[ée]phone"#, #"T[ée]l"#, "Portable", "Mobile", #"T[ée]l[ée]copie"#],
-        birthLabels: [#"n[ée]e?\sle"#, #"date\sde\snaissance"#],
+        birthLabels: [#"n[ée]e?(?:\sà\s\p{Lu}[\p{L}'’\- ]{1,30}?)?\sle"#, #"date\sde\snaissance"#],
         titles: ["Monsieur", "Madame", "Mademoiselle", #"M\."#, #"Mme\b\.?"#, #"Mlle\b\.?"#, "MM\\."],
         greetings: ["Cher", "Chère", "Chers", "Chères", "Bonjour"],
         nameConnectors: ["et"],
@@ -27,11 +29,12 @@ extension Vocabulary {
             // Social security number (NIR): 1 85 05 78 006 084 36
             PatternRule(.id, #"(?<!\d)[12] \d{2} \d{2} \d{2} \d{3} \d{3}(?: \d{2})?(?!\d)"#),
             // Street: "12 rue de la Paix", "3 bis, avenue des Champs-Élysées"
-            PatternRule(.address, #"(?<![\d.,])\d{1,4}(?:\s?(?:bis|ter|quater|[A-Za-z])\b)?,?\s+\#(frenchStreetType)\s+\#(Patterns.romanceStreetName)"#),
+            PatternRule(.address, #"(?<![\d.,])\d{1,4}(?:\s?(?:bis|ter|quater|[A-Za-z])\b)?,?\s+\#(frenchStreetType)\s+\#(Patterns.romanceStreetName)\#(frenchFlat)"#),
             // Post box: BP 123, CS 40001
             PatternRule(.address, #"\b(?:BP|CS|B\.P\.)\s?\d{2,6}\b"#),
         ],
         stopWords: [
+            "Mme", "Mlle", "MM",
             "Monsieur", "Madame", "Mademoiselle", "Messieurs", "Mesdames", "Cher", "Chère", "Chers", "Bonjour", "Client",
             "Cliente", "Locataire", "Locataires", "Propriétaire", "Bailleur", "Copropriétaire", "Facture", "Relevé", "Décompte",
             "Charges", "Loyer", "Montant", "Solde", "Acompte", "Acomptes", "Provision", "Provisions", "Régularisation",
@@ -54,6 +57,10 @@ extension Vocabulary {
         "commande", "mandat", "immatriculation", "contribuable", #"r[ée]f[ée]rence"#, "logement", "usager", "quittance",
         "avis", #"s[ée]rie"#, #"point\sde\slivraison"#, "PDL", "PCE", "RUM", "ICS", #"soci[ée]taire"#, "membre",
     ]
+
+    /// The flat after a street: ", appartement 12", ", bât. B, 3e étage".
+    private static let frenchFlat =
+        #"(?:,?\s*(?:(?i:appartement|appt?\.?|bâtiment|bât\.?|escalier|esc\.|porte)\s?\w{1,4}\b|\d{1,2}\s?(?:er|e|ème)\sétage))*"#
 
     private static let frenchStreetType =
         #"(?i:rue|avenue|av\.|boulevard|bd\.?|place|chemin|allée|impasse|quai|cours|route|square|passage|voie|faubourg|sentier|résidence|lotissement)"#

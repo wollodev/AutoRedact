@@ -1,0 +1,44 @@
+# Energierekening
+Noordzee Energie B.V. | Klantenservice {contact?:088 123 45 67}
+{address?:Stationsplein 9}, {address?:3511 ED Utrecht}
+De heer {name:Sander van Dijk}
+{address:Kerkstraat 14}
+{address:3581 RD Utrecht}
+Klantnummer: {id:104478213} | Factuurnummer: {id?:2026-00045187}
+Factuurdatum: 10 februari 2026
+EAN-code aansluiting: {id:871687140012345678}
+Jaarafrekening elektriciteit en gas 2025
+Leveringskosten stroom | 2.310 kWh | 577,50 €
+Leveringskosten gas | 980 m³ | 1.127,00 €
+Vaste kosten | 12 maanden | 143,88 €
+Reeds betaalde termijnen | 1.740,00 €
+Nog te betalen | 108,38 €
+Wij schrijven het bedrag af van rekening {bank:NL91 ABNA 0417 1643 00}
+Alle bedragen zijn inclusief btw.
+
+# Loonstrook
+Loonstrook | Periode 11, november 2025
+Werkgever: Bakkerij Jansen B.V., {address?:Marktstraat 2}, {address?:5611 EB Eindhoven}
+Werknemer: {name:Fleur de Vries} | Personeelsnummer: {id:0458}
+Adres: {address:Lindelaan 37}, {address:5644 KK Eindhoven}
+Geboortedatum: {id:09-08-1992} | BSN: {id:123456782}
+Datum in dienst: 01-04-2020 | Functie: Verkoopmedewerker
+Brutoloon | 2.640,00
+Vakantiegeld reservering | 211,20
+Loonheffing | 388,12
+Pensioenpremie | 132,00
+Nettoloon | 2.119,88
+Uitbetaald op {bank:NL20 INGB 0001 2345 67}
+
+# Brief van de huisarts
+Huisartsenpraktijk De Linde | {address?:Dorpsstraat 21}, {address?:2311 AB Leiden}
+Telefoon {contact?:071 512 34 56}
+Betreft: mevrouw {name:Anouk Bakker}, geboren {id:14-03-1984}
+Adres: {address:Hooigracht 55}, {address:2312 KM Leiden}
+Verzekerdenummer: {id:VGZ-55120987}
+Geachte collega,
+Mevrouw {name:Bakker} bezocht op 3 december 2025 het spreekuur wegens aanhoudende hoofdpijn.
+Bloeddruk 128/82, verder geen afwijkingen.
+Advies: controle over zes weken.
+Zij is bereikbaar op {contact:06 12345678} of via {contact:anouk.bakker@example.nl}
+Met vriendelijke groet, {name?:dr. Pieter Smit}, huisarts

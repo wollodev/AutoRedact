@@ -1,0 +1,23 @@
+# Extracto bancario
+Banco del Sur | Extracto de cuenta
+Titular: {name:Javier Moreno Castillo}
+{address:Plaza de España 4, 2º A}
+{address:41013 Sevilla}
+IBAN: {bank:ES91 2100 0418 4502 0005 1332} | BIC: {bank:CAIXESBBXXX}
+Periodo: del 01/02/2026 al 28/02/2026
+Fecha | Concepto | Importe | Saldo
+02/02 | Recibo Energía Levante | -80,30 | 1.912,44
+10/02 | Compra Mercadona | -64,12 | 1.848,32
+27/02 | Nómina Talleres Navarro | 1.404,18 | 3.252,50
+Saldo final | 3.252,50 €
+Atención al cliente: {contact?:900 200 300}
+
+# Contrato de alquiler (extracto)
+Contrato de arrendamiento de vivienda
+De una parte, Doña {name:Carmen Vega Prieto}, con DNI {id:51234567R}, como arrendadora.
+De otra parte, Don {name:Sergio Navarro Rubio}, con DNI {id:07654321H}, como arrendatario.
+La vivienda está situada en {address:Calle de Alcalá 210, 4º D}, {address:28028 Madrid}.
+La renta mensual es de 1.150,00 euros, pagaderos en la cuenta {bank:ES79 2100 0813 6101 2345 6789}.
+La fianza asciende a 2.300,00 euros.
+Teléfono del arrendatario: {contact:654 321 987}
+En Madrid, a 1 de marzo de 2026

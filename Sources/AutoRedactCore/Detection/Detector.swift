@@ -6,6 +6,7 @@ import Foundation
 /// The detector itself knows nothing about languages or formats. It runs a list of small detectors
 /// (see `Detectors/`) that take their words and patterns from the vocabularies in `Languages/`.
 public struct Detector {
+    private let lexicon: Lexicon
     private let pageDetectors: [SpanDetector]
     private let repeatedNames: RepeatedNameDetector
 
@@ -15,6 +16,7 @@ public struct Detector {
 
     init(vocabularies: [Vocabulary]) {
         let lexicon = Lexicon(vocabularies)
+        self.lexicon = lexicon
         // The order matters: later detectors build on what earlier ones found.
         pageDetectors = [
             PatternDetector(lexicon: lexicon),
@@ -25,7 +27,8 @@ public struct Detector {
             ShortPostcodeDetector(lexicon: lexicon),
             NamePhraseDetector(lexicon: lexicon),
             AddressBlockNameDetector(lexicon: lexicon),
-            LanguageModelNameDetector(lexicon: lexicon),
+            SuggestedNameDetector(lexicon: lexicon),
+            NameTaggerDetector(lexicon: lexicon),
         ]
         repeatedNames = RepeatedNameDetector(lexicon: lexicon)
     }
@@ -37,14 +40,14 @@ public struct Detector {
 
     /// Returns the findings and, per page, the recognized text with every finding replaced by a
     /// placeholder such as `[NAME]`. The text is safe to hand to tools that must not see the original.
-    public func analyze(pages: [[TextLine]]) -> (findings: [Finding], redactedText: [String]) {
-        let pages = pages.map(TextPage.init)
-        let hits = pages.map { page -> PageHits in
-            let pageHits = PageHits(page: page)
-            for detector in pageDetectors { detector.detect(in: page, hits: pageHits) }
-            return pageHits
+    ///
+    /// `suggestedNames` holds, per page, the names of people that `NameModel` found; leave it out
+    /// (or pass nil for a page) where the model was not asked.
+    public func analyze(pages: [[TextLine]], suggestedNames: [[String]?] = []) -> (findings: [Finding], redactedText: [String]) {
+        let pages = pages.enumerated().map { index, lines in
+            TextPage(lines: lines, suggestedNames: index < suggestedNames.count ? suggestedNames[index] : nil)
         }
-        repeatedNames.detect(in: pages, hits: hits)
+        let hits = self.hits(on: pages)
 
         var findings: [Finding] = []
         var redactedText: [String] = []
@@ -53,6 +56,27 @@ public struct Detector {
             redactedText.append(self.redactedText(of: page, hits: pageHits))
         }
         return (findings, redactedText)
+    }
+
+    /// The rows of a page on which a full name could stand, as text for `NameModel`. The model only
+    /// reads these, which keeps it fast. Empty when no row qualifies.
+    public func rowsThatMayNameAPerson(on lines: [TextLine]) -> String {
+        let page = TextPage(lines: lines)
+        return page.rows()
+            .map { row in row.map { page.lines[$0].text }.joined(separator: "\t") }
+            .filter { NameCandidate.mayContainFullName($0, lexicon: lexicon) }
+            .joined(separator: "\n")
+    }
+
+    /// The sensitive spans of every page, before they are turned into boxes and placeholders.
+    func hits(on pages: [TextPage]) -> [PageHits] {
+        let hits = pages.map { page -> PageHits in
+            let pageHits = PageHits(page: page)
+            for detector in pageDetectors { detector.detect(in: page, hits: pageHits) }
+            return pageHits
+        }
+        repeatedNames.detect(in: pages, hits: hits)
+        return hits
     }
 
     private func findings(on page: TextPage, hits: PageHits, pageIndex: Int) -> [Finding] {

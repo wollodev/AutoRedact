@@ -9,6 +9,8 @@ extension RedactionCategory {
         case .bank: return .red
         case .contact: return .blue
         case .id: return .purple
+        case .code: return .brown
+        case .face: return .pink
         case .manual: return .gray
         }
     }

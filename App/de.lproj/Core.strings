@@ -5,7 +5,12 @@
 "Bank details" = "Bankdaten";
 "Contact" = "Kontakt";
 "Numbers & IDs" = "Nummern & IDs";
+"QR & barcodes" = "QR- & Barcodes";
+"Faces" = "Gesichter";
 "Manual" = "Manuell";
+"QR code" = "QR-Code";
+"Barcode" = "Barcode";
+"Face" = "Gesicht";
 "This file format is not supported. Please choose a PDF or an image." = "Dieses Dateiformat wird nicht unterstützt. Bitte ein PDF oder ein Bild wählen.";
 "The file could not be read." = "Die Datei konnte nicht gelesen werden.";
 "The PDF is password-protected." = "Das PDF ist passwortgeschützt.";

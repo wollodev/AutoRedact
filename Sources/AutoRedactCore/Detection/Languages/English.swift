@@ -25,6 +25,10 @@ extension Vocabulary {
         rules: [
             // UK sort code: 20-45-77
             PatternRule(.bank, #"(?i)\bsort\s?code\s*:?\s*(\d{2}[- ]?\d{2}[- ]?\d{2})(?!\d)"#, group: 1),
+            // UK sort code directly followed by the account number: "20-45-77 55779911"
+            PatternRule(.bank, #"(?<![\d\-])\d{2}-\d{2}-\d{2}\s+\d{8}(?!\d)"#),
+            // Account number in running text: "account 31926819"
+            PatternRule(.bank, #"(?i)\b(?:account|acct\.?|a/c)(?:\s(?:number|no\.?))?\s*:?\s*(\d{7,12})(?!\d)"#, group: 1),
             // US routing number
             PatternRule(.bank, #"(?i)\b(?:routing|ABA)(?:\s(?:transit\s)?(?:number|no\.?|[#]))?\s*:?\s*(\d{9})(?!\d)"#, group: 1),
             // US phone: (555) 123-4567, 555-123-4567
@@ -33,7 +37,7 @@ extension Vocabulary {
             // US social security number: 123-45-6789
             PatternRule(.id, #"(?<![\d\-])\d{3}-\d{2}-\d{4}(?![\d\-])"#),
             // UK national insurance number: QQ 12 34 56 C
-            PatternRule(.id, #"\b[A-CEGHJ-PR-TW-Z]{2}\s?\d{2}\s?\d{2}\s?\d{2}\s?[A-D]\b"#),
+            PatternRule(.id, #"\b(?:[A-CEGHJ-PR-TW-Z]{2}|QQ)\s?\d{2}\s?\d{2}\s?\d{2}\s?[A-D]\b"#),
             // Street: "22 Baker Street", "Flat 3, 14 Maple Avenue", "742 Evergreen Terrace, Apt 2"
             PatternRule(.address, #"(?<![\d.,£$€])(?:(?i:Flat|Apt|Apartment|Unit|Suite)\.?\s\w+,?\s+)?\d{1,5}[A-Za-z]?(?:[-/]\d{1,4})?,?\s+(?:[A-Z][\w'’.\-]*\s+){1,4}?\#(englishStreetType)\b\.?(?:,?\s+(?i:Apt|Apartment|Suite|Ste|Unit|Flat)\.?\s?[#]?\s?\w+|,?\s+[#]\s?\w+)?"#),
             // PO Box 123
@@ -57,7 +61,8 @@ extension Vocabulary {
             "Usage", "Reading", "Previous", "Current", "Cost", "Costs", "Share", "Phone", "Email", "Notice", "Subject", "Re",
             "Mr", "Mrs", "Ms", "Mx", "Mr.", "Mrs.", "Ms.", "Team", "Department", "Office", "Support", "Hello", "Hi",
             "Property", "Properties", "Estate", "Estates", "Housing", "Group", "Holdings", "Partners", "Associates", "Lettings",
-            "Homes", "Realty",
+            "Homes", "Realty", "Clinic", "Hospital", "Medical", "Health", "Healthcare", "Practice", "Surgery", "Centre",
+            "Center", "Bank", "University", "School", "College", "Family", "Borough", "City", "County", "Agency",
         ]
     )
 

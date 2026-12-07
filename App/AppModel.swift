@@ -73,7 +73,7 @@ final class AppModel {
         phase = .processing
         Task {
             do {
-                let document = try await Task.detached(priority: .userInitiated) { try Pipeline.process(inputs: inputs) }.value
+                let document = try await Task.detached(priority: .userInitiated) { try await Pipeline.process(inputs: inputs) }.value
                 if append {
                     // Findings of the new pages point behind the pages that are already there.
                     let offset = pages.count

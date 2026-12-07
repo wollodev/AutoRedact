@@ -1,0 +1,27 @@
+# Bank statement (UK)
+Harbour Bank plc | Statement of account
+Mr {name:Oliver Bennett}
+{address:19 Kingsmead Road}
+{address:Bristol BS8 2LQ}
+Sort code {bank:30-92-18} | Account number {bank:40417765}
+IBAN {bank:GB82 WEST 1234 5698 7654 32} | BIC {bank:WESTGB22}
+Statement period 1 January 2026 to 31 January 2026
+Date | Description | Paid out | Paid in | Balance
+02 Jan | Direct Debit Northfield Energy | 86.40 | | 1,204.11
+05 Jan | Card payment Tesco Stores 3381 | 42.17 | | 1,161.94
+15 Jan | Salary Brightwater Logistics | | 2,245.99 | 3,407.93
+20 Jan | Transfer to {name:S Bennett} | 250.00 | | 3,157.93
+Closing balance | 3,157.93
+Lost your card? Call {contact?:0345 600 0000}
+
+# Rental application (US)
+Maple Grove Apartments | Rental Application
+Applicant: {name:Jessica Nguyen} | DOB: {id:09/27/1991}
+Current address: {address:57 Orchard Hill Road, Unit 12}, {address:Portland, OR 97205}
+Cell: {contact:503-555-0166} | Email: {contact:jess.nguyen@example.com}
+Driver's License No: {id:OR 4471826} | SSN: {id:078-05-1120}
+Employer: Cascade Outfitters Inc | Monthly income: $5,400.00
+Emergency contact: {name:Minh Nguyen}, {contact:(503) 555-0109}
+Desired move-in date: 04/01/2026 | Monthly rent: $1,850.00
+Application fee: $45.00 | Security deposit: $1,850.00
+Previous landlord: {name?:Robert Hayes}, {contact?:(503) 555-0131}

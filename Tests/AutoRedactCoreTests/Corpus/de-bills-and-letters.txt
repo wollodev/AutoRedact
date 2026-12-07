@@ -1,0 +1,74 @@
+# Stromrechnung (DE)
+Stadtwerke Lindental GmbH | Kundenservice {contact?:0800 555 0199}
+{address?:Industriestraße 12} · {address?:86150 Augsburg}
+Herrn
+{name:Jonas Wiedemann}
+{address:Fichtenweg 23}
+{address:86391 Stadtbergen}
+Kundennummer: {id:300 4471 882} | Rechnungsdatum: 14.01.2026
+Vertragskonto {id:8820045117} | Rechnungsnummer: {id?:RE-2026-004711}
+Jahresabrechnung Strom 2025
+Sehr geehrter Herr {name:Wiedemann},
+für den Zeitraum 01.01.2025 bis 31.12.2025 berechnen wir Ihnen folgenden Verbrauch.
+Zählernummer {id:1ESY1160482293} | Verbrauch 2.845 kWh
+Arbeitspreis | 2.845 kWh x 32,80 ct | 933,16 €
+Grundpreis | 12 Monate x 11,90 € | 142,80 €
+Alle Preise verstehen sich inklusive 19 % Umsatzsteuer.
+Abzüglich geleisteter Abschläge | 960,00 €
+Nachzahlung | 115,96 €
+Der Betrag wird am 02.02.2026 von Ihrem Konto {bank:DE02 1203 0000 0000 2020 51} abgebucht.
+Neuer Abschlag ab März 2026: 92,00 € monatlich
+Fragen? Schreiben Sie an {contact?:service@stadtwerke-lindental.example}
+Sitz der Gesellschaft: Augsburg · Geschäftsführerin: {name?:Dr. Renate Albrecht} · USt-IdNr. {id?:DE811234567}
+
+# Lohnzettel (AT)
+Lohn- und Gehaltsabrechnung Dezember 2025
+Tischlerei Hofbauer GmbH · {address?:Mariahilfer Straße 88} · {address?:1070 Wien}
+Dienstnehmerin: {name:Katharina Gruber}
+Anschrift: {address:Schulgasse 4/12}, {address:8010 Graz}
+Geburtsdatum: {id:17.05.1988} | Eintritt: 01.03.2019
+SV-Nummer: {id:3456 170588} | Personalnummer: {id:00482}
+Bezeichnung | Betrag
+Grundgehalt | 3.150,00
+Überstunden 50 % | 212,40
+Bruttobezug | 3.362,40
+Sozialversicherung | 609,27
+Lohnsteuer | 412,85
+Nettobezug | 2.340,28
+Auszahlung auf IBAN {bank:AT61 1904 3002 3457 3201} | BIC {bank:BKAUATWW}
+Resturlaub: 7 Tage
+
+# Prämienrechnung der Krankenkasse (CH)
+Helvetia Vita Krankenversicherung AG
+{address?:Bahnhofstrasse 41}, {address?:8001 Zürich}
+Frau
+{name:Seraina Bühlmann}
+{address:Im Wingert 9}
+{address:8049 Zürich}
+Versichertennummer: {id:756.4821.3390.17} | Policen-Nr. {id:K-2291847}
+Prämienrechnung Januar bis März 2026
+Guten Tag Frau {name:Bühlmann}
+Grundversicherung Standard | CHF 1'184.70
+Zusatzversicherung Spital Halbprivat | CHF 268.50
+Total zu bezahlen bis 31.01.2026 | CHF 1'453.20
+Zahlbar an: {bank?:CH93 0076 2011 6238 5295 7}
+Referenz: {id:21 00000 00003 13947 14300 09017}
+Bei Fragen erreichen Sie uns unter {contact?:058 277 11 11} oder {contact?:info@helvetia-vita.example}
+Ihre Kontaktdaten: {contact:seraina.buehlmann@example.ch}, Mobile {contact:079 412 58 36}
+
+# Arztbrief (DE)
+Gemeinschaftspraxis am Stadtpark · {name?:Dr. med. Henrik Sommer} · Facharzt für Orthopädie
+{address?:Parkallee 5}, {address?:20144 Hamburg} · Tel. {contact?:040 4411 2030}
+Hamburg, den 03.11.2025
+Befundbericht
+Patientin: {name:Aylin Yıldırım}, geb. {id:22.09.1979}
+wohnhaft {address:Eppendorfer Landstraße 118}, {address:20249 Hamburg}
+Krankenkasse: Techniker | Versichertennummer {id:T123456789}
+Sehr geehrte Frau Kollegin {name?:Petersen},
+ich berichte über Frau {name:Yıldırım}, die sich am 28.10.2025 in meiner Sprechstunde vorstellte.
+Diagnose: Gonarthrose rechts, Stadium II nach Kellgren
+Therapie: Physiotherapie, 6 Einheiten. Kontrolle in 8 Wochen.
+Die Patientin wurde über den Befund aufgeklärt. Alle Werte lagen im Normbereich.
+Gamma-GT 28 U/l | Preis der Laborleistung 14,20 €
+Mit freundlichen Grüßen
+{name?:Dr. med. Henrik Sommer}

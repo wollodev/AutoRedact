@@ -1,12 +1,13 @@
 import Foundation
 import NaturalLanguage
 
-/// Finds full names with the on-device language model, which knows many first and last names.
+/// Finds full names with the small name tagger of the system, which knows many first and last names.
+/// It is the fallback for devices without the larger language model (see `SuggestedNameDetector`).
 ///
-/// The model sees only short pieces of text and often takes ordinary words for names ("Preis", "Netz",
+/// The tagger sees only short pieces of text and often takes ordinary words for names ("Preis", "Netz",
 /// "Mein Konto"). So a guess only counts when it looks like a first and last name: at least two words,
 /// none of them an ordinary or grammatical word. Single names are left to the rule-based detectors.
-struct LanguageModelNameDetector: SpanDetector {
+struct NameTaggerDetector: SpanDetector {
     let lexicon: Lexicon
 
     /// Word classes that never occur in a person's name.
@@ -15,6 +16,7 @@ struct LanguageModelNameDetector: SpanDetector {
     ]
 
     func detect(in page: TextPage, hits: PageHits) {
+        guard page.suggestedNames == nil else { return }
         let language = dominantLanguage(of: page)
         let tagger = NLTagger(tagSchemes: [.nameType, .lexicalClass])
         let towns = hits.towns()

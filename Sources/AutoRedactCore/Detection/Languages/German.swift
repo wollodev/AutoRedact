@@ -7,7 +7,7 @@ extension Vocabulary {
             // "Kundennummer", "Vertrags-Nr.", "Steuer-ID", "Aktenzeichen"
             Regex.anyOf(germanNumberSubjects) + #"[\s\-]?(?:nummer|nr\.?|no\.?|ID|kennung|zeichen)"#,
             "Aktenzeichen", "Geschäftszahl", "Aktenzahl", #"Az\."#, "Mandatsreferenz", "Kassenzeichen",
-            "Unser Zeichen", "Ihr Zeichen", "Vertragskonto",
+            "Unser Zeichen", "Ihr Zeichen", "Vertragskonto", "Kundenkonto", #"Referenz(?=\s*:)"#, "Zahlungsreferenz",
             // Any other compound ending in "nummer" (also Dutch), except those that are not personal or are phone numbers
             #"(?!(?:Seiten|Haus|Zimmer|Positions|Artikel|Telefon|Fax|Ruf|Mobil|Handy|Telefoon)nummer)\p{L}{3,}nummer"#,
             #"Gläubiger-?ID(?:entifikationsnummer)?"#, #"Steuer-?ID"#, #"IdNr\.?"#, #"St\.?-?Nr\.?"#, #"USt\.?-?Id(?:Nr)?\.?"#,
@@ -19,7 +19,8 @@ extension Vocabulary {
             #"Mieter(?:in)?"#, #"Vermieter(?:in)?"#, #"Eigentümer(?:in)?"#, "Vorname", "Nachname", "Name",
             #"Kontoinhaber(?:in)?"#, #"Inhaber(?:in)?"#, #"Empfänger(?:in)?"#, "Zahlungsempfänger",
             #"Ansprechpartner(?:in)?"#, #"Sachbearbeiter(?:in)?"#, #"Bearbeiter(?:in)?"#, #"Nutzer(?:in)?"#,
-            #"Verwalter(?:in)?"#, "Hausverwaltung", "Mieterschaft", "Vermieterschaft", #"Bewirtschafter(?:in)?"#,
+            #"Verwalter(?:in)?"#, #"Arbeitnehmer(?:in)?"#, #"Dienstnehmer(?:in)?"#, #"Mitarbeiter(?:in)?"#, #"Patient(?:in)?"#,
+            #"Versicherte(?:r)?"#, #"Versicherungsnehmer(?:in)?"#, "Hausverwaltung", "Mieterschaft", "Vermieterschaft", #"Bewirtschafter(?:in)?"#,
         ],
         phoneLabels: ["Telefonnummer", "Mobilnummer", "Handynummer", "Faxnummer", "Rufnummer", "Mobiltelefon", "Telefon",
                       "Telefax", "Mobil", "Handy", "Natel", "Festnetz", "Direktwahl", "Fon"],
@@ -43,14 +44,14 @@ extension Vocabulary {
             // Swiss company number: CHE-123.456.789 MWST
             PatternRule(.id, #"\bCHE-?\d{3}\.\d{3}\.\d{3}(?:\s?(?:MWST|TVA|IVA))?"#),
             // Street as one word: "Rosenweg 7a", "Bahnhofstrasse 12", "Franz-Josefs-Kai 27", also "Musterweg1"
-            PatternRule(.address, #"\b[A-ZÄÖÜ][\wäöüß\-.]*\#(germanStreetSuffix)\s*\#(Patterns.houseNumber)"#),
+            PatternRule(.address, #"\b\#(germanStreetPrefix)?[A-ZÄÖÜ][\wäöüß\-.]*\#(germanStreetSuffix)\s*\#(Patterns.houseNumber)"#),
             // Street as separate words: "Mariahilfer Straße 12/3/7", "Alter Markt Platz 3"
             PatternRule(.address, #"\b(?:[A-ZÄÖÜ][\wäöüß\-.]*\s){1,2}(?:Straße|Strasse|Str\.|Weg|Platz|Allee|Gasse|Ring|Damm|Ufer|Chaussee|Gürtel|Zeile|Kai|Promenade)\s+\#(Patterns.houseNumber)"#),
             // Street with a preposition: "Am Hang 3", "An der Alster 12"
             PatternRule(.address, #"\b(?:Am|An der|An den|Im|In der|In den|Zum|Zur|Auf dem|Auf der|Unter den|Hinter dem|Hinter der)\s[A-ZÄÖÜ][\wäöüß\-]+\s+\#(Patterns.houseNumber)"#),
         ],
         stopWords: [
-            "Ihre", "Ihr", "Ihren", "Ihrer", "Ihnen", "Sie", "Wir", "Die", "Der", "Das", "Den", "Dem", "Und", "Für", "Mit", "Von",
+            "Kollege", "Kollegin", "Kollegen", "Vorname", "Nachname", "Name", "Ihre", "Ihr", "Ihren", "Ihrer", "Ihnen", "Sie", "Wir", "Die", "Der", "Das", "Den", "Dem", "Und", "Für", "Mit", "Von",
             "Abrechnung", "Nebenkosten", "Nebenkostenabrechnung", "Betriebskosten", "Betriebskostenabrechnung", "Heizkosten",
             "Heizung", "Wasser", "Abwasser", "Strom", "Gas", "Müll", "Müllabfuhr", "Grundsteuer", "Versicherung", "Hausmeister",
             "Summe", "Gesamt", "Gesamtkosten", "Betrag", "Kosten", "Kostenart", "Anteil", "Vorauszahlung", "Vorauszahlungen",
@@ -75,6 +76,9 @@ extension Vocabulary {
     )
 
     /// First parts of compound labels such as "Kundennummer" or "Vertrags-Nr.".
+    /// A word in front of a street name: "Eppendorfer Landstraße", "Alte Dorfstraße".
+    private static let germanStreetPrefix = #"(?:(?:[A-ZÄÖÜ][a-zäöüß]+er|Alte[rn]?|Neue[rn]?|Obere[rn]?|Untere[rn]?|Große[rn]?|Kleine[rn]?|Lange[rn]?)\s)"#
+
     private static let germanNumberSubjects = [
         "Kunden", "Vertrags", "Vertragskonto", "Zähler", "Mieter", "Rechnungs", "Objekt", "Wohnungs", "Einheiten",
         "Steuer", "Personal", "Versicherungs", "Versicherungsschein", "Versicherten", "Mitglieds", "Akten", "Buchungs",

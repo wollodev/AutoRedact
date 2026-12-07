@@ -21,6 +21,9 @@ extension Vocabulary {
             // Postcode and town: 50667 Köln, 75002 Paris, 28013 Madrid
             PatternRule(.address, Patterns.fiveDigitPostcodeAndTown, isValid: RuleCheck.townIsNoStopWord),
         ],
-        stopWords: ["EUR", "USD", "GBP", "CHF", "IBAN", "BIC", "Euro", "Euros", "Total", "Dr.", "Prof.", "Fax", "Tel", "Phone", "Mobile", "Mobil"]
+        stopWords: ["EUR", "USD", "GBP", "CHF", "IBAN", "BIC", "Euro", "Euros", "Total", "Dr.", "Prof.", "Fax", "Tel", "Phone", "Mobile", "Mobil",
+                    // Legal forms
+                    "AG", "GmbH", "KG", "OHG", "SE", "UG", "SA", "SAS", "SARL", "SL", "SRL", "SPA", "BV", "NV", "VOF", "PLC", "LLP",
+                    "LLC", "LTD", "INC", "Ltd", "Inc", "Corp", "GbR", "eG", "EV"]
     )
 }
