@@ -1,0 +1,12 @@
+/* Strings used by AutoRedactCore. Keys are the English texts. */
+
+"Names" = "Names";
+"Addresses" = "Addresses";
+"Bank details" = "Bank details";
+"Contact" = "Contact";
+"Numbers & IDs" = "Numbers & IDs";
+"Manual" = "Manual";
+"This file format is not supported. Please choose a PDF or an image." = "This file format is not supported. Please choose a PDF or an image.";
+"The file could not be read." = "The file could not be read.";
+"The PDF is password-protected." = "The PDF is password-protected.";
+"The export failed." = "The export failed.";

@@ -1,0 +1,54 @@
+name: Release
+
+# Started by hand from the Actions tab or with:
+#   gh workflow run release.yml -f version=0.2.0
+# Only people with write access can start a workflow, and the job also checks for the repository owner.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version number without the v, for example 0.2.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish
+    if: github.actor == github.repository_owner
+    runs-on: macos-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check version
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version must look like 1.2.3"; exit 1
+          fi
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            echo "::error::Release v$VERSION already exists"; exit 1
+          fi
+      - name: Run tests
+        run: swift test
+      - name: Build release files
+        run: scripts/package-release.sh "$VERSION" "${{ github.run_number }}"
+      - name: Publish release
+        run: |
+          cat > notes.md <<'NOTES'
+          ## Install
+
+          Download `AutoRedact-VERSION.dmg`, open it and drag AutoRedact to Applications. It runs on macOS 14 or later, on Apple silicon and Intel Macs.
+
+          The app is not notarized by Apple yet. On first start macOS will refuse to open it: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+
+          `autoredact-tools-VERSION-macos.zip` contains the command-line tool and the MCP server for Claude. After unpacking, run `xattr -d com.apple.quarantine autoredact-*` once so macOS lets them start.
+
+          The iOS app is not part of the release. Build it from source with Xcode.
+          NOTES
+          sed -i '' "s/VERSION/$VERSION/g" notes.md
+          gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" \
+            --title "AutoRedact $VERSION" --notes-file notes.md --generate-notes

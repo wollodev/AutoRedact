@@ -1,0 +1,159 @@
+# AutoRedact
+
+[![CI](https://github.com/wollodev/AutoRedact/actions/workflows/ci.yml/badge.svg)](https://github.com/wollodev/AutoRedact/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/wollodev/AutoRedact)](https://github.com/wollodev/AutoRedact/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+AutoRedact is an app for macOS and iOS that automatically blacks out personal information in PDFs and scanned documents. Drop in a utility bill, a statement or a letter, and it hides names, addresses, bank details, contact details and ID numbers, while amounts, dates and cost items stay readable.
+
+Everything runs on your device. No document, text or image ever leaves it.
+
+![AutoRedact showing detected information in a sample document](docs/screenshot.jpg)
+
+| Original | Redacted |
+|---|---|
+| ![Sample document before redaction](docs/example-original.jpg) | ![Sample document after redaction](docs/example-redacted.jpg) |
+
+The documents shown here are synthetic test data.
+
+## Features
+
+- **Automatic detection** of names, postal addresses, IBANs and other bank details, phone numbers, e-mail addresses, and labelled numbers such as customer, contract, meter, invoice or tax numbers.
+- **Works on scans and photos**: text is read with the on-device OCR built into macOS and iOS, so image files and image-only PDFs work like digital PDFs.
+- **Scan with the iPhone or iPad camera**: capture one or more pages, or pick photos and files, and get a single redacted PDF to share with any app.
+- **Review before export**: every finding is listed and marked on the page. Click a marker to keep that text visible, or drag on the page to add your own redaction.
+- **Real redaction**: the exported PDF contains only flattened page images with the black boxes burned in. There is no hidden text layer, and the original's metadata is not carried over.
+- **German and English** documents are supported, and the apps themselves are available in both languages.
+- **Works with Claude**: a local MCP server lets Claude redact a document before reading it.
+- **Command-line tool** for scripting and batch use.
+
+## Limitations
+
+- Detection is rule-based and will miss things or redact too much now and then. **Always review the result before you share a document.**
+- Signatures, handwriting, logos and photos are not detected. Add a manual redaction for those.
+- Because pages are exported as images, text in the redacted PDF can no longer be selected or searched.
+- Only German and English documents are covered so far.
+
+## Download
+
+Get the latest macOS version from the [releases page](https://github.com/wollodev/AutoRedact/releases/latest): download the `.dmg`, open it and drag AutoRedact to Applications.
+
+The app is not notarized by Apple yet. On first start macOS will refuse to open it: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+
+The release also contains a zip with the command-line tool and the MCP server. The iOS app is not distributed yet; build it from source with Xcode.
+
+## Requirements
+
+- macOS 14 or later, or iOS / iPadOS 17 or later
+- To build: Xcode 16 or later (the Command Line Tools alone cannot build the apps)
+
+## Build and run
+
+Both apps are built from one Xcode project with a single app target for Mac, iPhone and iPad.
+
+<img src="docs/screenshot-ios.jpg" alt="AutoRedact on iPhone" width="300">
+
+Open the project:
+
+```bash
+open AutoRedact.xcodeproj
+```
+
+Choose "My Mac", a simulator or your device as the destination and press Run. To run on a real iPhone or iPad, select your development team under Signing & Capabilities first. The document camera is only available on real devices.
+
+To build the macOS app from the command line instead:
+
+```bash
+./scripts/build-app.sh
+```
+
+This writes `build/AutoRedact.app`. It is signed to run locally, which is enough for the Mac that built it.
+
+On the Mac, drop a file on the window or choose one. On iPhone and iPad, scan a document, choose photos or choose files. Several pages or files are combined into one document. Click or tap a marker to keep that text visible, add your own redactions by dragging on the page (on iOS, switch on the draw button first), pinch to zoom, and export or share the redacted PDF.
+
+## Command-line use
+
+```bash
+swift run autoredact-cli input.pdf output.pdf
+```
+
+The input can be a PDF or an image (JPEG, PNG, TIFF, HEIC). The tool writes the redacted PDF and prints how many areas were redacted per category. If you leave out the output path, it writes `<input>.redacted.pdf` next to the input.
+
+## Use with Claude
+
+AutoRedact includes a local [MCP](https://modelcontextprotocol.io) server, so Claude can redact a document on your Mac before it looks at it. Claude passes the file path to the `redact_document` tool and gets back only the redacted text and the path of the redacted PDF. The redacted values never leave the AutoRedact process.
+
+Install the server:
+
+```bash
+./scripts/install-mcp.sh
+```
+
+Register it in Claude Code:
+
+```bash
+claude mcp add --scope user autoredact -- ~/.local/bin/autoredact-mcp
+```
+
+For the Claude desktop app, add the server to `~/Library/Application Support/Claude/claude_desktop_config.json` and restart the app (replace `YOU` with your user name):
+
+```json
+{
+  "mcpServers": {
+    "autoredact": { "command": "/Users/YOU/.local/bin/autoredact-mcp" }
+  }
+}
+```
+
+Then ask, for example: "Redact ~/Documents/utility-bill.pdf and tell me which cost items went up."
+
+Keep in mind:
+
+- **Give Claude the path, not the file.** A file that you attach to the chat, drag into it or reference with `@` is sent to Claude as it is, before any tool can run.
+- The tool description tells Claude not to read the original. That is an instruction, not a technical barrier.
+- Detection is automatic and can miss things. Check the redacted PDF before you share it with other people.
+- The command-line tool prints only counts by default. `--verbose` also prints the redacted values.
+
+## How it works
+
+1. **Load**: every PDF page or image is rendered to a bitmap (`DocumentLoader`).
+2. **Read**: Apple's Vision framework recognizes the text and the position of every word (`TextRecognizer`).
+3. **Detect**: patterns, label rules and the NaturalLanguage name tagger decide what is sensitive (`Detector`). A name found once is redacted everywhere in the document.
+4. **Export**: the selected areas are painted black on the bitmap, and the pages are written to a new PDF (`Exporter`).
+
+The repository is laid out like this:
+
+| Path | Purpose |
+|---|---|
+| `AutoRedact.xcodeproj` | Xcode project with the app target for macOS, iOS and iPadOS |
+| `App/` | The app: SwiftUI views, app icon and translations. Platform differences are behind `#if os(...)` |
+| `Config/` | Info.plist additions for the app |
+| `Package.swift`, `Sources/AutoRedactCore` | Shared library: loading, OCR, detection and export |
+| `Sources/autoredact-cli` | Command-line front end |
+| `Sources/autoredact-mcp` | Local MCP server for Claude and other assistants |
+| `Tests/` | Unit tests for the detection rules |
+
+The library, the command-line tool and the MCP server build with Swift Package Manager alone (`swift build`). The app needs Xcode.
+
+## Tests
+
+```bash
+swift test
+```
+
+## Roadmap
+
+- More document languages
+- Batch processing in the app
+- Optional text-preserving redaction for digital PDFs
+- Windows and Linux versions
+
+## Contributing
+
+Contributions are welcome, especially detection rules for more languages and document types. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Please never attach real personal documents to issues or pull requests. Use synthetic examples.
+
+## License
+
+[MIT](LICENSE)

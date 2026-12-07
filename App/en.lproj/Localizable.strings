@@ -1,0 +1,32 @@
+/* Strings of the app (macOS and iOS). Keys are the English texts used in the source code. */
+
+"Analyzing …" = "Analyzing …";
+"Error" = "Error";
+"OK" = "OK";
+"Redact documents automatically" = "Redact documents automatically";
+"Names, addresses, bank details and ID numbers are blacked out. Amounts and costs stay visible. Everything runs on this device only." = "Names, addresses, bank details and ID numbers are blacked out. Amounts and costs stay visible. Everything runs on this device only.";
+"Drop a PDF or scan here, or choose a file." = "Drop a PDF or scan here, or choose a file.";
+"Scan Document" = "Scan Document";
+"Choose Photos" = "Choose Photos";
+"Choose Files" = "Choose Files";
+"Choose Files …" = "Choose Files …";
+"Drag on the page to add a redaction." = "Drag on the page to add a redaction.";
+"%lld areas will be redacted. Tap a marker to toggle it." = "%lld areas will be redacted. Tap a marker to toggle it.";
+"%lld areas will be redacted.\nClick a marker to toggle it, drag on the page to add your own." = "%lld areas will be redacted.\nClick a marker to toggle it, drag on the page to add your own.";
+"Shows the result exactly as it will be exported" = "Shows the result exactly as it will be exported";
+"Open" = "Open";
+"Open …" = "Open …";
+"Export" = "Export";
+"Export Redacted PDF …" = "Export Redacted PDF …";
+"Close" = "Close";
+"Share" = "Share";
+"Findings" = "Findings";
+"Draw" = "Draw";
+"Preview" = "Preview";
+"Done" = "Done";
+"None" = "None";
+"All" = "All";
+"p. %lld" = "p. %lld";
+"Manual redaction" = "Manual redaction";
+"redacted" = "redacted";
+"Scan" = "Scan";

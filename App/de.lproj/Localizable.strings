@@ -1,0 +1,32 @@
+/* Strings of the app (macOS and iOS). Keys are the English texts used in the source code. */
+
+"Analyzing …" = "Analysiere …";
+"Error" = "Fehler";
+"OK" = "OK";
+"Redact documents automatically" = "Dokumente automatisch schwärzen";
+"Names, addresses, bank details and ID numbers are blacked out. Amounts and costs stay visible. Everything runs on this device only." = "Namen, Adressen, Bankdaten und Nummern werden geschwärzt. Beträge und Kosten bleiben stehen. Alles läuft nur auf diesem Gerät.";
+"Drop a PDF or scan here, or choose a file." = "PDF oder Scan hierher ziehen oder eine Datei auswählen.";
+"Scan Document" = "Dokument scannen";
+"Choose Photos" = "Fotos auswählen";
+"Choose Files" = "Dateien auswählen";
+"Choose Files …" = "Dateien auswählen …";
+"Drag on the page to add a redaction." = "Auf der Seite ziehen, um eine Schwärzung hinzuzufügen.";
+"%lld areas will be redacted. Tap a marker to toggle it." = "%lld Stellen werden geschwärzt. Tippen auf eine Markierung schaltet sie um.";
+"%lld areas will be redacted.\nClick a marker to toggle it, drag on the page to add your own." = "%lld Stellen werden geschwärzt.\nKlick auf eine Markierung schaltet sie um, Ziehen auf der Seite fügt eine eigene hinzu.";
+"Shows the result exactly as it will be exported" = "Zeigt das Ergebnis so, wie es exportiert wird";
+"Open" = "Öffnen";
+"Open …" = "Öffnen …";
+"Export" = "Exportieren";
+"Export Redacted PDF …" = "Geschwärztes PDF exportieren …";
+"Close" = "Schließen";
+"Share" = "Teilen";
+"Findings" = "Funde";
+"Draw" = "Zeichnen";
+"Preview" = "Vorschau";
+"Done" = "Fertig";
+"None" = "Keine";
+"All" = "Alle";
+"p. %lld" = "S. %lld";
+"Manual redaction" = "Eigene Schwärzung";
+"redacted" = "geschwärzt";
+"Scan" = "Scan";
