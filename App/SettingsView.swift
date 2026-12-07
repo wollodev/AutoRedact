@@ -109,26 +109,3 @@ struct SettingsView: View {
         .accessibilityAddTraits(selection == choice ? .isSelected : [])
     }
 }
-
-/// What the analysis is doing right now, with a bar that fills up.
-struct AnalysisProgressView: View {
-    let progress: PipelineProgress?
-
-    var body: some View {
-        VStack(spacing: 10) {
-            ProgressView(value: progress?.fraction ?? 0).frame(maxWidth: 280)
-            Text(label).foregroundStyle(.secondary).monospacedDigit()
-        }
-        .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-
-    private var label: LocalizedStringKey {
-        switch progress?.step {
-        case .readingText(let page, let count): return "Reading text, page \(page) of \(count)"
-        case .askingModel(let page, let count): return "Looking for personal data, page \(page) of \(count)"
-        case .lookingAtImages(let page, let count): return "Looking for codes and faces, page \(page) of \(count)"
-        case .loading, nil: return "Loading …"
-        }
-    }
-}
