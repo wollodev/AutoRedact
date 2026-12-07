@@ -25,7 +25,7 @@ public enum DocumentInput {
     case imageData(Data)
 }
 
-/// Turns PDFs and images into page bitmaps.
+/// Turns PDFs and images into pages. The bitmaps are made later, page by page (see `PageImage`).
 public enum DocumentLoader {
     static let maxPixels: CGFloat = 3600
     static let dpi: CGFloat = 200
@@ -47,23 +47,20 @@ public enum DocumentLoader {
     }
 
     static func loadPDF(_ url: URL) throws -> [PageImage] {
-        guard let doc = PDFDocument(url: url) else { throw LoadError.unreadable }
-        if doc.isLocked { throw LoadError.locked }
+        guard let document = PDFDocument(url: url) else { throw LoadError.unreadable }
+        if document.isLocked { throw LoadError.locked }
+        let source = PDFSource(document: document)
         var pages: [PageImage] = []
-        for i in 0..<doc.pageCount {
-            guard let page = doc.page(at: i) else { continue }
+        for index in 0..<document.pageCount {
+            guard let page = document.page(at: index) else { continue }
             var size = page.bounds(for: .cropBox).size
             if page.rotation % 180 != 0 { size = CGSize(width: size.height, height: size.width) }
             guard size.width > 0, size.height > 0 else { continue }
             let scale = min(dpi / 72, maxPixels / max(size.width, size.height))
-            let width = Int((size.width * scale).rounded()), height = Int((size.height * scale).rounded())
-            guard let ctx = bitmapContext(width: width, height: height) else { throw LoadError.unreadable }
-            ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
-            ctx.fill(CGRect(x: 0, y: 0, width: width, height: height))
-            ctx.scaleBy(x: scale, y: scale)
-            page.draw(with: .cropBox, to: ctx)
-            guard let image = ctx.makeImage() else { throw LoadError.unreadable }
-            pages.append(PageImage(image: image, pointSize: size))
+            pages.append(PageImage(pointSize: size, pixelWidth: Int((size.width * scale).rounded()), pixelHeight: Int((size.height * scale).rounded())) { maxPixelSize in
+                let scale = min(scale, maxPixelSize.map { CGFloat($0) / max(size.width, size.height) } ?? scale)
+                return source.render(page: index, size: size, scale: scale)
+            })
         }
         if pages.isEmpty { throw LoadError.unreadable }
         return pages
@@ -71,18 +68,29 @@ public enum DocumentLoader {
 
     static func loadImage(_ source: CGImageSource?) throws -> [PageImage] {
         guard let source else { throw LoadError.unreadable }
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true, // applies EXIF rotation
-            kCGImageSourceThumbnailMaxPixelSize: maxPixels,
-        ]
         var pages: [PageImage] = []
-        for i in 0..<CGImageSourceGetCount(source) {
-            guard let image = CGImageSourceCreateThumbnailAtIndex(source, i, options as CFDictionary) else { continue }
+        for index in 0..<CGImageSourceGetCount(source) {
+            // Only the size is read here; the pixels are decoded when the page is asked for its bitmap.
+            guard let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as? [CFString: Any],
+                  var width = properties[kCGImagePropertyPixelWidth] as? Int, var height = properties[kCGImagePropertyPixelHeight] as? Int,
+                  width > 0, height > 0 else { continue }
+            // EXIF orientations 5 to 8 turn the picture on its side.
+            if let orientation = properties[kCGImagePropertyOrientation] as? Int, orientation >= 5 { swap(&width, &height) }
+            let shrink = min(1, maxPixels / CGFloat(max(width, height)))
+            width = Int((CGFloat(width) * shrink).rounded()); height = Int((CGFloat(height) * shrink).rounded())
             // Fit the longer side to A4 length.
-            let scale = 842 / CGFloat(max(image.width, image.height))
-            pages.append(PageImage(image: image,
-                                   pointSize: CGSize(width: CGFloat(image.width) * scale, height: CGFloat(image.height) * scale)))
+            let pointScale = 842 / CGFloat(max(width, height))
+            let longerSide = max(width, height)
+            pages.append(PageImage(pointSize: CGSize(width: CGFloat(width) * pointScale, height: CGFloat(height) * pointScale),
+                                   pixelWidth: width, pixelHeight: height) { maxPixelSize in
+                let options: [CFString: Any] = [
+                    kCGImageSourceCreateThumbnailFromImageAlways: true,
+                    kCGImageSourceCreateThumbnailWithTransform: true, // applies EXIF rotation
+                    kCGImageSourceThumbnailMaxPixelSize: min(longerSide, maxPixelSize ?? longerSide),
+                    kCGImageSourceShouldCache: false,
+                ]
+                return CGImageSourceCreateThumbnailAtIndex(source, index, options as CFDictionary)
+            })
         }
         if pages.isEmpty { throw LoadError.unreadable }
         return pages
@@ -92,5 +100,26 @@ public enum DocumentLoader {
         CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
                   space: CGColorSpace(name: CGColorSpace.sRGB)!,
                   bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
+    }
+}
+
+/// An open PDF that draws its pages on request. PDFKit must not draw from two threads at once.
+private final class PDFSource: @unchecked Sendable {
+    private let document: PDFDocument
+    private let lock = NSLock()
+
+    init(document: PDFDocument) {
+        self.document = document
+    }
+
+    func render(page index: Int, size: CGSize, scale: CGFloat) -> CGImage? {
+        lock.lock(); defer { lock.unlock() }
+        let width = Int((size.width * scale).rounded()), height = Int((size.height * scale).rounded())
+        guard let page = document.page(at: index), let context = DocumentLoader.bitmapContext(width: width, height: height) else { return nil }
+        context.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        context.scaleBy(x: scale, y: scale)
+        page.draw(with: .cropBox, to: context)
+        return context.makeImage()
     }
 }

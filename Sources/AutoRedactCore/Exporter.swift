@@ -11,9 +11,10 @@ public enum ExportError: LocalizedError {
 public enum Exporter {
     /// Burns the black boxes into the page bitmap, so nothing remains underneath.
     public static func redactedImage(_ page: PageImage, rects: [CGRect]) -> CGImage? {
-        let w = page.image.width, h = page.image.height
+        guard let image = page.makeImage() else { return nil }
+        let w = image.width, h = image.height
         guard let ctx = DocumentLoader.bitmapContext(width: w, height: h) else { return nil }
-        ctx.draw(page.image, in: CGRect(x: 0, y: 0, width: w, height: h))
+        ctx.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
         ctx.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 1))
         for r in rects {
             ctx.fill(CGRect(x: r.minX * CGFloat(w), y: (1 - r.maxY) * CGFloat(h),
@@ -30,12 +31,17 @@ public enum Exporter {
 
         for (index, page) in document.pages.enumerated() {
             let rects = document.findings.filter { $0.pageIndex == index && $0.enabled }.map(\.rect)
-            guard let burned = redactedImage(page, rects: rects), let jpeg = jpegImage(burned) else { throw ExportError.failed }
-            var box = CGRect(origin: .zero, size: page.pointSize)
-            let boxData = Data(bytes: &box, count: MemoryLayout<CGRect>.size)
-            pdf.beginPDFPage([kCGPDFContextMediaBox: boxData] as CFDictionary)
-            pdf.draw(jpeg, in: box)
-            pdf.endPDFPage()
+            // One page at a time: its bitmaps are released before the next page is made.
+            let isDrawn: Bool = autoreleasepool {
+                guard let burned = redactedImage(page, rects: rects), let jpeg = jpegImage(burned) else { return false }
+                var box = CGRect(origin: .zero, size: page.pointSize)
+                let boxData = Data(bytes: &box, count: MemoryLayout<CGRect>.size)
+                pdf.beginPDFPage([kCGPDFContextMediaBox: boxData] as CFDictionary)
+                pdf.draw(jpeg, in: box)
+                pdf.endPDFPage()
+                return true
+            }
+            if !isDrawn { throw ExportError.failed }
         }
         pdf.closePDF()
         try (data as Data).write(to: url, options: .atomic)

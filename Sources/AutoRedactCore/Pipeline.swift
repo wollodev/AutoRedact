@@ -40,11 +40,20 @@ public enum Pipeline {
             progress?(PipelineProgress(step: step, fraction: min(done / total, 1)))
         }
 
+        // Page by page: the bitmap of a page only exists while its text is read and its picture is
+        // looked at. Keeping the bitmaps of all pages would cost about 15 MB per page.
         var lines: [[TextLine]] = []
+        var visualFindings: [Finding] = []
         for (index, page) in pages.enumerated() {
             report(.readingText(page: index + 1, of: pageCount))
-            lines.append(try TextRecognizer.recognize(page.image))
-            done += 1
+            try autoreleasepool {
+                guard let image = page.makeImage() else { throw LoadError.unreadable }
+                lines.append(try TextRecognizer.recognize(image))
+                done += 1
+                report(.lookingAtImages(page: index + 1, of: pageCount))
+                visualFindings += try VisualDetector.findings(in: image, pageIndex: index)
+                done += imageShare
+            }
         }
 
         let detector = Detector()
@@ -66,12 +75,6 @@ public enum Pipeline {
         }
         let result = detector.analyze(pages: lines, suggestions: suggestions)
 
-        var visualFindings: [Finding] = []
-        for (index, page) in pages.enumerated() {
-            report(.lookingAtImages(page: index + 1, of: pageCount))
-            visualFindings += try VisualDetector.findings(in: page.image, pageIndex: index)
-            done += imageShare
-        }
         return RedactionDocument(pages: pages, findings: result.findings + visualFindings, redactedText: result.redactedText)
     }
 }

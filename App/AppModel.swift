@@ -52,6 +52,8 @@ final class AppModel {
     private var documentName = "Scan"
     /// The files and images of the open document, kept to analyze it again.
     private var inputs: [DocumentInput] = []
+    /// The folders with the temporary copies of the opened files.
+    private var folders: [URL] = []
 
     var hasDocument: Bool { phase == .ready }
     var activeCount: Int { findings.filter(\.enabled).count }
@@ -84,10 +86,11 @@ final class AppModel {
             let copy = folder.appendingPathComponent(url.lastPathComponent)
             return (try? FileManager.default.copyItem(at: url, to: copy)) != nil ? .file(copy) : nil
         }
-        start(inputs, name: first.deletingPathExtension().lastPathComponent, append: append)
+        folders.append(folder)
+        start(inputs, name: first.deletingPathExtension().lastPathComponent, append: append, folder: folder)
     }
 
-    private func start(_ newInputs: [DocumentInput], name: String, append: Bool) {
+    private func start(_ newInputs: [DocumentInput], name: String, append: Bool, folder: URL? = nil) {
         guard !newInputs.isEmpty else {
             errorMessage = LoadError.unreadable.localizedDescription
             phase = pages.isEmpty ? .empty : .ready
@@ -110,6 +113,8 @@ final class AppModel {
                 inputs = newInputs
                 documentName = name
                 previewFinal = false
+                // The copies of the document this one replaces are no longer needed.
+                removeFolders(except: folder)
             }
         }
     }
@@ -148,10 +153,18 @@ final class AppModel {
         }
     }
 
+    /// Deletes the temporary copies of files that belong to no open document any more. The pages of
+    /// the open document are drawn from their copies, so those stay until it is closed or replaced.
+    private func removeFolders(except kept: URL?) {
+        for folder in folders where folder != kept { try? FileManager.default.removeItem(at: folder) }
+        folders = kept.map { [$0] } ?? []
+    }
+
     // MARK: Editing
 
     func close() {
         pages = []; findings = []; inputs = []; phase = .empty
+        removeFolders(except: nil)
     }
 
     func toggle(_ id: Finding.ID) {

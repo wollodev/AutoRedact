@@ -26,15 +26,19 @@ struct PagesView: View {
     var body: some View {
         GeometryReader { geo in
             ScrollView([.vertical, .horizontal]) {
-                LazyVStack(spacing: 16) {
+                // Not a lazy stack: a lazy stack keeps the rows that have scrolled away alive but stops telling
+                // them where they are, so they could never give their bitmaps back. Rows here are cheap
+                // (a page without its bitmap is a white sheet with markers) and always know their position.
+                VStack(spacing: 16) {
                     ForEach(model.pages.indices, id: \.self) { index in
-                        PageView(model: model, index: index, drawEnabled: drawEnabled)
+                        PageView(model: model, index: index, drawEnabled: drawEnabled, viewportHeight: geo.size.height)
                     }
                 }
                 .padding(12)
                 .frame(width: min(geo.size.width, 920) * zoom)
                 .frame(minWidth: geo.size.width)
             }
+            .coordinateSpace(name: PagesView.viewport)
             .simultaneousGesture(MagnifyGesture()
                 .onChanged { value in
                     let base = pinchStart ?? zoom
@@ -45,6 +49,9 @@ struct PagesView: View {
         }
         .background(background)
     }
+
+    /// The visible part of the scroll view. Pages measure their position in it to know whether they are in view.
+    static let viewport = "viewport"
 
     private var background: Color {
         #if os(macOS)
@@ -60,13 +67,34 @@ struct PageView: View {
     @Bindable var model: AppModel
     let index: Int
     let drawEnabled: Bool
+    /// The height of the visible part of the scroll view.
+    let viewportHeight: CGFloat
     @State private var dragRect: CGRect?
+    /// The page's bitmap, held only while the page is in or near the visible area. A document with
+    /// many pages would otherwise keep some 15 MB per page in memory, and as much again for drawing it.
+    @State private var bitmap: CGImage?
+    @State private var loading: Task<Void, Never>?
 
     var body: some View {
-        Image(decorative: model.pages[index].image, scale: 1)
-            .resizable()
-            .aspectRatio(contentMode: .fit)
-            .shadow(radius: 3) // on the page only, so the markers on top get no glow
+        let page = model.pages[index]
+        // The shadow belongs to a plain white sheet behind the page. A shadow on the picture itself makes
+        // the system keep a rendered copy of every page, also of those that have scrolled away.
+        Rectangle().fill(Color.white).shadow(radius: 3)
+            .aspectRatio(page.pointSize.width / page.pointSize.height, contentMode: .fit)
+            .overlay {
+                if let bitmap { Image(decorative: bitmap, scale: 1).resizable() }
+            }
+            .background {
+                // The page watches where it is: in view or within one screen of it, it holds its bitmap.
+                GeometryReader { proxy in
+                    let frame = proxy.frame(in: .named(PagesView.viewport))
+                    let isNearViewport = frame.maxY > -viewportHeight && frame.minY < 2 * viewportHeight
+                    Color.clear.onChange(of: isNearViewport, initial: true) { _, isNear in
+                        if isNear { loadBitmap(of: page) } else { releaseBitmap() }
+                    }
+                }
+            }
+            .onDisappear { releaseBitmap() }
             .overlay {
                 GeometryReader { geo in
                     let size = geo.size
@@ -91,6 +119,22 @@ struct PageView: View {
                     .frame(width: size.width, height: size.height, alignment: .topLeading)
                 }
             }
+    }
+
+    /// Makes the bitmap off the main thread.
+    private func loadBitmap(of page: PageImage) {
+        guard bitmap == nil, loading == nil else { return }
+        loading = Task {
+            let image = await Task.detached(priority: .userInitiated) { page.makeImage() }.value
+            if !Task.isCancelled { bitmap = image }
+            loading = nil
+        }
+    }
+
+    private func releaseBitmap() {
+        loading?.cancel()
+        loading = nil
+        bitmap = nil
     }
 
     private func drawGesture(in size: CGSize) -> some Gesture {

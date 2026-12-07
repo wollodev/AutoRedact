@@ -49,11 +49,30 @@ public struct Finding: Identifiable {
     }
 }
 
-/// A rendered page: every input (PDF page or image) becomes one bitmap.
+/// One page of a document: a PDF page or an image.
+///
+/// A page does not hold its bitmap. A full page at 200 dpi is about 15 MB of pixels, so keeping every
+/// page of a document in memory adds up quickly. The bitmap is made when it is needed (to read the
+/// text, to show the page, to export it) and released afterwards.
 public struct PageImage {
-    public let image: CGImage
     /// Page size in PDF points, used for export.
     public let pointSize: CGSize
+    /// The size of the full bitmap in pixels.
+    public let pixelWidth: Int, pixelHeight: Int
+    private let render: (_ maxPixelSize: Int?) -> CGImage?
+
+    public init(pointSize: CGSize, pixelWidth: Int, pixelHeight: Int, render: @escaping (_ maxPixelSize: Int?) -> CGImage?) {
+        self.pointSize = pointSize
+        self.pixelWidth = pixelWidth
+        self.pixelHeight = pixelHeight
+        self.render = render
+    }
+
+    /// Makes the page's bitmap afresh. Pass `maxPixelSize` for a smaller one whose longer side is at
+    /// most that many pixels, for example to show the page on screen. Do not keep it longer than needed.
+    public func makeImage(maxPixelSize: Int? = nil) -> CGImage? {
+        render(maxPixelSize)
+    }
 }
 
 /// One recognized line of text. `rect` is normalized with a top-left origin.
