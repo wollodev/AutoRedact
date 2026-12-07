@@ -34,21 +34,81 @@ jobs:
           fi
       - name: Run tests
         run: swift test
+      - name: Import signing certificate
+        # The Developer ID certificate lives in a keychain that only exists for this run.
+        env:
+          MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          if [ -z "$MACOS_CERTIFICATE_P12" ]; then
+            echo "::warning::No signing certificate in the repository secrets. The release will not be signed."
+            exit 0
+          fi
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -base64 24)"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          echo "$MACOS_CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security import "$RUNNER_TEMP/certificate.p12" -P "$MACOS_CERTIFICATE_PASSWORD" -f pkcs12 -k "$KEYCHAIN" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/certificate.p12"
+          # Apple's intermediate certificate links the Developer ID certificate to Apple's root.
+          if curl -fsSL https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer -o "$RUNNER_TEMP/DeveloperIDG2CA.cer"; then
+            security import "$RUNNER_TEMP/DeveloperIDG2CA.cer" -k "$KEYCHAIN" || true
+          fi
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          IDENTITY="$(security find-identity -v -p codesigning "$KEYCHAIN" | grep "Developer ID Application" | head -1 | sed -E 's/.*"(.*)"/\1/')"
+          if [ -z "$IDENTITY" ]; then
+            echo "::error::The certificate in MACOS_CERTIFICATE_P12 holds no valid Developer ID Application identity."
+            exit 1
+          fi
+          echo "SIGNING_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+      - name: Prepare notarization key
+        env:
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+        run: |
+          if [ -z "$NOTARY_KEY_P8" ]; then
+            echo "::warning::No notarization key in the repository secrets. The release will not be notarized."
+            exit 0
+          fi
+          echo "$NOTARY_KEY_P8" > "$RUNNER_TEMP/notary-key.p8"
+          echo "NOTARY_KEY_FILE=$RUNNER_TEMP/notary-key.p8" >> "$GITHUB_ENV"
       - name: Build release files
+        env:
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
         run: scripts/package-release.sh "$VERSION" "${{ github.run_number }}"
+      - name: Remove signing material
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2> /dev/null || true
+          rm -f "$RUNNER_TEMP/notary-key.p8" "$RUNNER_TEMP/certificate.p12"
       - name: Publish release
         run: |
-          cat > notes.md <<'NOTES'
+          if [ -f build/release/notarized ]; then
+            cat > notes.md <<'NOTES'
           ## Install
 
-          Download `AutoRedact-VERSION.dmg`, open it and drag AutoRedact to Applications. It runs on macOS 14 or later, on Apple silicon and Intel Macs.
+          Download `AutoRedact-VERSION.dmg`, open it and drag AutoRedact to Applications. It runs on macOS 26 or later, on Apple silicon and Intel Macs. The app is signed and notarized by Apple.
 
-          The app is not notarized by Apple yet. On first start macOS will refuse to open it: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
-
-          `autoredact-tools-VERSION-macos.zip` contains the command-line tool and the MCP server for Claude. After unpacking, run `xattr -d com.apple.quarantine autoredact-*` once so macOS lets them start.
+          `autoredact-tools-VERSION-macos.zip` contains the command-line tool and the MCP server for Claude. Keep the folder `AutoRedact_AutoRedactCore.bundle` next to them: it holds the detection model.
 
           The iOS app is not part of the release. Build it from source with Xcode.
           NOTES
+          else
+            cat > notes.md <<'NOTES'
+          ## Install
+
+          Download `AutoRedact-VERSION.dmg`, open it and drag AutoRedact to Applications. It runs on macOS 26 or later, on Apple silicon and Intel Macs.
+
+          This build is not notarized by Apple. On first start macOS will refuse to open it: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+
+          `autoredact-tools-VERSION-macos.zip` contains the command-line tool and the MCP server for Claude. Keep the folder `AutoRedact_AutoRedactCore.bundle` next to them: it holds the detection model. After unpacking, run `xattr -dr com.apple.quarantine .` in that folder once so macOS lets them start.
+
+          The iOS app is not part of the release. Build it from source with Xcode.
+          NOTES
+          fi
           sed -i '' "s/VERSION/$VERSION/g" notes.md
           gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" \
             --title "AutoRedact $VERSION" --notes-file notes.md --generate-notes

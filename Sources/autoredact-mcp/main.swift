@@ -5,7 +5,7 @@ import Foundation
 // It lets an AI assistant redact a document on this Mac *before* looking at it: the assistant passes
 // file paths and gets back only the redacted result, never the original content.
 
-let serverVersion = "0.7.0"
+let serverVersion = "0.7.1"
 let defaultProtocolVersion = "2025-06-18"
 let maxPageImages = 10
 

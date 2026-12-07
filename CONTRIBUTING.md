@@ -147,6 +147,18 @@ To add a language, copy `App/en.lproj`, translate the values, and add the langua
 
 Releases are published by the maintainer with the "Release" workflow in the Actions tab, which asks for a version number such as `0.2.0`. It runs the tests, builds the macOS app as a universal disk image and the command-line tools as a zip, and publishes them as GitHub release `v0.2.0`. To build the same files locally, run `scripts/package-release.sh 0.2.0`; they end up in `dist/`.
 
+The workflow signs the app and the tools with a Developer ID certificate and has Apple notarize them, so they open without a warning. It takes what it needs from five repository secrets:
+
+| Secret | What it holds |
+|---|---|
+| `MACOS_CERTIFICATE_P12` | The "Developer ID Application" certificate with its private key, exported as `.p12` and base64-encoded |
+| `MACOS_CERTIFICATE_PASSWORD` | The password of that `.p12` |
+| `NOTARY_KEY_P8` | An App Store Connect API key (the `.p8` file) for the notary service |
+| `NOTARY_KEY_ID` | The ID of that key |
+| `NOTARY_ISSUER_ID` | The issuer ID shown above the keys in App Store Connect |
+
+Without the certificate the release is signed ad hoc, without the key it is not notarized; the release notes then say how to open the app anyway. Built locally, the files are always signed ad hoc unless the same values are in the environment (see the top of the script).
+
 ## Reporting problems
 
 When something is not detected or is redacted by mistake, describe the pattern with a made-up example, for example "a line like `Client ref: AB-12345` is not redacted".
