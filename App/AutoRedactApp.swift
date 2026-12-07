@@ -17,6 +17,9 @@ struct AutoRedactApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     #endif
     @State private var model = AppModel.shared
+    #if os(macOS)
+    @AppStorage(EditorView.sidebarKey) private var showsSidebar = true
+    #endif
 
     var body: some Scene {
         #if os(macOS)
@@ -29,6 +32,11 @@ struct AutoRedactApp: App {
                 Button("Open …") { model.isImporting = true }.keyboardShortcut("o")
                 Button("Export Redacted PDF …") { model.export() }
                     .keyboardShortcut("e")
+                    .disabled(!model.hasDocument)
+            }
+            CommandGroup(replacing: .sidebar) {
+                Button(showsSidebar ? "Hide Sidebar" : "Show Sidebar") { showsSidebar.toggle() }
+                    .keyboardShortcut("s", modifiers: [.control, .command])
                     .disabled(!model.hasDocument)
             }
             CommandGroup(replacing: .appSettings) {

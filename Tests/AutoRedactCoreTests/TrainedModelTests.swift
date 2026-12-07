@@ -54,7 +54,7 @@ final class TrainedModelTests: XCTestCase {
     func testChoicesOfDetectionMethod() async {
         XCTAssertTrue(DetectionMethod.rules.isAvailable)
         XCTAssertTrue(DetectionMethod.trainedModel.isAvailable)
-        XCTAssertNotEqual(DetectionMethod.best, .rules)
+        XCTAssertEqual(DetectionMethod.standard, .trainedModel)
 
         let line = TextLine(text: "Die Berechnung hat unsere Mitarbeiterin Anna Müller erstellt.", rect: CGRect(x: 0.1, y: 0.1, width: 0.8, height: 0.02))
         let detector = Detector()

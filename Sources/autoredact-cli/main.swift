@@ -6,7 +6,7 @@ let verbose = args.contains("--verbose")
 args.removeAll { $0 == "--verbose" }
 
 // --method apple|model|rules chooses what supports the rules. --names is the older spelling.
-var method = DetectionMethod.best
+var method = DetectionMethod.standard
 if let option = args.firstIndex(where: { $0 == "--method" || $0 == "--names" }) {
     let choices: [String: DetectionMethod] = ["apple": .systemModel, "model": .trainedModel, "rules": .rules]
     guard option + 1 < args.count, let choice = choices[args[option + 1]] else {
@@ -28,7 +28,7 @@ guard let first = args.first else {
     Writes a redacted PDF and prints how much was redacted.
       --verbose   Also print the redacted values (sensitive!).
       --method    What supports the rules: Apple's on-device language model (apple), AutoRedact's
-                  own model (model) or nothing (rules). Default: the best one available.
+                  own model (model) or nothing (rules). Default: model.
     """)
     exit(64)
 }

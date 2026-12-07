@@ -8,6 +8,11 @@ import VisionKit
 /// macOS uses a sidebar and the window toolbar, iOS a bottom bar and a sheet.
 struct EditorView: View {
     @Bindable var model: AppModel
+    #if os(macOS)
+    /// Whether the list of findings is shown next to the pages. Remembered between launches.
+    @AppStorage(EditorView.sidebarKey) private var showsSidebar = true
+    static let sidebarKey = "showsFindingsSidebar"
+    #endif
     #if os(iOS)
     @State private var showFindings = false
     @State private var drawMode = false
@@ -16,16 +21,22 @@ struct EditorView: View {
     var body: some View {
         #if os(macOS)
         HSplitView {
-            VStack(alignment: .leading, spacing: 0) {
-                FindingsList(model: model)
-                Divider()
-                Text("\(model.activeCount) areas will be redacted.\nClick a marker to toggle it, drag on the page to add your own.")
-                    .font(.caption).foregroundStyle(.secondary).padding(10)
+            if showsSidebar {
+                VStack(alignment: .leading, spacing: 0) {
+                    FindingsList(model: model)
+                    Divider()
+                    Text("\(model.activeCount) areas will be redacted.\nClick a marker to toggle it, drag on the page to add your own.")
+                        .font(.caption).foregroundStyle(.secondary).padding(10)
+                }
+                .frame(minWidth: 230, idealWidth: 270, maxWidth: 360)
             }
-            .frame(minWidth: 230, idealWidth: 270, maxWidth: 360)
             PagesView(model: model, drawEnabled: true)
         }
         .toolbar {
+            ToolbarItem(placement: .navigation) {
+                Button("Sidebar", systemImage: "sidebar.left") { showsSidebar.toggle() }
+                    .help("Show or hide the list of findings")
+            }
             ToolbarItemGroup {
                 Button("Add Pages", systemImage: "plus") { model.isImporting = true }
                     .help("Adds more files as further pages of this document")

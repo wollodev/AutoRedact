@@ -33,9 +33,7 @@
 "New" = "New";
 "Adds more files as further pages of this document" = "Adds more files as further pages of this document";
 "Apple Intelligence" = "Apple Intelligence";
-"AutoRedact model" = "AutoRedact model";
 "Rules only" = "Rules only";
-"AutoRedact's own small model. Fast and available on every device." = "AutoRedact's own small model. Fast and available on every device.";
 "Not available on this device." = "Not available on this device.";
 "Reading text, page %lld of %lld" = "Reading text, page %lld of %lld";
 "Looking for codes and faces, page %lld of %lld" = "Looking for codes and faces, page %lld of %lld";
@@ -47,4 +45,10 @@
 "Detection …" = "Detection …";
 "Find personal data with" = "Find personal data with";
 "Looking for personal data, page %lld of %lld" = "Looking for personal data, page %lld of %lld";
-"Choose what finds personal data: Apple Intelligence, the AutoRedact model or rules only" = "Choose what finds personal data: Apple Intelligence, the AutoRedact model or rules only";
+"Sidebar" = "Sidebar";
+"Show or hide the list of findings" = "Show or hide the list of findings";
+"Hide Sidebar" = "Hide Sidebar";
+"Show Sidebar" = "Show Sidebar";
+"AutoRedact AI" = "AutoRedact AI";
+"Built into AutoRedact. Fast, and works on every device. Recommended." = "Built into AutoRedact. Fast, and works on every device. Recommended.";
+"Choose what finds personal data: AutoRedact AI, Apple Intelligence or rules only" = "Choose what finds personal data: AutoRedact AI, Apple Intelligence or rules only";

@@ -5,7 +5,7 @@ extension DetectionMethod {
     var title: LocalizedStringKey {
         switch self {
         case .systemModel: return "Apple Intelligence"
-        case .trainedModel: return "AutoRedact model"
+        case .trainedModel: return "AutoRedact AI"
         case .rules: return "Rules only"
         }
     }
@@ -13,7 +13,7 @@ extension DetectionMethod {
     var explanation: LocalizedStringKey {
         switch self {
         case .systemModel: return "Apple's on-device language model. Finds the most and takes a few seconds per page."
-        case .trainedModel: return "AutoRedact's own small model. Fast and available on every device."
+        case .trainedModel: return "Built into AutoRedact. Fast, and works on every device. Recommended."
         case .rules: return "Fixed formats, labels and address blocks only. Fastest, but misses names in running text and unusual numbers."
         }
     }
@@ -23,18 +23,24 @@ extension DetectionMethod {
 struct SettingsView: View {
     @Bindable var model: AppModel
 
-    private let choices: [DetectionMethod] = [.systemModel, .trainedModel, .rules]
+    private let choices: [DetectionMethod] = [.trainedModel, .systemModel, .rules]
     private let note: LocalizedStringKey = "All three run on this device only. The rules always apply; a model adds what they miss. Amounts and dates always stay visible."
 
     var body: some View {
         #if os(macOS)
-        // One column, so the title, the choices and the note share the same left edge.
+        // One column, so the title, the box with the choices and the note share the same left edge.
         VStack(alignment: .leading, spacing: 14) {
             Text("Detection").font(.title3.bold())
             Text("Find personal data with").foregroundStyle(.secondary)
-            VStack(alignment: .leading, spacing: 12) {
-                ForEach(choices, id: \.self) { choice in choiceButton(choice) }
+            // The choices in one box with a tinted background, separated by hairlines.
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(choices.enumerated()), id: \.element) { index, choice in
+                    if index > 0 { Divider().padding(.leading, 38) }
+                    choiceButton(choice).padding(.horizontal, 12).padding(.vertical, 10)
+                }
             }
+            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color.primary.opacity(0.06)))
             Text(note).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
                 Spacer()

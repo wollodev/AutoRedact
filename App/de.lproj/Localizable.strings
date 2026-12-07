@@ -33,9 +33,7 @@
 "New" = "Neu";
 "Adds more files as further pages of this document" = "Fügt weitere Dateien als zusätzliche Seiten dieses Dokuments hinzu";
 "Apple Intelligence" = "Apple Intelligence";
-"AutoRedact model" = "AutoRedact-Modell";
 "Rules only" = "Nur Regeln";
-"AutoRedact's own small model. Fast and available on every device." = "Das eigene kleine Modell von AutoRedact. Schnell und auf jedem Gerät verfügbar.";
 "Not available on this device." = "Auf diesem Gerät nicht verfügbar.";
 "Reading text, page %lld of %lld" = "Text lesen, Seite %lld von %lld";
 "Looking for codes and faces, page %lld of %lld" = "Codes und Gesichter suchen, Seite %lld von %lld";
@@ -47,4 +45,10 @@
 "Detection …" = "Erkennung …";
 "Find personal data with" = "Persönliche Daten finden mit";
 "Looking for personal data, page %lld of %lld" = "Persönliche Daten suchen, Seite %lld von %lld";
-"Choose what finds personal data: Apple Intelligence, the AutoRedact model or rules only" = "Wählen, womit persönliche Daten gefunden werden: Apple Intelligence, das AutoRedact-Modell oder nur Regeln";
+"Sidebar" = "Seitenleiste";
+"Show or hide the list of findings" = "Liste der Funde ein- oder ausblenden";
+"Hide Sidebar" = "Seitenleiste ausblenden";
+"Show Sidebar" = "Seitenleiste einblenden";
+"AutoRedact AI" = "AutoRedact KI";
+"Built into AutoRedact. Fast, and works on every device. Recommended." = "In AutoRedact eingebaut. Schnell und auf jedem Gerät verfügbar. Empfohlen.";
+"Choose what finds personal data: AutoRedact AI, Apple Intelligence or rules only" = "Wählen, womit persönliche Daten gefunden werden: AutoRedact KI, Apple Intelligence oder nur Regeln";

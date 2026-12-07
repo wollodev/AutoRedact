@@ -77,7 +77,7 @@ struct ContentView: View {
     /// The gear in the toolbar, on every screen: choose the detection method.
     private var settingsButton: some View {
         Button("Detection", systemImage: "gearshape") { model.isShowingSettings = true }
-            .help("Choose what finds personal data: Apple Intelligence, the AutoRedact model or rules only")
+            .help("Choose what finds personal data: AutoRedact AI, Apple Intelligence or rules only")
     }
 
     @ViewBuilder

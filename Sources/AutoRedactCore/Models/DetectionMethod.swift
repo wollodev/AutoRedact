@@ -2,10 +2,10 @@ import Foundation
 
 /// What supports the fixed rules in finding personal information.
 public enum DetectionMethod: String, CaseIterable, Sendable {
+    /// AutoRedact's own small model, which ships with the app (see `TrainedModel`). The default.
+    case trainedModel
     /// Rules only: fixed formats, labels, titles and address blocks. Fastest, and misses what stands in running text.
     case rules
-    /// AutoRedact's own small model, which ships with the app (see `TrainedModel`).
-    case trainedModel
     /// The language model built into the system with Apple Intelligence (see `SystemModel`).
     case systemModel
 
@@ -18,9 +18,10 @@ public enum DetectionMethod: String, CaseIterable, Sendable {
         }
     }
 
-    /// The choice that finds most on this device.
-    public static var best: DetectionMethod {
-        [.systemModel, .trainedModel].first(where: \.isAvailable) ?? .rules
+    /// The method used unless the user chooses another: AutoRedact's own model, which is fast and works
+    /// on every device. Should it be missing, the system's language model or the rules alone.
+    public static var standard: DetectionMethod {
+        [.trainedModel, .systemModel].first(where: \.isAvailable) ?? .rules
     }
 
     /// What the method proposes to redact on a page. Empty with rules only. Nil when a model that

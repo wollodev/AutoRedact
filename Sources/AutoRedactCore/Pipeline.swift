@@ -16,7 +16,7 @@ public struct PipelineProgress: Sendable {
 
 public enum Pipeline {
     /// Loads a file, runs OCR and detects sensitive information. Everything runs on this device.
-    public static func process(url: URL, method: DetectionMethod = .best,
+    public static func process(url: URL, method: DetectionMethod = .standard,
                                progress: (@Sendable (PipelineProgress) -> Void)? = nil) async throws -> RedactionDocument {
         try await process(inputs: [.file(url)], method: method, progress: progress)
     }
@@ -25,7 +25,7 @@ public enum Pipeline {
     ///
     /// `method` chooses what supports the rules in finding personal information. A choice that is
     /// not available on this device falls back to the rules alone.
-    public static func process(inputs: [DocumentInput], method: DetectionMethod = .best,
+    public static func process(inputs: [DocumentInput], method: DetectionMethod = .standard,
                                progress: (@Sendable (PipelineProgress) -> Void)? = nil) async throws -> RedactionDocument {
         progress?(PipelineProgress(step: .loading, fraction: 0))
         let pages = try inputs.flatMap { try DocumentLoader.load($0) }

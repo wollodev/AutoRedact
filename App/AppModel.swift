@@ -40,13 +40,13 @@ final class AppModel {
         }
     }
 
-    /// The chosen way, or the best one that works here if the chosen one is not available at the moment.
-    var effectiveDetectionMethod: DetectionMethod { detectionMethod.isAvailable ? detectionMethod : .best }
+    /// The chosen way, or the standard one if the chosen one is not available at the moment.
+    var effectiveDetectionMethod: DetectionMethod { detectionMethod.isAvailable ? detectionMethod : .standard }
 
     private static let detectionMethodKey = "nameDetection" // the name it had when only names were covered
     private static var storedDetectionMethod: DetectionMethod {
         let stored = UserDefaults.standard.string(forKey: detectionMethodKey).flatMap(DetectionMethod.init(rawValue:))
-        return stored.flatMap { $0.isAvailable ? $0 : nil } ?? .best
+        return stored.flatMap { $0.isAvailable ? $0 : nil } ?? .standard
     }
 
     private var documentName = "Scan"
