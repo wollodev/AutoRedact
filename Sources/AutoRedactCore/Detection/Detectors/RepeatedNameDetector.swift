@@ -1,5 +1,6 @@
 /// Redacts a name everywhere once it has been found somewhere, across all pages:
 /// "Herr Bergmann" in the letter text after "Maximilian Bergmann" in the address block.
+/// Only names found by a rule count; guesses of the language model are not repeated.
 struct RepeatedNameDetector {
     let lexicon: Lexicon
     /// Shorter words are too likely to be ordinary words.
@@ -23,7 +24,7 @@ struct RepeatedNameDetector {
         var names = Set<String>()
         for (page, pageHits) in zip(pages, hits) {
             for (index, line) in page.lines.enumerated() {
-                for hit in pageHits.hits(inLine: index) where hit.category == .name {
+                for hit in pageHits.hits(inLine: index) where hit.category == .name && hit.isConfirmed {
                     for word in line.text[hit.range].split(whereSeparator: { !$0.isLetter && $0 != "-" }) {
                         if word.count >= minimumLength, word.first?.isUppercase == true, !lexicon.isStopWord(word) {
                             names.insert(String(word))

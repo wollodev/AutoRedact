@@ -22,6 +22,8 @@ final class AppModel {
     var findings: [Finding] = []
     var previewFinal = false
     var isImporting = false
+    var isScanning = false
+    var isPickingPhotos = false
     var isExporting = false
     var errorMessage: String?
     var sharedFile: SharedFile?
@@ -37,8 +39,18 @@ final class AppModel {
 
     // MARK: Loading
 
-    /// PDFs and images from a file picker, drag and drop or "Open With". Several files become one document.
-    func load(files urls: [URL]) {
+    /// Opens files as a new document, replacing the current one. Used for "Open With".
+    func open(files urls: [URL]) {
+        load(files: urls, append: false)
+    }
+
+    /// Adds files from a picker or drag and drop. While a document is open they are appended as further
+    /// pages, so several files, photos and scans end up in one PDF.
+    func add(files urls: [URL]) {
+        load(files: urls, append: hasDocument)
+    }
+
+    private func load(files urls: [URL], append: Bool) {
         guard let first = urls.first else { return }
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -49,10 +61,10 @@ final class AppModel {
             let copy = folder.appendingPathComponent(url.lastPathComponent)
             return (try? FileManager.default.copyItem(at: url, to: copy)) != nil ? .file(copy) : nil
         }
-        start(inputs, name: first.deletingPathExtension().lastPathComponent)
+        start(inputs, name: first.deletingPathExtension().lastPathComponent, append: append)
     }
 
-    private func start(_ inputs: [DocumentInput], name: String) {
+    private func start(_ inputs: [DocumentInput], name: String, append: Bool) {
         guard !inputs.isEmpty else {
             errorMessage = LoadError.unreadable.localizedDescription
             phase = pages.isEmpty ? .empty : .ready
@@ -62,10 +74,21 @@ final class AppModel {
         Task {
             do {
                 let document = try await Task.detached(priority: .userInitiated) { try Pipeline.process(inputs: inputs) }.value
-                pages = document.pages
-                findings = document.findings
-                documentName = name
-                previewFinal = false
+                if append {
+                    // Findings of the new pages point behind the pages that are already there.
+                    let offset = pages.count
+                    findings += document.findings.map { finding in
+                        var finding = finding
+                        finding.pageIndex += offset
+                        return finding
+                    }
+                    pages += document.pages
+                } else {
+                    pages = document.pages
+                    findings = document.findings
+                    documentName = name
+                    previewFinal = false
+                }
                 phase = .ready
             } catch {
                 errorMessage = error.localizedDescription
@@ -136,22 +159,24 @@ final class AppModel {
     }
 
     /// Images picked from the photo library.
-    func load(photos items: [PhotosPickerItem]) {
+    func add(photos items: [PhotosPickerItem]) {
         guard !items.isEmpty else { return }
+        let append = hasDocument
         phase = .processing
         Task {
             var inputs: [DocumentInput] = []
             for item in items {
                 if let data = try? await item.loadTransferable(type: Data.self) { inputs.append(.imageData(data)) }
             }
-            start(inputs, name: defaultName)
+            start(inputs, name: defaultName, append: append)
         }
     }
 
     /// Pages captured with the document camera.
-    func load(scans images: [UIImage]) {
+    func add(scans images: [UIImage]) {
         guard !images.isEmpty else { return }
-        start(images.compactMap { $0.jpegData(compressionQuality: 0.9) }.map(DocumentInput.imageData), name: defaultName)
+        start(images.compactMap { $0.jpegData(compressionQuality: 0.9) }.map(DocumentInput.imageData),
+              name: defaultName, append: hasDocument)
     }
 
     private var defaultName: String { NSLocalizedString("Scan", comment: "Default document name") }

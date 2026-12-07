@@ -1,5 +1,8 @@
 import AutoRedactCore
 import SwiftUI
+#if os(iOS)
+import VisionKit
+#endif
 
 /// Shown while a document is loaded: the pages with their markers, the list of findings and the export.
 /// macOS uses a sidebar and the window toolbar, iOS a bottom bar and a sheet.
@@ -24,7 +27,8 @@ struct EditorView: View {
         }
         .toolbar {
             ToolbarItemGroup {
-                Button("Open", systemImage: "folder") { model.isImporting = true }
+                Button("Add Pages", systemImage: "plus") { model.isImporting = true }
+                    .help("Adds more files as further pages of this document")
                 Toggle("Preview", systemImage: "eye", isOn: $model.previewFinal)
                     .help("Shows the result exactly as it will be exported")
                 Button("Export", systemImage: "square.and.arrow.up") { model.export() }
@@ -43,7 +47,14 @@ struct EditorView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Close", systemImage: "xmark") { model.close() }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Menu("Add Pages", systemImage: "plus") {
+                        if VNDocumentCameraViewController.isSupported {
+                            Button("Scan Document", systemImage: "camera") { model.isScanning = true }
+                        }
+                        Button("Choose Photos", systemImage: "photo.on.rectangle") { model.isPickingPhotos = true }
+                        Button("Choose Files", systemImage: "folder") { model.isImporting = true }
+                    }
                     if model.isExporting {
                         ProgressView()
                     } else {

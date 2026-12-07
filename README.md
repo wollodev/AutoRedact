@@ -69,7 +69,7 @@ To build the macOS app from the command line instead:
 
 This writes `build/AutoRedact.app`. It is signed to run locally, which is enough for the Mac that built it.
 
-On the Mac, drop a file on the window or choose one. On iPhone and iPad, scan a document, choose photos or choose files. Several pages or files are combined into one document. Click or tap a marker to keep that text visible, add your own redactions by dragging on the page (on iOS, switch on the draw button first), pinch to zoom, and export or share the redacted PDF.
+On the Mac, drop files on the window or choose them. On iPhone and iPad, scan a document, choose photos or choose files. Several pages or files are combined into one document, and you can keep adding pages to an open document with the plus button or by dropping more files. Click or tap a marker to keep that text visible, add your own redactions by dragging on the page (on iOS, switch on the draw button first), pinch to zoom, and export or share the redacted PDF.
 
 ## Command-line use
 
@@ -144,7 +144,7 @@ swift test
 ## Roadmap
 
 - More document languages (Portuguese, Polish, the Scandinavian languages)
-- Batch processing in the app
+- Processing several separate documents in one go, each into its own redacted PDF
 - Optional text-preserving redaction for digital PDFs
 - Windows and Linux versions
 

@@ -265,4 +265,38 @@ final class DetectorTests: XCTestCase {
         ])
         XCTAssertEqual(found, [])
     }
+
+    // MARK: Over-redaction found in real sample bills
+
+    func testOrdinaryWordsAreNotNames() {
+        let found = detect([
+            "Preis pro Einheit",
+            "Alle Preise inklusive Mehrwertsteuer",
+            "Tarif Gamma",
+            "Netz",
+            "Netznutzung Arbeit",
+            "Mein Konto",
+            "Bitte beachten Sie die Frist",
+            "Bei Fragen helfen wir gerne",
+            "Kleines Lexikon zur EEG Umlage",
+            "Unser Service für Sie",
+            "Neuer Abschlag ab Januar",
+        ])
+        XCTAssertEqual(found, [])
+    }
+
+    func testTownIsNotANameElsewhere() {
+        // "Sitz München" stands above an address in a letter footer; the town is known from the postcode.
+        let found = detect(["Sitz München", "Emmy-Noether-Straße 2", "80992 München"])
+        XCTAssertEqual(found, ["Emmy-Noether-Straße 2", "80992 München"])
+    }
+
+    func testStreetWithoutSpaceBeforeNumber() {
+        XCTAssertEqual(detect(["Lieferstelle: Musterweg1, 86150 Augsburg"]), ["Musterweg1", "86150 Augsburg"])
+    }
+
+    func testNextLabelIsNotTheValue() {
+        let found = detect(["Kundennummer Rechnungsnummer 0000000000"])
+        XCTAssertEqual(found, ["0000000000"])
+    }
 }

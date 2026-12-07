@@ -30,3 +30,6 @@
 "Manual redaction" = "Eigene Schwärzung";
 "redacted" = "geschwärzt";
 "Scan" = "Scan";
+"Add Pages" = "Seiten hinzufügen";
+"New" = "Neu";
+"Adds more files as further pages of this document" = "Fügt weitere Dateien als zusätzliche Seiten dieses Dokuments hinzu";

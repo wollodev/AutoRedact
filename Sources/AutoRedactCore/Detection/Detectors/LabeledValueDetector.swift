@@ -13,9 +13,11 @@ struct LabeledValueDetector: SpanDetector {
 
     func detect(in page: TextPage, hits: PageHits) {
         let separator = #"\s*\.?\s*:?\s*[#]?\s*"#
-        let labelWithValue = "(?i)\\b\(labels)\(separator)(\(value))"
+        // The value never starts with another label: in a table header such as
+        // "Kundennummer Rechnungsnummer 4711" the number belongs to the second label.
+        let labelWithValue = "(?i)\\b\(labels)\(separator)(?!\(labels))(\(value))"
         let labelAlone = "(?i)^\\W*\(labels)\\s*[:.\\#]?\\s*$"
-        let valueAtStart = "(?i)^\\s*:?\\s*\\#?\\s*(\(value))"
+        let valueAtStart = "(?i)^\\s*:?\\s*\\#?\\s*(?!\(labels))(\(value))"
 
         for (index, line) in page.lines.enumerated() {
             for range in Regex.matches(labelWithValue, in: line.text, group: 1) where accepts(line.text[range]) {

@@ -42,8 +42,8 @@ extension Vocabulary {
             PatternRule(.id, #"\bATU\s?\d{8}\b"#),
             // Swiss company number: CHE-123.456.789 MWST
             PatternRule(.id, #"\bCHE-?\d{3}\.\d{3}\.\d{3}(?:\s?(?:MWST|TVA|IVA))?"#),
-            // Street as one word: "Rosenweg 7a", "Bahnhofstrasse 12", "Franz-Josefs-Kai 27"
-            PatternRule(.address, #"\b[A-ZÄÖÜ][\wäöüß\-.]*\#(germanStreetSuffix)\s+\#(Patterns.houseNumber)"#),
+            // Street as one word: "Rosenweg 7a", "Bahnhofstrasse 12", "Franz-Josefs-Kai 27", also "Musterweg1"
+            PatternRule(.address, #"\b[A-ZÄÖÜ][\wäöüß\-.]*\#(germanStreetSuffix)\s*\#(Patterns.houseNumber)"#),
             // Street as separate words: "Mariahilfer Straße 12/3/7", "Alter Markt Platz 3"
             PatternRule(.address, #"\b(?:[A-ZÄÖÜ][\wäöüß\-.]*\s){1,2}(?:Straße|Strasse|Str\.|Weg|Platz|Allee|Gasse|Ring|Damm|Ufer|Chaussee|Gürtel|Zeile|Kai|Promenade)\s+\#(Patterns.houseNumber)"#),
             // Street with a preposition: "Am Hang 3", "An der Alster 12"
@@ -63,6 +63,8 @@ extension Vocabulary {
             "Juli", "August", "September", "Oktober", "November", "Dezember", "Jahr", "Monat", "Monate", "Uhr", "Kwh", "Ergebnis",
             "Kunde", "Kundin", "Kunden", "Bewohner", "Eigentümer", "Nachbarn", "Mitglieder", "Hallo", "Liebe", "Lieber",
             "Partner", "Immobilien", "Wohnungsbau", "Gesellschaft", "Genossenschaft", "Stadtwerke",
+            "Sitz", "Amtsgericht", "Registergericht", "Handelsregister", "Geschäftsführer", "Geschäftsführung", "Vorsitzender",
+            "Aufsichtsrat", "Vorstand", "Kundenservice", "Kundencenter", "Postfach", "Netz", "Preis", "Tarif", "Konto",
             // Austria and Switzerland
             "Jänner", "Feber", "Liegenschaft", "Akonto", "Akontozahlung", "Akontozahlungen", "Saldo", "Heizkostenabrechnung",
             "Jahresabrechnung", "Hauswart", "Hauswartung", "Hausbesorger", "Kehricht", "Warmwasser", "Kaltwasser", "Mietzins",

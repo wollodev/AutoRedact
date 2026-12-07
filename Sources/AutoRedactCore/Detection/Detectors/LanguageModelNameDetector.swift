@@ -1,31 +1,56 @@
 import Foundation
 import NaturalLanguage
 
-/// Finds names with the on-device language model, which knows many first and last names.
+/// Finds full names with the on-device language model, which knows many first and last names.
+///
+/// The model sees only short pieces of text and often takes ordinary words for names ("Preis", "Netz",
+/// "Mein Konto"). So a guess only counts when it looks like a first and last name: at least two words,
+/// none of them an ordinary or grammatical word. Single names are left to the rule-based detectors.
 struct LanguageModelNameDetector: SpanDetector {
     let lexicon: Lexicon
 
+    /// Word classes that never occur in a person's name.
+    private let functionWordClasses: Set<NLTag> = [
+        .determiner, .pronoun, .preposition, .conjunction, .particle, .interjection, .adverb, .verb, .number,
+    ]
+
     func detect(in page: TextPage, hits: PageHits) {
         let language = dominantLanguage(of: page)
-        let tagger = NLTagger(tagSchemes: [.nameType])
+        let tagger = NLTagger(tagSchemes: [.nameType, .lexicalClass])
+        let towns = hits.towns()
 
         for (index, line) in page.lines.enumerated() {
             let text = line.text
+            let wholeLine = text.startIndex..<text.endIndex
             tagger.string = text
-            if let language { tagger.setLanguage(language, range: text.startIndex..<text.endIndex) }
-            tagger.enumerateTags(in: text.startIndex..<text.endIndex, unit: .word, scheme: .nameType,
+            if let language { tagger.setLanguage(language, range: wholeLine) }
+
+            var candidates: [Range<String.Index>] = []
+            tagger.enumerateTags(in: wholeLine, unit: .word, scheme: .nameType,
                                  options: [.omitWhitespace, .omitPunctuation, .joinNames]) { tag, range in
-                if tag == .personalName, looksLikeName(text[range]) {
-                    hits.add(range, inLine: index, as: .name)
-                }
+                if tag == .personalName { candidates.append(range) }
                 return true
+            }
+            for range in candidates where looksLikeFullName(text[range]) && !containsFunctionWord(range, tagger: tagger)
+                && !text[range].split(separator: " ").contains(where: { towns.contains(String($0)) }) {
+                hits.add(range, inLine: index, as: .name, isConfirmed: false)
             }
         }
     }
 
-    private func looksLikeName(_ candidate: Substring) -> Bool {
-        candidate.count >= 3 && candidate.first?.isUppercase == true && !candidate.contains(where: \.isNumber)
-            && !candidate.split(separator: " ").contains(where: { lexicon.isStopWord($0) })
+    private func looksLikeFullName(_ candidate: Substring) -> Bool {
+        let words = candidate.split(separator: " ")
+        return words.count >= 2
+            && words.allSatisfy { $0.first?.isUppercase == true && !$0.contains(where: \.isNumber) && !lexicon.isStopWord($0) }
+    }
+
+    private func containsFunctionWord(_ range: Range<String.Index>, tagger: NLTagger) -> Bool {
+        var found = false
+        tagger.enumerateTags(in: range, unit: .word, scheme: .lexicalClass, options: [.omitWhitespace, .omitPunctuation]) { tag, _ in
+            if let tag, functionWordClasses.contains(tag) { found = true }
+            return !found
+        }
+        return found
     }
 
     /// The language that dominates the page, limited to the supported ones.

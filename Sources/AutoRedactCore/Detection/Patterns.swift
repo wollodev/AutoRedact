@@ -76,5 +76,5 @@ enum Patterns {
 
     /// Four-digit postcode and town, as in Austria, Switzerland, Belgium and Luxembourg: "8001 Zürich",
     /// "A-1060 Wien". Four digits are often years or amounts, so `ShortPostcodeDetector` checks the context.
-    static let fourDigitPostcodeAndTown = #"(?<![\d.,'’/])(?:(?:A|AT|CH|FL|LI|B|BE|L|LU)-\s?)?\d{4}\s+\#(town)"#
+    static let fourDigitPostcodeAndTown = #"(?<![\d.,'’/\-])(?:(?:A|AT|CH|FL|LI|B|BE|L|LU)-\s?)?\d{4}\s+\#(town)"#
 }

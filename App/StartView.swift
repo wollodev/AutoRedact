@@ -1,16 +1,11 @@
 import SwiftUI
 #if os(iOS)
-import PhotosUI
 import VisionKit
 #endif
 
 /// Shown while no document is loaded.
 struct StartView: View {
     @Bindable var model: AppModel
-    #if os(iOS)
-    @State private var showScanner = false
-    @State private var photoItems: [PhotosPickerItem] = []
-    #endif
 
     var body: some View {
         VStack(spacing: 14) {
@@ -26,12 +21,12 @@ struct StartView: View {
             #else
             Spacer()
             if VNDocumentCameraViewController.isSupported {
-                Button { showScanner = true } label: {
+                Button { model.isScanning = true } label: {
                     Label("Scan Document", systemImage: "camera").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
             }
-            PhotosPicker(selection: $photoItems, maxSelectionCount: 30, selectionBehavior: .ordered, matching: .images) {
+            Button { model.isPickingPhotos = true } label: {
                 Label("Choose Photos", systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)
@@ -50,15 +45,6 @@ struct StartView: View {
             RoundedRectangle(cornerRadius: 16)
                 .strokeBorder(Color.secondary.opacity(0.4), style: StrokeStyle(lineWidth: 2, dash: [8]))
                 .padding(24)
-        }
-        #else
-        .fullScreenCover(isPresented: $showScanner) {
-            DocumentScanner { model.load(scans: $0) }.ignoresSafeArea()
-        }
-        .onChange(of: photoItems) { _, items in
-            guard !items.isEmpty else { return }
-            model.load(photos: items)
-            photoItems = []
         }
         #endif
     }

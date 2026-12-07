@@ -4,7 +4,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Files dropped on the Dock icon or opened via "Open With".
     func application(_ application: NSApplication, open urls: [URL]) {
-        AppModel.shared.load(files: urls)
+        AppModel.shared.open(files: urls)
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
@@ -25,6 +25,7 @@ struct AutoRedactApp: App {
         }
         .commands {
             CommandGroup(replacing: .newItem) {
+                Button("New") { model.close() }.keyboardShortcut("n").disabled(!model.hasDocument)
                 Button("Open …") { model.isImporting = true }.keyboardShortcut("o")
                 Button("Export Redacted PDF …") { model.export() }
                     .keyboardShortcut("e")
@@ -33,7 +34,7 @@ struct AutoRedactApp: App {
         }
         #else
         WindowGroup {
-            content.onOpenURL { model.load(files: [$0]) }
+            content.onOpenURL { model.open(files: [$0]) }
         }
         #endif
     }
@@ -41,11 +42,13 @@ struct AutoRedactApp: App {
     private var content: some View {
         ContentView(model: model)
             #if DEBUG
-            // For automated screenshots: launch with `-openFile <path>`.
+            // For automated screenshots: launch with `-openFile <path>`, optionally `-addFile <path>`.
             .task {
-                if let path = UserDefaults.standard.string(forKey: "openFile") {
-                    model.load(files: [URL(fileURLWithPath: path)])
-                }
+                guard let path = UserDefaults.standard.string(forKey: "openFile") else { return }
+                model.open(files: [URL(fileURLWithPath: path)])
+                guard let second = UserDefaults.standard.string(forKey: "addFile") else { return }
+                while !model.hasDocument { try? await Task.sleep(for: .milliseconds(200)) }
+                model.add(files: [URL(fileURLWithPath: second)])
             }
             #endif
     }

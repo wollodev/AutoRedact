@@ -1,20 +1,38 @@
 import AutoRedactCore
 import SwiftUI
+#if os(iOS)
+import PhotosUI
+#endif
 
 /// The root view: start screen, progress or editor, plus everything that is the same on all platforms.
 struct ContentView: View {
     @Bindable var model: AppModel
+    #if os(iOS)
+    @State private var photoItems: [PhotosPickerItem] = []
+    #endif
 
     var body: some View {
         container
             .fileImporter(isPresented: $model.isImporting, allowedContentTypes: [.pdf, .image], allowsMultipleSelection: true) { result in
-                if case .success(let urls) = result { model.load(files: urls) }
+                if case .success(let urls) = result { model.add(files: urls) }
             }
             .dropDestination(for: URL.self) { urls, _ in
                 guard !urls.isEmpty else { return false }
-                model.load(files: urls)
+                model.add(files: urls)
                 return true
             }
+            #if os(iOS)
+            .fullScreenCover(isPresented: $model.isScanning) {
+                DocumentScanner { model.add(scans: $0) }.ignoresSafeArea()
+            }
+            .photosPicker(isPresented: $model.isPickingPhotos, selection: $photoItems, maxSelectionCount: 30,
+                          selectionBehavior: .ordered, matching: .images)
+            .onChange(of: photoItems) { _, items in
+                guard !items.isEmpty else { return }
+                model.add(photos: items)
+                photoItems = []
+            }
+            #endif
             .alert("Error", isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
                 Button("OK") {}
             } message: {
