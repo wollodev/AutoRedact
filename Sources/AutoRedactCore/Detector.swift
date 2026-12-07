@@ -33,9 +33,9 @@ public struct Detector {
     (?:(?:Kunden|Vertrags|Vertragskonto|Zähler|Mieter|Rechnungs|Objekt|Wohnungs|Einheiten|Steuer|Personal|\
     Versicherungs|Versicherungsschein|Versicherten|Mitglieds|Akten|Buchungs|Debitoren|Kreditoren|Mandats|Geschäftspartner|\
     Ausweis|Policen?|Verbrauchsstellen|Abnahmestellen|Liegenschafts|Nutzer|Bestell|Auftrags|Beleg|Vorgangs|\
-    Referenz|Sozialversicherungs|Rentenversicherungs|Verwaltungs|Abrechnungs|Geräte|Kassen)[\\s\\-]?\
+    Referenz|Sozialversicherungs|Rentenversicherungs|Verwaltungs|Abrechnungs|Geräte|Kassen|AHV|SV|Firmenbuch|Liegenschafts|Mietvertrags|Dossier)[\\s\\-]?\
     (?:nummer|nr\\.?|no\\.?|ID|kennung|zeichen)\
-    |Aktenzeichen|Az\\.|Mandatsreferenz|Gläubiger-?ID(?:entifikationsnummer)?|Steuer-?ID|IdNr\\.?|St\\.?-?Nr\\.?\
+    |Aktenzeichen|Geschäftszahl|Aktenzahl|SVNR|VSNR|AHVN13|ZVR(?:-Zahl)?|DVR(?:-?Nr\\.?|-?Nummer)?|UID(?:-?Nr\\.?|-?Nummer)?|Az\\.|Mandatsreferenz|Gläubiger-?ID(?:entifikationsnummer)?|Steuer-?ID|IdNr\\.?|St\\.?-?Nr\\.?\
     |USt\\.?-?Id(?:Nr)?\\.?|Unser Zeichen|Ihr Zeichen|Vertragskonto|Kassenzeichen|Marktlokation|Messlokation\
     |MaLo(?:-ID)?|MeLo(?:-ID)?\
     |(?:Account|Acct\\.?|A/C|Customer|Client|Contract|Agreement|Invoice|Bill|Statement|Reference|Policy|Member(?:ship)?\
@@ -51,15 +51,18 @@ public struct Detector {
     private static let nameLabel = """
     (?i:Mieter(?:in)?|Vermieter(?:in)?|Eigentümer(?:in)?|Vorname|Nachname|Kontoinhaber(?:in)?|Inhaber(?:in)?|\
     Empfänger(?:in)?|Zahlungsempfänger|Ansprechpartner(?:in)?|Sachbearbeiter(?:in)?|Bearbeiter(?:in)?|\
-    Nutzer(?:in)?|Verwalter(?:in)?|Hausverwaltung|Full\\sname|First\\sname|Last\\sname|Surname|Name|Tenant|Landlord|\
+    Nutzer(?:in)?|Verwalter(?:in)?|Hausverwaltung|Mieterschaft|Vermieterschaft|Bewirtschafter(?:in)?|Full\\sname|First\\sname|Last\\sname|Surname|Name|Tenant|Landlord|\
     Account\\sholder|Account\\sname|Owner|Recipient|Payee|Beneficiary|Contact(?:\\sperson|\\sname)?|Customer(?:\\sname)?|\
     Client(?:\\sname)?|Attn\\.?|Attention|Policy\\s?holder|Insured|Patient|Employee|Bill(?:ed)?\\sto|Ship(?:ped)?\\sto|\
     Sold\\sto|Prepared\\sfor|Prepared\\sby|Issued\\sto|Signed(?:\\sby)?|Authori[sz]ed\\sby|Occupier|Resident|Lessee|Lessor)
     """
     private static let nameWord = "[A-ZÄÖÜ][\\wäöüß'’\\-]+"
 
-    private static let streetSuffix = "(?:straße|strasse|str\\.|weg|platz|allee|gasse|ring|damm|ufer|chaussee|steig|pfad)"
-    private static let houseNumber = "\\d{1,4}\\s?[a-zA-Z]?(?:\\s?[-–/]\\s?\\d{1,4}\\s?[a-zA-Z]?)?(?![.,]?\\d)(?![a-zA-Z])"
+    private static let streetSuffix = "(?i:straße|strasse|str\\.|weg|platz|allee|gasse|gässli|ring|damm|ufer|chaussee|steig|pfad|gürtel|zeile|kai|promenade|halde)"
+    /// House number, optionally with a range or the Austrian staircase/door form ("12/3/7", "Stiege 2, Top 7").
+    private static let houseNumber = "\\d{1,4}\\s?[a-zA-Z]?(?:\\s?[-–/]\\s?\\d{1,4}\\s?[a-zA-Z]?){0,3}(?![.,'’]?\\d)(?![a-zA-Z])(?:,?\\s(?:Stiege|Stg\\.|Top|Tür|Türe)\\s?\\d{1,3}[a-zA-Z]?)*"
+    /// Four-digit postcode and town (Austria, Switzerland, Liechtenstein). Only accepted in an address context.
+    private static let shortPostcode = "(?<![\\d.,'’/])(?:(?:A|AT|CH|FL|LI)-\\s?)?\\d{4}\\s+(?:(?:Bad|Sankt|St\\.|Neu|Alt|Groß|Gross|Klein|Ober|Unter|La|Le|Les)\\s)?[A-ZÄÖÜÉÈ][a-zäöüßéèêâôûàç]+(?:-[A-ZÄÖÜÉÈ]?[a-zäöüßéèêâôûàç]+)*(?:\\s(?:am|an der|im|bei|ob der|vor der|in der)\\s[A-ZÄÖÜ][a-zäöüß]+)?"
     private static let englishStreet = """
     (?i:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Drive|Dr|Boulevard|Blvd|Court|Ct|Place|Pl|Square|Sq|Terrace|Way|Close|\
     Crescent|Cres|Gardens|Grove|Parkway|Pkwy|Highway|Hwy|Circle|Cir|Trail|Mews)
@@ -83,16 +86,21 @@ public struct Detector {
         Rule("(?<![\\d.,])(?:\\d{4}[ \\-]){3}\\d{4}(?![\\d.,]\\d)", 0, .bank), // card numbers
         // Contact
         Rule("[A-Za-z0-9._%+\\-]+\\s?@\\s?[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}", 0, .contact),
-        Rule("(?i)\\b(?:Telefon|Telefax|Telephone|Tel|Fax|Mobile|Mobil|Handy|Fon|Phone|Cell|Ph)\\b\\.?\\s*:?\\s*(\\+?\\(?\\d[\\d /().\\-]{5,}\\d)", 1, .contact),
+        Rule("(?i)\\b(?:Mobiltelefon|Telefon|Telefax|Telephone|Tel|Fax|Mobile|Mobil|Handy|Natel|Festnetz|Direktwahl|Fon|Phone|Cell|Ph)\\b\\.?\\s*:?\\s*(\\+?\\(?\\d[\\d /().\\-]{5,}\\d)", 1, .contact),
         Rule("(?<![\\d.,])(?:\\+\\d{1,3}|0049)[\\d /().\\-]{6,}\\d", 0, .contact),
         Rule("(?<![\\d.,])0\\d{2,5}\\s?[/\\-]\\s?\\d[\\d \\-]{3,}\\d", 0, .contact),
         Rule("(?<![\\d.,£$€])0\\d{2,4}[ ]\\d{3,4}[ ]?\\d{3,4}(?![\\d.,]\\d)", 0, .contact),
+        Rule("(?<![\\d.,'’/])0\\d{2}[ ]\\d{3}[ ]\\d{2}[ ]\\d{2}(?![\\d.,])", 0, .contact), // Swiss: 044 123 45 67
+        Rule("(?<![\\d.,'’/])01[ ]\\d{3}[ ]?\\d{2}[ ]?\\d{2,3}(?![\\d.,])", 0, .contact), // Vienna: 01 234 56 78
         Rule("\\(\\d{3}\\)\\s?\\d{3}[ .\\-]\\d{4}(?!\\d)", 0, .contact),
         Rule("(?<![\\d.,\\-])\\d{3}[.\\-]\\d{3}[.\\-]\\d{4}(?![\\d\\-])", 0, .contact),
         // IDs
         Rule("(?i)\\b(?:geb\\.|geboren(?: am)?|Geburtsdatum|date of birth|D\\.?O\\.?B\\.?|born(?: on)?|birth ?date)\\s*:?\\s*\(birthDate)", 1, .id, .birthdate),
         Rule("(?<![\\d\\-])\\d{3}-\\d{2}-\\d{4}(?![\\d\\-])", 0, .id), // US social security number
         Rule("\\b[A-CEGHJ-PR-TW-Z]{2}\\s?\\d{2}\\s?\\d{2}\\s?\\d{2}\\s?[A-D]\\b", 0, .id), // UK national insurance number
+        Rule("(?<![\\d.])756\\.\\d{4}\\.\\d{4}\\.\\d{2}(?!\\d)", 0, .id), // Swiss AHV number
+        Rule("\\bATU\\s?\\d{8}\\b", 0, .id), // Austrian VAT number
+        Rule("\\bCHE-?\\d{3}\\.\\d{3}\\.\\d{3}(?:\\s?(?:MWST|TVA|IVA))?", 0, .id), // Swiss company number
         Rule("(?i)\\b\(idLabel)\\s*[:.]?\\s*\\#?\\s*(\(idValue))", 1, .id, .idValue),
         // Names
         Rule("\\b(?:Herrn|Herr|Frau|Familie|Fam\\.|Eheleute)\\s+((?:(?:Dr\\.|Prof\\.|med\\.|und|u\\.)\\s+)*\(nameWord)(?:\\s+(?:und\\s+|u\\.\\s+)?\(nameWord)){0,2})", 1, .name, .name),
@@ -102,7 +110,7 @@ public struct Detector {
         Rule("\\b\(nameLabel)\\s*:\\s*((?:(?:Herrn?|Frau|Dr\\.|Prof\\.|Mr\\.?|Mrs\\.?|Ms\\.?|Miss)\\s+)*\(nameWord)\\.?(?:\\s+(?:und\\s+|u\\.\\s+|and\\s+|&\\s+|von\\s+|van\\s+|de\\s+)?\(nameWord)\\.?){0,3})", 1, .name, .name),
         // Addresses, German
         Rule("\\b[A-ZÄÖÜ][\\wäöüß\\-.]*\(streetSuffix)\\s+\(houseNumber)", 0, .address),
-        Rule("\\b(?:[A-ZÄÖÜ][\\wäöüß\\-.]*\\s){1,2}(?:Straße|Strasse|Str\\.|Weg|Platz|Allee|Gasse|Ring|Damm|Ufer|Chaussee)\\s+\(houseNumber)", 0, .address),
+        Rule("\\b(?:[A-ZÄÖÜ][\\wäöüß\\-.]*\\s){1,2}(?:Straße|Strasse|Str\\.|Weg|Platz|Allee|Gasse|Ring|Damm|Ufer|Chaussee|Gürtel|Zeile|Kai|Promenade)\\s+\(houseNumber)", 0, .address),
         Rule("\\b(?:Am|An der|An den|Im|In der|In den|Zum|Zur|Auf dem|Auf der|Unter den|Hinter dem|Hinter der)\\s[A-ZÄÖÜ][\\wäöüß\\-]+\\s+\(houseNumber)", 0, .address),
         Rule("\\b(?:D-)?\\d{5}\\s+((?:(?:Bad|Sankt|St\\.|Neu|Alt|Groß|Klein|Hohen|Ober|Unter)\\s)?[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)*(?:\\s(?:am|an der|im|bei|ob der|vor der|in der)\\s[A-ZÄÖÜ][a-zäöüß]+)?)", 0, .address, .postcodeCity),
         // Addresses, English
@@ -124,6 +132,12 @@ public struct Detector {
         "Damen", "Herren", "Grüße", "Grüßen", "Freundlichen", "Hausverwaltung", "Verwaltung", "GmbH", "Dr.", "Prof.",
         "Herr", "Herrn", "Frau", "Familie", "Eheleute", "Betreff", "Januar", "Februar", "März", "April", "Mai", "Juni",
         "Juli", "August", "September", "Oktober", "November", "Dezember", "Jahr", "Monat", "Monate", "Uhr", "Kwh", "Ergebnis",
+        // Austria and Switzerland
+        "Jänner", "Feber", "Liegenschaft", "Akonto", "Akontozahlung", "Akontozahlungen", "Saldo", "Heizkostenabrechnung",
+        "Jahresabrechnung", "Hauswart", "Hauswartung", "Hausbesorger", "Kehricht", "Warmwasser", "Kaltwasser", "Mietzins",
+        "Miete", "CHF", "Franken", "Rappen", "Stiege", "Top", "Tür", "Rauchfangkehrer", "Kanal", "Kanalgebühr", "Müllgebühr",
+        "Verwaltungshonorar", "Rücklage", "Reparaturrücklage", "Total", "Zwischentotal", "Mieterschaft", "Vermieterschaft",
+        "Bewirtschaftung", "Schlussabrechnung", "Nachforderung", "Gutschrift", "Immo", "Verwaltungen",
         // English
         "Dear", "Sir", "Madam", "Miss", "Customer", "Customers", "Tenant", "Tenants", "Landlord", "Resident", "Occupier",
         "Valued", "Member", "Client", "Homeowner", "Invoice", "Statement", "Total", "Subtotal", "Amount", "Balance", "Due",
@@ -162,7 +176,8 @@ public struct Detector {
     }
 
     private static func isAmountOrDate(_ s: String) -> Bool {
-        isMatch("^(?:[€$£]\\s?)?(?:-?\\d{1,3}(?:[.,]\\d{3})*[.,]\\d{1,2}|-?\\d+[.,]\\d{1,2}|\\d{1,2}[./]\\d{1,2}[./]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})\\s?(?:€|EUR|Euro|USD|GBP|\\$|£)?$", s)
+        // Also Swiss notation: 1'234.50, CHF 12.50, 120.–
+        isMatch("^(?:(?:[€$£]|CHF|Fr\\.|EUR)\\s?)?(?:-?\\d{1,3}(?:[.,'’]\\d{3})*[.,]\\d{1,2}|-?\\d+[.,]\\d{1,2}|-?\\d{1,3}(?:[.'’]\\d{3})*\\.[-–—]{1,2}|\\d{1,2}[./]\\d{1,2}[./]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})\\s?(?:€|EUR|Euro|USD|GBP|CHF|Fr\\.|\\$|£)?$", s)
     }
 
     // MARK: Detection
@@ -237,6 +252,17 @@ public struct Detector {
                     }
                 }
 
+                // An IBAN that OCR split into two pieces on the same row ("... IBAN CH93" | "0076 2011 6238 5295 7").
+                if let head = Self.matches("\\b[A-Z]{2}\\d{2}(?:\\s?[A-Z0-9]{4}){0,6}\\s*$", in: text).first,
+                   let n = nearest(.right, to: l, in: lines),
+                   let tail = Self.matches("^\\s*[A-Z0-9]{4}(?:\\s?[A-Z0-9]{4})*(?:\\s?[A-Z0-9]{1,3})?(?![A-Za-z0-9])", in: lines[n].text).first {
+                    let length = (text[head] + lines[n].text[tail]).filter { $0.isLetter || $0.isNumber }.count
+                    if (15...34).contains(length) {
+                        add(p, l, head, .bank)
+                        add(p, n, tail, .bank)
+                    }
+                }
+
                 // Address blocks: a name on its own line, below a lone salutation or above a street address.
                 let addressLength = hits[p][l].filter { $0.category == .address }
                     .reduce(0) { $0 + text.distance(from: $1.range.lowerBound, to: $1.range.upperBound) }
@@ -265,6 +291,36 @@ public struct Detector {
                         add(p, l, range, .name)
                     }
                     return true
+                }
+            }
+        }
+
+        // Four-digit postcodes (Austria, Switzerland, Liechtenstein) look like years or amounts,
+        // so they only count next to a street, below a street line, with a country prefix, or alone on a line.
+        func addressShare(_ p: Int, _ l: Int) -> Double {
+            let text = pages[p][l].text
+            let covered = hits[p][l].filter { $0.category == .address }
+                .reduce(0) { $0 + text.distance(from: $1.range.lowerBound, to: $1.range.upperBound) }
+            return text.isEmpty ? 0 : Double(covered) / Double(text.count)
+        }
+        for (p, lines) in pages.enumerated() {
+            for (l, line) in lines.enumerated() {
+                let text = line.text
+                for range in Self.matches(Self.shortPostcode, in: text) {
+                    let value = text[range]
+                    let number = Int(value.drop(while: { !$0.isNumber }).prefix(4)) ?? 0
+                    let town = value.split(separator: " ").dropFirst().first.map(String.init) ?? ""
+                    if Self.stopWords.contains(town) { continue }
+                    let hasCountryPrefix = value.first?.isLetter == true
+                    let followsStreet = hits[p][l].contains {
+                        $0.category == .address && $0.range.upperBound <= range.lowerBound
+                            && text.distance(from: $0.range.upperBound, to: range.lowerBound) <= 3
+                    }
+                    let belowStreet = nearest(.above, to: l, in: lines).map { addressShare(p, $0) >= 0.6 } ?? false
+                    let aloneOnLine = text.trimmingCharacters(in: .whitespaces).count <= value.count + 1
+                    if hasCountryPrefix || followsStreet || belowStreet || (aloneOnLine && !(1900...2099).contains(number)) {
+                        add(p, l, range, .address)
+                    }
                 }
             }
         }

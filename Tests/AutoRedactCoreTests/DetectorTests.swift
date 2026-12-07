@@ -104,4 +104,60 @@ final class DetectorTests: XCTestCase {
         let text = Detector().analyze(pages: [lines]).redactedText
         XCTAssertEqual(text, ["Grundsteuer\t2.450,00 €\t306,25 €\nWasser\t3.912,40 €\t489,05 €"])
     }
+
+    func testSwissDocument() {
+        let found = detect([
+            "Herr",
+            "Urs Brunner",
+            "Bahnhofstrasse 12",
+            "8001 Zürich",
+            "Liegenschaft: Seefeldstrasse 45, 8008 Zürich",
+            "AHV-Nr. 756.1234.5678.97",
+            "Natel: 079 123 45 67   Tel. 044 123 45 67",
+            "IBAN CH93 0076 2011 6238 5295 7",
+            "UID: CHE-123.456.789 MWST",
+        ])
+        for expected in ["Urs Brunner", "Bahnhofstrasse 12", "8001 Zürich", "Seefeldstrasse 45", "8008 Zürich",
+                         "756.1234.5678.97", "079 123 45 67", "044 123 45 67", "CH93 0076 2011 6238 5295 7",
+                         "CHE-123.456.789 MWST"] {
+            XCTAssertTrue(found.contains(expected), "missing \(expected) in \(found)")
+        }
+    }
+
+    func testAustrianDocument() {
+        let found = detect([
+            "Frau Anna Gruber",
+            "Mariahilfer Straße 12/3/7",
+            "A-1060 Wien",
+            "Objekt: Franz-Josefs-Kai 27, 1010 Wien",
+            "SVNR: 1234 010180",
+            "Tel.: 01 234 56 78, Mobil 0664 1234567",
+            "IBAN: AT61 1904 3002 3457 3201",
+            "UID-Nr. ATU12345678",
+        ])
+        for expected in ["Anna Gruber", "Mariahilfer Straße 12/3/7", "A-1060 Wien", "Franz-Josefs-Kai 27", "1010 Wien",
+                         "1234 010180", "01 234 56 78", "0664 1234567", "AT61 1904 3002 3457 3201", "ATU12345678"] {
+            XCTAssertTrue(found.contains(expected), "missing \(expected) in \(found)")
+        }
+    }
+
+    func testFourDigitNumbersAreNotPostcodesWithoutAddressContext() {
+        let found = detect([
+            "Heizkostenabrechnung 2025",
+            "2025 Zürich Versicherung Prämie      1'234.50",
+            "Abrechnung 2024 Seite 1",
+            "Hauswartung                 CHF 4'800.00      600.00",
+            "Gehweg Reinigung            CHF 1'200.00      150.–",
+            "Verbrauch 1250 Liter, Zähler 4711 Wasser",
+            "Total                       Fr. 22'203.20",
+        ])
+        XCTAssertEqual(found, [])
+    }
+
+    func testIBANSplitAcrossTwoPieces() {
+        let head = TextLine(text: "Zahlbar bis 15.04.2026 auf IBAN CH93", rect: CGRect(x: 0.1, y: 0.5, width: 0.4, height: 0.012))
+        let tail = TextLine(text: "0076 2011 6238 5295 7", rect: CGRect(x: 0.52, y: 0.5, width: 0.3, height: 0.012))
+        let found = Detector().detect(pages: [[head, tail]]).map(\.text)
+        XCTAssertEqual(found, ["CH93", "0076 2011 6238 5295 7"])
+    }
 }

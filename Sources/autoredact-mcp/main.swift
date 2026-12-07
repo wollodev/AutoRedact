@@ -5,7 +5,7 @@ import Foundation
 // It lets an AI assistant redact a document on this Mac *before* looking at it: the assistant passes
 // file paths and gets back only the redacted result, never the original content.
 
-let serverVersion = "0.1.0"
+let serverVersion = "0.2.0"
 let defaultProtocolVersion = "2025-06-18"
 let maxPageImages = 10
 
@@ -22,7 +22,7 @@ let tools: [[String: Any]] = [[
     "description": """
     Blacks out personal information in PDFs or images (scans, photos) locally on this Mac and writes a new \
     redacted PDF. Names, postal addresses, bank details, phone numbers, e-mail addresses and ID numbers are \
-    removed; amounts, dates and cost items stay. Supports German and English documents.
+    removed; amounts, dates and cost items stay. Supports German (Germany, Austria, Switzerland) and English documents.
 
     IMPORTANT: If the user asks you to redact or anonymize a document and then analyze, summarize or otherwise \
     use it, call this tool first with the path. Do NOT read the original file yourself, neither before nor \

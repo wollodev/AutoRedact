@@ -23,7 +23,7 @@ The documents shown here are synthetic test data.
 - **Scan with the iPhone or iPad camera**: capture one or more pages, or pick photos and files, and get a single redacted PDF to share with any app.
 - **Review before export**: every finding is listed and marked on the page. Click a marker to keep that text visible, or drag on the page to add your own redaction.
 - **Real redaction**: the exported PDF contains only flattened page images with the black boxes burned in. There is no hidden text layer, and the original's metadata is not carried over.
-- **German and English** documents are supported, and the apps themselves are available in both languages.
+- **German and English** documents are supported, including the address, phone and ID formats of Germany, Austria, Switzerland, the UK and the US. The apps themselves are available in both languages.
 - **Works with Claude**: a local MCP server lets Claude redact a document before reading it.
 - **Command-line tool** for scripting and batch use.
 
