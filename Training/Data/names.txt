@@ -1,0 +1,134 @@
+# First names and surnames used to generate training lines. Whitespace separates names;
+# an underscore stands for a space inside a name ("de_Vries").
+
+[de.first]
+Maximilian Alexander Paul Leon Lukas Felix Jonas Elias Noah Finn Ben Luis Tim Jan Niklas Moritz Julian David Fabian Simon
+Tobias Florian Sebastian Daniel Michael Thomas Andreas Stefan Christian Markus Martin Peter Klaus Wolfgang Jürgen Dieter
+Hans Günter Helmut Horst Manfred Uwe Rainer Bernd Frank Ralf Holger Karsten Torsten Sven Lars Dirk Jörg Matthias Christoph
+Oliver Patrick Dennis Marcel Kevin Philipp Johannes Georg Heinrich Friedrich Karl Otto Wilhelm Ernst Walter Werner Gerhard
+Rolf Detlef Volker Axel Björn Hendrik Malte Ulrich Reinhard Siegfried Norbert Achim Armin Benedikt Clemens Konstantin
+Anna Maria Sophie Marie Emma Mia Hannah Lena Lea Laura Julia Lisa Sarah Katharina Christina Stefanie Nicole Sabine Petra
+Monika Ursula Renate Helga Ingrid Gisela Brigitte Karin Angelika Susanne Claudia Andrea Birgit Heike Martina Silke Anja
+Tanja Melanie Nadine Sandra Daniela Franziska Johanna Charlotte Emilia Clara Paula Greta Frieda Ida Luisa Miriam Vanessa
+Jasmin Carina Svenja Antje Elke Ute Gudrun Waltraud Erika Hildegard Margarete Elisabeth Ilse Irmgard Annette Bettina
+Cornelia Doris Kerstin Simone Yvonne Seraina Aylin Elif Mehmet Emre Murat Ayşe Fatma Zeynep Dragan Milan Jelena Agnieszka
+Hans-Peter Karl-Heinz Anne-Marie Eva-Maria Hans-Jürgen Klaus-Dieter Ann-Kathrin
+
+[de.last]
+Müller Schmidt Schneider Fischer Weber Meyer Wagner Becker Schulz Hoffmann Schäfer Koch Bauer Richter Klein Wolf Schröder
+Neumann Schwarz Zimmermann Braun Krüger Hofmann Hartmann Lange Schmitt Werner Schmitz Krause Meier Lehmann Schmid Schulze
+Maier Köhler Herrmann König Walter Mayer Huber Kaiser Fuchs Peters Lang Scholz Möller Weiß Jung Hahn Schubert Vogel
+Friedrich Keller Günther Frank Berger Winkler Roth Beck Lorenz Baumann Franke Albrecht Schuster Simon Ludwig Böhm Winter
+Kraus Schumacher Krämer Vogt Stein Jäger Sommer Groß Seidel Heinrich Brandt Haas Schreiber Graf Schulte Dietrich Ziegler
+Kuhn Kühn Pohl Engel Horn Busch Bergmann Voigt Sauer Arnold Wolff Pfeiffer Lindner Hübner Kramer Franz Beyer Wenzel
+Nowak Hauser Ebner Steiner Gruber Pichler Moser Hofer Leitner Aigner Brunner Bühler Gerber Zürcher Ammann Bachmann
+Kälin Odermatt Bühlmann Wiedemann Schönfeld Längle Hornung Casazza Yılmaz Kaya Demir Şahin Çelik Öztürk Yıldırım Kowalski
+Nowicki Petrović Jovanović Hoxha Nguyen Rossi Papadopoulos Ivanov Popescu
+Müller-Lüdenscheidt Schmidt-Rottluff Meyer-Landrut Leutheusser-Schnarrenberger von_Weizsäcker von_der_Heide zu_Guttenberg von_Arnim
+
+[en.first]
+James John Robert Michael William David Richard Joseph Thomas Charles Christopher Daniel Matthew Anthony Mark Donald Steven
+Paul Andrew Joshua Kenneth Kevin Brian George Edward Ronald Timothy Jason Jeffrey Ryan Jacob Gary Nicholas Eric Jonathan
+Stephen Larry Justin Scott Brandon Benjamin Samuel Gregory Alexander Patrick Jack Dennis Jerry Tyler Aaron Henry Oliver
+Harry Noah Liam Ethan Mason Logan Lucas Owen Connor Callum Ewan Rhys Declan Alfie Archie Freddie Theo Hugo Nathan Adam
+Mary Patricia Jennifer Linda Elizabeth Barbara Susan Jessica Sarah Karen Nancy Lisa Betty Margaret Sandra Ashley Kimberly
+Emily Donna Michelle Dorothy Carol Amanda Melissa Deborah Stephanie Rebecca Sharon Laura Cynthia Kathleen Amy Shirley
+Angela Helen Anna Brenda Pamela Nicole Emma Samantha Katherine Christine Debra Rachel Catherine Olivia Sophia Isabella
+Charlotte Amelia Grace Chloe Hannah Megan Zoe Priya Aisha Fatima Mohammed Wei Mei Hiroshi Carlos Jessica Minh Daniela
+Stefanie Hannah Siobhan Niamh Fiona Imogen Poppy Daisy Ruby Erin Abigail Madison Brittany Tiffany Heather Kayla
+
+[en.last]
+Smith Johnson Williams Brown Jones Garcia Miller Davis Rodriguez Martinez Hernandez Lopez Gonzalez Wilson Anderson Thomas
+Taylor Moore Jackson Martin Lee Perez Thompson White Harris Sanchez Clark Ramirez Lewis Robinson Walker Young Allen King
+Wright Scott Torres Nguyen Hill Flores Green Adams Nelson Baker Hall Rivera Campbell Mitchell Carter Roberts Evans Turner
+Phillips Parker Collins Edwards Stewart Morris Murphy Cook Rogers Morgan Cooper Peterson Bailey Reed Kelly Howard Ramos
+Kim Cox Ward Richardson Watson Brooks Wood James Bennett Gray Hughes Price Sanders Patel Myers Long Ross Foster Powell
+Jenkins Perry Russell Sullivan Bell Coleman Butler Henderson Barnes Fisher Simmons Graham Murray Hamilton Wallace
+Ferguson O'Connor O'Brien O'Neill McDonald MacDonald McCarthy Fraser Davies Whitfield Okafor Khan Singh Chen Wang
+Raman Lindqvist Hayes Christie Brand Abernathy Fitzgerald Gallagher Kowalczyk Hussain Begum Adeyemi Mensah
+Lloyd-Jones Smith-Barrow Fitzwilliam-Howard
+
+[fr.first]
+Jean Pierre Michel André Philippe Alain Bernard Jacques Daniel Christian Claude Patrick Nicolas Julien Thomas Antoine
+Alexandre Maxime Guillaume Sébastien Christophe Laurent Olivier Stéphane Frédéric Pascal Thierry Éric Vincent Bruno
+François Louis Hugo Lucas Léo Gabriel Raphaël Arthur Jules Adam Nathan Théo Mathis Baptiste Clément Quentin Romain
+Benoît Cédric Damien Fabrice Gilles Hervé Yves Rémi Xavier Karim Mehdi Youssef Mamadou Ibrahim
+Marie Nathalie Isabelle Sylvie Catherine Françoise Monique Christine Martine Valérie Sandrine Stéphanie Céline Sophie
+Julie Camille Léa Manon Chloé Emma Inès Jade Louise Alice Élodie Aurélie Émilie Pauline Charlotte Margaux Mathilde
+Océane Laure Hélène Brigitte Dominique Véronique Corinne Patricia Chantal Jacqueline Madeleine Geneviève Agnès Odile
+Amélie Clémence Justine Noémie Anaïs Fatima Aïcha Yasmine Leïla Aminata
+Jean-Pierre Jean-Luc Jean-Claude Marie-Claire Anne-Sophie Pierre-Yves Marie-Thérèse
+
+[fr.last]
+Martin Bernard Thomas Petit Robert Richard Durand Dubois Moreau Laurent Simon Michel Lefebvre Leroy Roux David Bertrand
+Morel Fournier Girard Bonnet Dupont Lambert Fontaine Rousseau Vincent Muller Lefèvre Faure André Mercier Blanc Guérin
+Boyer Garnier Chevalier François Legrand Gauthier Garcia Perrin Robin Clément Morin Nicolas Henry Roussel Mathieu
+Gautier Masson Marchand Duval Denis Dumont Marie Lemaire Noël Meyer Dufour Meunier Brun Blanchard Giraud Joly Rivière
+Lucas Brunet Gaillard Barbier Arnaud Martinez Gérard Roche Renard Schmitt Roy Leroux Colin Vidal Caron Picard Roger
+Fabre Aubert Lemoine Renaud Dumas Lacroix Olivier Philippe Bourgeois Pierre Benoît Rey Leclerc Payet Rolland Leclercq
+Guillaume Lecomte Vasseur Benali Girard Diallo Traoré Haddad Nguyen Cohen Da_Silva
+Le_Gall Le_Roux Le_Goff de_la_Tour de_Villiers du_Pont Saint-Martin Dupont-Moretti
+
+[es.first]
+Antonio José Manuel Francisco Juan David Javier Daniel Carlos Jesús Alejandro Miguel Rafael Pedro Ángel Pablo Sergio
+Fernando Jorge Luis Alberto Álvaro Adrián Diego Raúl Enrique Ramón Vicente Iván Rubén Óscar Andrés Joaquín Santiago
+Eduardo Víctor Roberto Mario Ignacio Jaime Marcos Hugo Martín Lucas Mateo Gonzalo Guillermo Emilio Salvador Tomás
+Agustín Felipe Ricardo Julio Alfonso Gabriel Samuel Nicolás Mohamed Youssef
+María Carmen Ana Isabel Laura Cristina Marta Lucía Elena Pilar Dolores Teresa Rosa Josefa Paula Sara Raquel Mercedes
+Beatriz Silvia Patricia Rocío Andrea Irene Julia Alba Nuria Sofía Inés Eva Mónica Sandra Susana Yolanda Montserrat
+Concepción Encarnación Rosario Esther Verónica Natalia Claudia Daniela Valeria Martina Carla Noelia Lorena Alicia
+Amparo Begoña Inmaculada Consuelo Remedios Fátima
+José_Luis Juan_Carlos María_José Ana_María Miguel_Ángel José_Antonio María_del_Carmen
+
+[es.last]
+García Rodríguez González Fernández López Martínez Sánchez Pérez Gómez Martín Jiménez Ruiz Hernández Díaz Moreno Muñoz
+Álvarez Romero Alonso Gutiérrez Navarro Torres Domínguez Vázquez Ramos Gil Ramírez Serrano Blanco Molina Morales Suárez
+Ortega Delgado Castro Ortiz Rubio Marín Sanz Núñez Iglesias Medina Garrido Cortés Castillo Santos Lozano Guerrero Cano
+Prieto Méndez Cruz Calvo Gallego Vidal León Márquez Herrera Peña Flores Cabrera Campos Vega Fuentes Carrasco Diez
+Caballero Reyes Nieto Aguilar Pascual Santana Herrero Lorenzo Montero Hidalgo Giménez Ibáñez Ferrer Durán Santiago
+Benítez Mora Vicente Vargas Arias Carmona Crespo Román Pastor Soto Sáez Velasco Moya Soler Parra Esteban Bravo Gallardo
+Rojas Pardo Merino Franco Espinosa Izquierdo Lara Rivas Silva Rivera Casado Arroyo Redondo Camacho Rey Vera Otero Luque
+Galán Montes Ríos Sierra Segura Carrillo Marcos Martí Soriano Mendoza
+de_la_Fuente del_Río de_la_Cruz de_los_Santos
+
+[it.first]
+Giuseppe Giovanni Antonio Mario Luigi Francesco Angelo Vincenzo Pietro Salvatore Carlo Franco Domenico Bruno Paolo
+Michele Giorgio Aldo Sergio Luciano Roberto Marco Andrea Stefano Alessandro Luca Matteo Lorenzo Davide Simone Federico
+Riccardo Fabio Massimo Claudio Enrico Daniele Giacomo Nicola Alberto Emanuele Tommaso Leonardo Gabriele Edoardo Filippo
+Cristian Alessio Mattia Samuele Pasquale Gennaro Raffaele Gianluca Gianni Enzo Dario Maurizio Renato Umberto
+Maria Anna Giuseppina Rosa Angela Giovanna Teresa Lucia Carmela Caterina Francesca Antonietta Carla Elena Concetta
+Rita Margherita Franca Paola Laura Giulia Chiara Sara Martina Valentina Alessandra Silvia Elisa Federica Roberta
+Monica Daniela Barbara Cristina Simona Claudia Sofia Aurora Alice Giorgia Beatrice Camilla Arianna Elisabetta Ilaria
+Serena Veronica Michela Sabrina Patrizia Donatella Graziella Loredana Ornella Nicoletta Emanuela
+Gian_Carlo Maria_Grazia Anna_Maria Pier_Luigi Maria_Teresa
+
+[it.last]
+Rossi Russo Ferrari Esposito Bianchi Romano Colombo Ricci Marino Greco Bruno Gallo Conti De_Luca Mancini Costa Giordano
+Rizzo Lombardi Moretti Barbieri Fontana Santoro Mariani Rinaldi Caruso Ferrara Galli Martini Leone Longo Gentile
+Martinelli Vitale Lombardo Serra Coppola De_Santis D'Angelo Marchetti Parisi Villa Conte Ferraro Ferri Fabbri Bianco
+Marini Grasso Valentini Messina Sala De_Angelis Gatti Pellegrini Palumbo Sanna Farina Rizzi Monti Cattaneo Morelli
+Amato Silvestri Mazza Testa Grassi Pellegrino Carbone Giuliani Benedetti Barone Rossetti Caputo Montanari Guerra
+Palmieri Bernardi Martino Fiore De_Rosa Ferretti Bellini Basile Riva Donati Piras Vitali Battaglia Sartori Neri
+Costantini Milani Pagano Ruggiero Sorrentino D'Amico Orlando Damiani Negri Castelli Olivieri Zanetti Brambilla
+Di_Stefano Dal_Lago Della_Valle Lo_Presti La_Rosa
+
+[nl.first]
+Jan Johannes Cornelis Hendrik Willem Pieter Gerrit Jacobus Petrus Dirk Adrianus Antonius Peter Hans Henk Kees Wim Piet
+Gerard Frans Rob Paul Marcel Erik Mark Bas Tim Tom Daan Sem Lucas Levi Finn Luuk Milan Jesse Thijs Sven Lars Niels
+Ruben Sander Jeroen Maarten Bart Wouter Joost Stijn Koen Bram Gijs Jasper Thomas Dennis Martijn Rik Stefan Vincent
+Arjen Jelle Sjoerd Wessel Floris Mohamed Youssef Mehmet
+Maria Johanna Anna Cornelia Elisabeth Wilhelmina Catharina Hendrika Petronella Adriana Margaretha Geertruida Anja
+Ingrid Marja Annemarie Monique Linda Esther Sandra Astrid Karin Petra Yvonne Marieke Sanne Lisa Emma Julia Sophie Lotte
+Fleur Anouk Eva Noor Tess Sara Femke Iris Maud Roos Britt Lieke Anne Laura Kim Ellen Mirjam Wilma Tineke Ineke Joke
+Truus Greetje Annelies Marloes Saskia Jolanda Yara Fatima Samira
+Jan-Willem Gert-Jan Anne-Marie Klaas-Jan
+
+[nl.last]
+Jansen Bakker Visser Smit Meijer Mulder Bos Vos Peters Hendriks Dekker Brouwer Dijkstra Smits Kok Jacobs Vermeulen
+Verhoeven Wouters Willems Maas Hoekstra Koster Prins Huisman Peeters Kuipers Postma Schouten Scholten Veenstra
+Post Kramer Gerritsen Martens Hermans Verbeek Timmermans Groen Wolters Driessen Sanders Evers Boer Bosch Jonker
+Hofman Blom Dijkman Hermsen Bosman Kuiper Zijlstra Zwart Veldhuis Douma Mol Hoogland Wijnen Nijhuis Goossens Claes
+Maes Janssens Mertens Lambrechts Aerts Desmet Dubois Lemmens Pauwels Michiels Hendrickx Stevens Wuyts Cools
+Yıldız El_Amrani Özdemir Kaya Bouzid Aydın
+de_Vries van_Dijk van_den_Berg de_Jong de_Boer de_Groot van_der_Meer van_Leeuwen van_der_Linden de_Haan de_Bruijn
+van_der_Heijden van_Beek de_Wit van_Dam van_den_Heuvel van_der_Veen de_Graaf ter_Horst ten_Brink van_'t_Hof

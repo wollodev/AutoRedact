@@ -7,7 +7,7 @@ import FoundationModels
 ///
 /// Only the model that runs on this device is used, never one of Apple's cloud models. Where it is
 /// missing, switched off or still downloading, detection works without it.
-public enum NameModel {
+public enum SystemNameModel {
     /// Whether the model can be used on this device right now.
     public static var isAvailable: Bool {
         #if canImport(FoundationModels)

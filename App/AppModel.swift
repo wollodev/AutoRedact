@@ -27,8 +27,31 @@ final class AppModel {
     var isExporting = false
     var errorMessage: String?
     var sharedFile: SharedFile?
+    var isShowingSettings = false
+    /// How far the running analysis has come.
+    var progress: PipelineProgress?
+
+    /// What finds names beyond the rules. The choice is remembered and applied to the open document at once.
+    var nameDetection: NameDetection = AppModel.storedNameDetection {
+        didSet {
+            guard nameDetection != oldValue else { return }
+            UserDefaults.standard.set(nameDetection.rawValue, forKey: AppModel.nameDetectionKey)
+            analyzeAgain()
+        }
+    }
+
+    /// The chosen way, or the best one that works here if the chosen one is not available at the moment.
+    var effectiveNameDetection: NameDetection { nameDetection.isAvailable ? nameDetection : .best }
+
+    private static let nameDetectionKey = "nameDetection"
+    private static var storedNameDetection: NameDetection {
+        let stored = UserDefaults.standard.string(forKey: nameDetectionKey).flatMap(NameDetection.init(rawValue:))
+        return stored.flatMap { $0.isAvailable ? $0 : nil } ?? .best
+    }
 
     private var documentName = "Scan"
+    /// The files and images of the open document, kept to analyze it again.
+    private var inputs: [DocumentInput] = []
 
     var hasDocument: Bool { phase == .ready }
     var activeCount: Int { findings.filter(\.enabled).count }
@@ -64,31 +87,56 @@ final class AppModel {
         start(inputs, name: first.deletingPathExtension().lastPathComponent, append: append)
     }
 
-    private func start(_ inputs: [DocumentInput], name: String, append: Bool) {
-        guard !inputs.isEmpty else {
+    private func start(_ newInputs: [DocumentInput], name: String, append: Bool) {
+        guard !newInputs.isEmpty else {
             errorMessage = LoadError.unreadable.localizedDescription
             phase = pages.isEmpty ? .empty : .ready
             return
         }
+        analyze(newInputs) { [self] document in
+            if append {
+                // Findings of the new pages point behind the pages that are already there.
+                let offset = pages.count
+                findings += document.findings.map { finding in
+                    var finding = finding
+                    finding.pageIndex += offset
+                    return finding
+                }
+                pages += document.pages
+                inputs += newInputs
+            } else {
+                pages = document.pages
+                findings = document.findings
+                inputs = newInputs
+                documentName = name
+                previewFinal = false
+            }
+        }
+    }
+
+    /// Analyzes the open document again, for example after the way names are found was changed.
+    /// Redactions the user drew by hand are kept.
+    private func analyzeAgain() {
+        guard hasDocument, !inputs.isEmpty else { return }
+        let drawnByHand = findings.filter { $0.category == .manual }
+        analyze(inputs) { [self] document in
+            pages = document.pages
+            findings = document.findings + drawnByHand
+        }
+    }
+
+    private func analyze(_ inputs: [DocumentInput], then use: @escaping (RedactionDocument) -> Void) {
         phase = .processing
+        progress = nil
+        let names = effectiveNameDetection
         Task {
             do {
-                let document = try await Task.detached(priority: .userInitiated) { try await Pipeline.process(inputs: inputs) }.value
-                if append {
-                    // Findings of the new pages point behind the pages that are already there.
-                    let offset = pages.count
-                    findings += document.findings.map { finding in
-                        var finding = finding
-                        finding.pageIndex += offset
-                        return finding
+                let document = try await Task.detached(priority: .userInitiated) {
+                    try await Pipeline.process(inputs: inputs, names: names) { progress in
+                        Task { @MainActor in AppModel.shared.progress = progress }
                     }
-                    pages += document.pages
-                } else {
-                    pages = document.pages
-                    findings = document.findings
-                    documentName = name
-                    previewFinal = false
-                }
+                }.value
+                use(document)
                 phase = .ready
             } catch {
                 errorMessage = error.localizedDescription
@@ -100,7 +148,7 @@ final class AppModel {
     // MARK: Editing
 
     func close() {
-        pages = []; findings = []; phase = .empty
+        pages = []; findings = []; inputs = []; phase = .empty
     }
 
     func toggle(_ id: Finding.ID) {

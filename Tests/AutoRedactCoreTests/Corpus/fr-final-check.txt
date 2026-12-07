@@ -1,0 +1,29 @@
+# Déclaration de sinistre
+Objet : dégât des eaux du 12 janvier 2026, contrat n° {id:MRH-4471-0082}
+Madame {name:Peyrichout},
+Dimanche soir, une canalisation a cédé dans l'appartement situé au-dessus du nôtre.
+La locataire, {name:Bérénice Aumasson}, a aussitôt appelé un dépanneur.
+Le plombier, {name:Yanis Belkacem}, de la société Sanitaire Vidalenc, est intervenu vers 21 heures.
+Notre voisin de palier, {name:Aurélien Chabrillac}, peut témoigner de l'étendue des dégâts.
+Le syndic, représenté par Monsieur {name:Fulcran Teissèdre}, a été prévenu.
+Je joins le devis de l'entreprise Peinture Rouquette, d'un montant de 2 180,00 €.
+Merci de verser l'indemnité sur le compte {bank:FR76 3000 6000 0112 3456 7890 189}.
+Vous pouvez me joindre au {contact:06 55 01 63 20}.
+Cordialement,
+{name:Clémentine Vayssettes}
+{address:9 rue de la Carreterie}, {address:84000 Avignon}
+
+# Facture d'artisan
+Menuiserie {name?:Sabatier} | Gérant : {name:Honoré Sabatier} | {address?:12 chemin des Garrigues}, {address?:34170 Castelnau-le-Lez}
+Facture n° {id?:2026-0147} | Date : 19/02/2026
+Client : {name:Capucine Reboul}, {address:5 rue des Étuves}, {address:34000 Montpellier}
+Désignation | Quantité | Prix unitaire | Total
+Placard en chêne sur mesure | 1 | 3 480,00 | 3 480,00
+Pose par {name:Gaëtan Malzac} et {name:Lilian Pouget} | 14 h | 62,00 | 868,00
+Déplacement | 2 | 35,00 | 70,00
+Total HT | 4 418,00
+TVA 10 % | 441,80
+Total TTC | 4 859,80 €
+La réception des travaux a été signée le 13/02/2026 par Madame {name:Reboul} et Monsieur {name:Malzac}.
+Règlement par virement sous 15 jours.
+SIRET {id?:812 345 678 00035}

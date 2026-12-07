@@ -40,8 +40,8 @@ The detectors, in the order they run:
 | `ShortPostcodeDetector` | Four-digit postcodes, only in an address context |
 | `NamePhraseDetector` | Names after a title, a letter opening or a label |
 | `AddressBlockNameDetector` | The name line of an address block |
-| `SuggestedNameDetector` | Full names suggested by the system's on-device language model (`NameModel`), where it is available |
-| `NameTaggerDetector` | Full names known to the system's small name tagger; the fallback without the language model |
+| `SuggestedNameDetector` | Full names suggested by AutoRedact's own model (`TrainedNameModel`) or the system's on-device language model (`SystemNameModel`) |
+| `NameTaggerDetector` | Full names known to the system's small name tagger; the last resort when no model could be asked |
 | `RepeatedNameDetector` | Every further occurrence of a name that was found once |
 
 ## Improving detection
@@ -77,6 +77,43 @@ swift test --filter CorpusTests
 It prints how much of the sensitive text was found and how much of the redacted text needed redacting, per language and category, followed by every miss and every needless redaction. The test fails when the totals drop below the limits in `CorpusTests.swift`.
 
 When you write new sample documents, measure first and fix rules afterwards: the score on documents the rules have never seen is the honest one. A language model is a good tool for drafting such documents, as long as every name, number and address in them is made up.
+
+## The name model
+
+AutoRedact's own name model is a small word tagger (a conditional random field of about 1 MB) that marks
+the pieces of people's names in a line of text. It lives in `Sources/AutoRedactCore/Resources/AutoRedactNames.mlmodelc`
+and is trained with the package in `Training/`, which needs a Mac because it uses Create ML.
+
+- `Training/Data/names.txt` holds first names and surnames per language.
+- `Training/Data/templates.txt` holds lines as they appear in documents, with `<...>` around names and
+  placeholders such as `{first}`, `{last}`, `{company}` or `{amount}`. Lines without `<...>` teach the
+  model what is not a name. Word lists for towns, streets and companies are at the end of the file.
+- Every fourth name in the generated lines is an invented word, so the model learns from the position
+  and shape of a name and not only from the list. One name in seven is kept out of training to measure
+  how well it finds names it has never seen.
+
+To train and install a new model:
+
+```bash
+cd Training && swift run -c release train-name-model crf 8000
+```
+
+```bash
+rm -rf Sources/AutoRedactCore/Resources/AutoRedactNames.mlmodelc && cp -R Training/Output/AutoRedactNames.mlmodelc Sources/AutoRedactCore/Resources/
+```
+
+Then compare it with the other ways of finding names:
+
+```bash
+scripts/benchmark.sh
+```
+
+To try a model without installing it, set `AUTOREDACT_NAME_MODEL` to the path of its `.mlmodelc` and it appears
+in the benchmark as "candidate model". Set `AUTOREDACT_BENCHMARK_DETAILS` to a folder to get every miss and
+needless redaction per method as a text file.
+
+Do not tune rules, templates or name lists on the documents in `Corpus/*-final-check.txt`. They exist to show how
+the methods do on documents nobody optimized for. When they have been looked at too often, write a new set.
 
 ## Adding a language
 

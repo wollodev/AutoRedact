@@ -9,6 +9,9 @@ BIN="$(swift build -c release --show-bin-path)"
 DEST="$HOME/.local/bin"
 mkdir -p "$DEST"
 cp "$BIN/autoredact-mcp" "$BIN/autoredact-cli" "$DEST/"
+# The name model lives in this bundle. Without it the tools still work, with rules only.
+rm -rf "$DEST/AutoRedact_AutoRedactCore.bundle"
+cp -R "$BIN/AutoRedact_AutoRedactCore.bundle" "$DEST/"
 
 cat <<EOF
 Installed $DEST/autoredact-mcp and $DEST/autoredact-cli

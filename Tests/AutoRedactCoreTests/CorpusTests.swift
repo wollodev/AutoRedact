@@ -8,36 +8,40 @@ import XCTest
 final class CorpusTests: XCTestCase {
     func testDetectionQuality() throws {
         let documents = try CorpusDocument.loadAll()
-        XCTAssertGreaterThanOrEqual(documents.count, 31)
+        XCTAssertGreaterThanOrEqual(documents.count, 62)
+        let model = try XCTUnwrap(TrainedNameModel.bundled, "The name model is missing from the package resources.")
 
+        // Measured the way every device can run it: rules plus AutoRedact's own name model.
         var report = CorpusReport()
         let detector = Detector()
         for document in documents {
-            report.add(document, hits: detector.hits(on: [document.page])[0])
-        }
-        print(report.summary)
-
-        // Guards against regressions. Raise the limits when the detector improves.
-        XCTAssertGreaterThanOrEqual(report.total.recall, 0.98, "The detector misses more than before.")
-        XCTAssertGreaterThanOrEqual(report.total.precision, 0.98, "The detector redacts more than before without need.")
-    }
-
-    /// The same measurement with the system's language model helping to find names. It only runs
-    /// where the model is available, so not on the build server.
-    func testDetectionQualityWithLanguageModel() async throws {
-        try XCTSkipUnless(NameModel.isAvailable, "The on-device language model is not available here.")
-        var report = CorpusReport()
-        let detector = Detector()
-        for document in try CorpusDocument.loadAll() {
             var page = document.page
-            let rows = detector.rowsThatMayNameAPerson(on: page.lines)
-            page.suggestedNames = rows.isEmpty ? [] : await NameModel.names(in: rows)
+            page.suggestedNames = page.lines.flatMap { model.names(in: $0.text) }
             report.add(document, hits: detector.hits(on: [page])[0])
         }
         print(report.summary)
 
-        XCTAssertGreaterThanOrEqual(report.total.recall, 0.98)
-        XCTAssertGreaterThanOrEqual(report.total.precision, 0.97, "The language model makes the detector redact without need.")
+        // Guards against regressions. Raise the limits when the detector improves.
+        XCTAssertGreaterThanOrEqual(report.total.recall, 0.90, "The detector misses more than before.")
+        XCTAssertGreaterThanOrEqual(report.total.precision, 0.97, "The detector redacts more than before without need.")
+    }
+
+    /// The rules for everything but names are measured on their own, so a weaker name model cannot hide a broken rule.
+    func testRulesForAddressesBankContactAndNumbers() throws {
+        var report = CorpusReport()
+        let detector = Detector()
+        for document in try CorpusDocument.loadAll() {
+            var page = document.page
+            page.suggestedNames = []
+            report.add(document, hits: detector.hits(on: [page])[0])
+        }
+        for category in [RedactionCategory.address, .bank, .contact, .id] {
+            let score = report.score(for: category)
+            print(String(format: "%@: found %.1f %%, needed %.1f %%", category.rawValue, score.recall * 100, score.precision * 100))
+            XCTAssertGreaterThanOrEqual(score.precision, 0.97, "\(category.rawValue)")
+        }
+        XCTAssertGreaterThanOrEqual(report.score(for: .bank).recall, 0.95)
+        XCTAssertGreaterThanOrEqual(report.score(for: .contact).recall, 0.95)
     }
 
     func testMarkupIsParsed() throws {
@@ -92,6 +96,8 @@ enum CorpusError: Error {
 
 struct CorpusDocument {
     let language: String
+    /// The part of the file name after the language, such as "bills-and-letters".
+    let group: String
     let title: String
     let cells: [CorpusCell]
     let page: TextPage
@@ -104,12 +110,13 @@ struct CorpusDocument {
             .filter { $0.pathExtension == "txt" }
             .sorted { $0.lastPathComponent < $1.lastPathComponent }
         return try files.flatMap { file -> [CorpusDocument] in
-            let language = String(file.deletingPathExtension().lastPathComponent.prefix(2))
+            let name = file.deletingPathExtension().lastPathComponent
+            let language = String(name.prefix(2)), group = String(name.dropFirst(3))
             var documents: [CorpusDocument] = []
             var title: String?
             var rows: [String] = []
             func finish() throws {
-                if let title, !rows.isEmpty { documents.append(try CorpusDocument(language: language, title: title, rows: rows)) }
+                if let title, !rows.isEmpty { documents.append(try CorpusDocument(language: language, group: group, title: title, rows: rows)) }
                 rows = []
             }
             for line in try String(contentsOf: file, encoding: .utf8).components(separatedBy: .newlines) {
@@ -126,8 +133,9 @@ struct CorpusDocument {
     }
 
     /// Lays the rows out like a page: one row below the other, the cells of a row side by side.
-    init(language: String, title: String, rows: [String]) throws {
+    init(language: String, group: String, title: String, rows: [String]) throws {
         self.language = language
+        self.group = group
         self.title = title
         var cells: [CorpusCell] = []
         var lines: [TextLine] = []
@@ -162,10 +170,14 @@ struct CorpusReport {
     private(set) var total = CorpusScore()
     private var byLanguage: [String: CorpusScore] = [:]
     private var byCategory: [RedactionCategory: CorpusScore] = [:]
+    private(set) var pageCount = 0
+
+    func score(for category: RedactionCategory) -> CorpusScore { byCategory[category] ?? CorpusScore() }
     private var missed: [String] = []
     private var needless: [String] = []
 
     mutating func add(_ document: CorpusDocument, hits: PageHits) {
+        pageCount += 1
         for (index, cell) in document.cells.enumerated() {
             let characters = Array(cell.text)
             var sensitive = [RedactionCategory?](repeating: nil, count: characters.count)

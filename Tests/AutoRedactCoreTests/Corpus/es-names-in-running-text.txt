@@ -1,0 +1,47 @@
+# Acta de la junta de propietarios
+Acta de la junta general ordinaria de la comunidad de propietarios
+Edificio Los Almendros, {address?:Calle Poeta Querol 9}, {address?:46002 Valencia}
+Celebrada el 18 de marzo de 2026
+Presidenta: {name:Amparo Llorens Ferrandis} | Secretario-administrador: {name:Íñigo Zabaleta Urrutia}
+Asisten: {name:Nuria Camarasa}, {name:Bernardo Quintanilla Ochoa}, {name:Yolanda Echeverría} y {name:Ahmed El Idrissi}.
+Excusa su asistencia {name:Fermín Arrizabalaga}.
+1. Aprobación de las cuentas de 2025
+La señora {name:Camarasa} pregunta por el aumento del gasto de limpieza.
+Las cuentas se aprueban por unanimidad.
+2. Reparación del ascensor
+Se acepta el presupuesto de Ascensores Belenguer S.L. por importe de 7.980,00 €.
+Don {name:Bernardo Quintanilla} se encargará de coordinar la obra.
+Se levanta la sesión a las 21:30 horas.
+La presidenta, {name:A. Llorens}
+
+# Carta de reclamación
+{name:Leire Goikoetxea Aramburu}
+{address:Calle Zurbarán 27, 2º C}
+{address:48007 Bilbao}
+Telecomunicaciones Cantábrico S.A.
+Departamento de reclamaciones
+Bilbao, 9 de febrero de 2026
+Asunto: reclamación por la factura {id?:TC-2026-118820}
+Muy señores míos:
+El pasado 3 de febrero recibí una factura de 148,90 € que no corresponde a mi tarifa contratada de 39,90 €.
+El técnico que vino a mi domicilio, {name:Aitor Mendizábal}, me confirmó que la avería no era responsabilidad mía.
+Mi pareja, {name:Unai Larrañaga Otxoa}, figura como segundo titular de la línea {contact:944 55 01 37}.
+Solicito la devolución de 109,00 € en la cuenta {bank:ES91 2100 0418 4502 0005 1332}.
+Pueden contactar conmigo en {contact:leire.goikoetxea@example.es}.
+Atentamente,
+{name:Leire Goikoetxea Aramburu}
+
+# Extracto con beneficiarios
+Caja Rural de Aragón | Extracto de movimientos | Marzo 2026
+Titulares: {name:Elías Sarasa Gracia} y {name:Pilar Abadía Lahoz}
+{address:Paseo de la Independencia 14, 5º B}
+{address:50004 Zaragoza}
+IBAN: {bank:ES79 2100 0813 6101 2345 6789}
+Fecha | Concepto | Importe
+02/03 | Transferencia alquiler {name:Encarnación Mairal} | -690,00
+05/03 | Recibo Aguas de Zaragoza | -38,45
+07/03 | Bizum recibido de {name:Izarbe Sarasa} | 25,00
+11/03 | Compra Ferretería Hermanos Lapuente | -17,60
+16/03 | Transferencia a Dra. {name:Calvera} consulta | -60,00
+25/03 | Nómina Cooperativa San Lamberto | 1.732,10
+Saldo a 31/03/2026 | 2.845,77 €

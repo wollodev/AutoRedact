@@ -60,12 +60,12 @@ final class SuggestedNameTests: XCTestCase {
 
     func testLongTextIsSplitAtLineEnds() {
         let text = (1...200).map { "Zeile \($0) mit etwas Text darin" }.joined(separator: "\n")
-        let parts = NameModel.parts(of: text)
+        let parts = SystemNameModel.parts(of: text)
         XCTAssertGreaterThan(parts.count, 1)
         XCTAssertTrue(parts.allSatisfy { $0.count <= 3600 })
         XCTAssertEqual(parts.joined().split(separator: "\n").count, 200)
-        XCTAssertEqual(NameModel.parts(of: "  \n"), [])
-        XCTAssertEqual(NameModel.halves(of: "a\nb\nc"), ["a", "b\nc"])
-        XCTAssertEqual(NameModel.halves(of: "a"), [])
+        XCTAssertEqual(SystemNameModel.parts(of: "  \n"), [])
+        XCTAssertEqual(SystemNameModel.halves(of: "a\nb\nc"), ["a", "b\nc"])
+        XCTAssertEqual(SystemNameModel.halves(of: "a"), [])
     }
 }

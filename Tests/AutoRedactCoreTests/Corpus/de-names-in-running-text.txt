@@ -1,0 +1,65 @@
+# Protokoll der Eigentümerversammlung
+Protokoll der ordentlichen Eigentümerversammlung vom 14.03.2026
+Wohnungseigentümergemeinschaft {address?:Schillerstraße 12–14}, {address?:04109 Leipzig}
+Versammlungsleiter: {name:Rüdiger Thalmann} von der Hausverwaltung {name?:Thalmann} & Söhne GmbH
+Protokollführerin: {name:Ines Wolfram}
+Anwesend waren die Eigentümer {name:Beate Körner}, {name:Dragan Milošević}, {name:Ole Petersen} und {name:Mechthild von Stetten}.
+Entschuldigt fehlte Herr {name:Kazim Aydoğan}.
+TOP 1: Jahresabrechnung 2025
+Frau {name:Körner} bemängelte die gestiegenen Heizkosten. Der Verwalter erläuterte die Abrechnung.
+Die Abrechnung wurde mit 5 Ja-Stimmen und 1 Enthaltung genehmigt.
+TOP 2: Sanierung des Dachs
+Das Angebot der Dachdeckerei Brinkmann über 48.600,00 € wurde angenommen.
+Herr {name:Petersen} wird als Ansprechpartner für die Firma benannt.
+TOP 3: Verschiedenes
+Die nächste Versammlung findet im März 2027 im Gemeindehaus St. Martin statt.
+Leipzig, den 14.03.2026
+{name:R. Thalmann} | {name:I. Wolfram}
+
+# Kündigungsschreiben
+{name:Henrike Aschenbrenner} · {address:Wiesengrund 8} · {address:24103 Kiel}
+An die
+Wohnungsgenossenschaft Fördeblick eG
+{address?:Holtenauer Straße 201}
+{address?:24105 Kiel}
+Kiel, 2. Februar 2026
+Kündigung des Mietvertrags, Mitgliedsnummer {id:20418}
+Sehr geehrte Damen und Herren,
+hiermit kündige ich meinen Mietvertrag für die Wohnung im 3. Obergeschoss fristgerecht zum 31. Mai 2026.
+Mein Lebensgefährte {name:Bastian Okonkwo} zieht ebenfalls aus und steht nicht mehr im Vertrag.
+Als Nachmieterin schlage ich Frau {name:Tabea Löffler} vor, die Sie unter {contact:0431 5550142} erreichen.
+Die Kaution überweisen Sie bitte auf mein Konto {bank:DE02 1005 0000 0054 5404 02}.
+Für die Wohnungsübergabe bin ich unter {contact:henrike.aschenbrenner@example.org} erreichbar.
+Mit freundlichen Grüßen
+{name:Henrike Aschenbrenner}
+
+# Kontoauszug mit Empfängern
+Sparkasse Hochrhein | Kontoauszug 3/2026 | Blatt 1
+Kontoinhaber: {name:Wendelin Stauffacher} und {name:Corinna Stauffacher-Reiß}
+IBAN {bank:DE02 3002 0900 0106 5310 65} | BIC {bank:CMCIDEDDXXX}
+Datum | Verwendungszweck | Betrag
+02.03. | Miete März {name:Edeltraud Vonderach} | -940,00
+03.03. | Lastschrift Stadtwerke Waldshut Abschlag Strom | -78,00
+05.03. | Gehalt Maschinenbau Rothfuss GmbH | 2.914,33
+09.03. | Überweisung {name:Jannik Stauffacher} Taschengeld | -50,00
+12.03. | Kartenzahlung Buchhandlung Ludwig Waldshut | -24,90
+15.03. | Gutschrift {name:Sieglinde Abt} Flohmarkt | 35,00
+17.03. | Dauerauftrag Sportverein TV Tiengen 1880 | -18,00
+Neuer Kontostand am 31.03.2026 | 4.217,08
+
+# Geschäftsbrief mit Fußzeile
+Elbtal Wohnbau AG · {address?:Kaistraße 3} · {address?:01067 Dresden}
+Herrn
+{name:Thorben Quast}
+{address:Zur Alten Ziegelei 5}
+{address:01157 Dresden}
+Ihr Zeichen: {id:TQ/2026-014} | Unser Zeichen: {id:EW-88213}
+Mieterhöhung zum 1. Juli 2026
+Sehr geehrter Herr {name:Quast},
+nach Abschluss der Modernisierung erhöht sich Ihre Grundmiete von 612,00 € auf 655,00 €.
+Die Berechnung hat unsere Mitarbeiterin {name:Solveig Brandstätter} erstellt.
+Für Rückfragen steht Ihnen außerdem {name:Malte Jürgensen} aus der Kundenbetreuung zur Verfügung.
+Mit freundlichen Grüßen
+ppa. {name:Konrad Zeisig} | i. A. {name:Solveig Brandstätter}
+Vorstand: Dr. {name:Annegret Holzapfel} (Vorsitzende), {name:Jost Riedinger} · Aufsichtsrat: {name:Burkhard Emmerling} (Vorsitzender)
+Sitz der Gesellschaft: Dresden · Amtsgericht Dresden HRB 40127 · USt-IdNr. {id?:DE140128877}

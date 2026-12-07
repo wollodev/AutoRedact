@@ -1,0 +1,47 @@
+# Procès-verbal d'assemblée générale
+Procès-verbal de l'assemblée générale des copropriétaires du 21 mars 2026
+Résidence Les Hortensias, {address?:18 rue des Carmes}, {address?:35000 Rennes}
+Président de séance : {name:Gwenaël Kervella} | Secrétaire : {name:Solène Abgrall}
+Étaient présents : {name:Thibault Marescaux}, {name:Ghislaine Fauvel}, {name:Rachid Boumediene} et {name:Apolline de Courcy}.
+Absent excusé : {name:Lucien Vasnier}, représenté par Madame {name:Fauvel}.
+1. Approbation des comptes 2025
+Madame {name:Abgrall} présente les comptes établis par le syndic, le cabinet Guillou Immobilier.
+Les comptes sont approuvés à l'unanimité.
+2. Ravalement de la façade
+Le devis de l'entreprise Le Bihan Frères, d'un montant de 62 400,00 €, est retenu.
+Monsieur {name:Marescaux} est chargé de suivre le chantier.
+La séance est levée à 21 h 15.
+Le président, {name:G. Kervella}
+
+# Lettre de résiliation
+{name:Maëlys Tanguy}
+{address:6 rue du Calvaire}
+{address:29200 Brest}
+Assurances Armor
+Service résiliation
+{address?:BP 40215}
+{address?:29802 Brest Cedex 9}
+Brest, le 4 février 2026
+Objet : résiliation du contrat n° {id:AUTO-5512-0937}
+Madame, Monsieur,
+Je vous informe de ma décision de résilier mon contrat d'assurance automobile à son échéance du 30 avril 2026.
+Le véhicule a été vendu le 28 janvier 2026 à Monsieur {name:Evan Le Floch}, domicilié à Quimper.
+Mon conjoint, {name:Corentin Jézéquel}, reste titulaire du contrat habitation.
+Vous pouvez me joindre au {contact:06 55 01 42 77} ou à l'adresse {contact:maelys.tanguy@example.fr}.
+Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.
+{name:Maëlys Tanguy}
+
+# Relevé bancaire avec bénéficiaires
+Crédit Maritime de l'Ouest | Relevé de compte | Mars 2026
+M. ou Mme {name:Ronan Le Guellec}
+{address:14 impasse des Goélands}
+{address:56100 Lorient}
+IBAN : {bank:FR14 2004 1010 0505 0001 3M02 606}
+Date | Libellé | Montant
+02/03 | Virement loyer {name:Yvonne Kerbrat} | -720,00
+04/03 | Prélèvement Eau du Morbihan | -41,30
+06/03 | Virement reçu {name:Nolwenn Le Guellec} | 150,00
+10/03 | Carte Boulangerie Le Fournil de Jeanne Lorient | -12,80
+14/03 | Chèque n° 4410218 Dr {name:Hélias} | -30,00
+22/03 | Virement Salaire Chantiers Navals Kerguelen | 2 184,60
+Nouveau solde au 31/03/2026 | 3 902,15

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Marks the names that the system's language model found on the page (see `NameModel`).
+/// Marks the names that the system's language model found on the page (see `SystemNameModel`).
 ///
 /// The model answers with text, so each name is looked up in the lines again. Only full names count:
 /// its single-word guesses are too often a product or a town ("Musterstrom", "Trenton"). Titles are
@@ -21,7 +21,8 @@ struct SuggestedNameDetector: SpanDetector {
             let wholeName = wordStart + escaped.joined(separator: #"[\s.,]+"#) + wordEnd
             var isFound = false
             for (index, line) in page.lines.enumerated() {
-                for range in Regex.matches(wholeName, in: line.text) {
+                // A model may change the case of a name, but a name in the text always starts with a capital.
+                for range in Regex.matches(wholeName, in: line.text) where line.text[range].first?.isUppercase == true {
                     hits.add(range, inLine: index, as: .name, isConfirmed: false)
                     isFound = true
                 }

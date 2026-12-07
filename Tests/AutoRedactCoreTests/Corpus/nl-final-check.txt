@@ -1,0 +1,29 @@
+# Schademelding
+Betreft: waterschade van 12 januari 2026, polisnummer {id:WO-5521-0447}
+Geachte mevrouw {name:Koolhaas},
+Zondagavond is er een leiding gesprongen in de woning boven ons.
+De huurster, {name:Fenna Sikkema}, heeft meteen een loodgieter gebeld.
+De loodgieter, {name:Youri Terpstra} van Installatiebedrijf Wagenaar, was rond negen uur ter plaatse.
+Onze buurman {name:Tjeerd Oosterhuis} kan de schade bevestigen.
+De beheerder van het complex, de heer {name:Boudewijn Slingerland}, is op de hoogte.
+Ik voeg de offerte van Schildersbedrijf Hoogeveen ter hoogte van € 1.920,00 bij.
+Wilt u de vergoeding overmaken op rekening {bank:NL91 ABNA 0417 1643 00}?
+U kunt mij bereiken op {contact:06-55016320}.
+Met vriendelijke groet,
+{name:Madelief Verschuren}
+{address:Zonnebloemstraat 27}, {address:6832 EK Arnhem}
+
+# Factuur van een timmerman
+Timmerbedrijf {name?:Brinkhorst} | Eigenaar: {name:Evert Brinkhorst} | {address?:Ambachtsweg 6}, {address?:8152 BA Lemelerveld}
+Factuurnummer: {id?:2026-0147} | Datum: 19-02-2026
+Klant: {name:Roosmarijn Dijkgraaf}, {address:Koestraat 14}, {address:8011 NK Zwolle}
+Omschrijving | Aantal | Prijs | Totaal
+Eiken kast op maat | 1 | 3.480,00 | 3.480,00
+Montage door {name:Thijmen Lubbers} en {name:Sietse Hoekman} | 14 uur | 62,00 | 868,00
+Voorrijkosten | 2 | 35,00 | 70,00
+Subtotaal | 4.418,00
+Btw 21 % | 927,78
+Totaal | 5.345,78 €
+De oplevering is op 13-02-2026 afgetekend door mevrouw {name:Dijkgraaf} en de heer {name:Lubbers}.
+Betaling binnen 14 dagen.
+KvK-nummer {id?:08123456}

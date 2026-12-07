@@ -1,0 +1,46 @@
+# Verbale di assemblea condominiale
+Verbale dell'assemblea ordinaria del Condominio Le Magnolie
+{address?:Via dei Mille 22}, {address?:24121 Bergamo}
+Tenutasi il 20 marzo 2026
+Presidente: {name:Ottavio Bonfanti} | Segretaria: {name:Ludovica Carminati}
+Sono presenti i condomini {name:Ettore Zambelli}, {name:Mirella Pezzotta}, {name:Karim Benslimane} e {name:Fiorenza Dall'Oglio}.
+Assente giustificato: {name:Tarcisio Rota Nodari}.
+1. Approvazione del rendiconto 2025
+La Sig.ra {name:Pezzotta} chiede chiarimenti sulle spese di riscaldamento.
+Il rendiconto è approvato all'unanimità.
+2. Rifacimento del tetto
+Viene accettato il preventivo dell'Impresa Edile Locatelli per 54.300,00 €.
+Il Sig. {name:Zambelli} seguirà i lavori per conto dei condomini.
+La seduta è tolta alle ore 21:40.
+Il presidente, {name:O. Bonfanti}
+
+# Lettera di disdetta
+{name:Ginevra Pizzagalli}
+{address:Via Borgo Palazzo 81}
+{address:24125 Bergamo}
+Spett.le Telefonia Orobica S.p.A.
+Servizio Clienti
+Bergamo, 6 febbraio 2026
+Oggetto: disdetta del contratto n. {id:TO-7741-2290}
+Spettabile Società,
+con la presente comunico la disdetta del contratto di telefonia fissa a decorrere dal 31 marzo 2026.
+La linea era intestata anche a mio marito, {name:Leandro Ghilardi}, deceduto il 12 gennaio 2026.
+Per la restituzione del modem potete rivolgervi a mio figlio {name:Jacopo Ghilardi}, reperibile al {contact:347 550 1422}.
+L'eventuale rimborso va accreditato sul conto {bank:IT60 X054 2811 1010 0000 0123 456}.
+Distinti saluti
+{name:Ginevra Pizzagalli}
+
+# Estratto conto con beneficiari
+Banca Popolare delle Valli | Estratto conto | Marzo 2026
+Intestatari: {name:Amedeo Scarpellini} e {name:Rosalba Cortinovis}
+{address:Via San Bernardino 40}
+{address:24122 Bergamo}
+IBAN: {bank:IT60 X054 2811 1010 0000 0123 456}
+Data | Descrizione | Importo
+02/03 | Bonifico affitto a {name:Ermenegildo Vavassori} | -650,00
+04/03 | Addebito Acque Bergamasche | -36,20
+08/03 | Bonifico da {name:Alessia Scarpellini} | 80,00
+12/03 | Pagamento POS Pasticceria Cavour | -14,50
+19/03 | Assegno n. 0044172 Dott. {name:Signorelli} | -90,00
+27/03 | Stipendio Tessitura Radici | 1.846,00
+Saldo al 31/03/2026 | 3.120,45 €

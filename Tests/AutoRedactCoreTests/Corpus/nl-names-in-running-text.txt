@@ -1,0 +1,47 @@
+# Notulen van de ledenvergadering
+Notulen van de algemene ledenvergadering van VvE De Meidoorn
+{address?:Meidoornlaan 2-48}, {address?:7545 BT Enschede}
+Gehouden op 19 maart 2026
+Voorzitter: {name:Reinout Hazelhoff} | Secretaris: {name:Marjolein Oosterbaan}
+Aanwezig: {name:Gerben Tuinstra}, {name:Soraya Benali}, {name:Aaltje Wiersma} en {name:Diederik van Voorst tot Voorst}.
+Afwezig met kennisgeving: {name:Jurre Nieuwenhuis}.
+1. Jaarrekening 2025
+Mevrouw {name:Wiersma} vraagt waarom de schoonmaakkosten zijn gestegen.
+De jaarrekening wordt met algemene stemmen goedgekeurd.
+2. Vervanging van het dak
+De offerte van Dakdekkersbedrijf Roelofsen voor € 41.800,00 wordt aanvaard.
+De heer {name:Tuinstra} begeleidt de werkzaamheden namens de leden.
+De vergadering wordt om 21.30 uur gesloten.
+De voorzitter, {name:R. Hazelhoff}
+
+# Opzeggingsbrief
+{name:Annemiek Schellekens}
+{address:Burgemeester Jansenlaan 19}
+{address:5037 NA Tilburg}
+Woonstichting Het Zuiden
+Afdeling Verhuur
+Tilburg, 5 februari 2026
+Betreft: opzegging huurovereenkomst, contractnummer {id:HZ-448120}
+Geachte heer, mevrouw,
+Hierbij zeg ik de huur van mijn woning op per 31 maart 2026.
+Mijn partner {name:Jorrit Hoekzema} verhuist met mij mee en staat niet op het contract.
+Als nieuwe huurder draag ik mevrouw {name:Dewi Kartosen} voor; zij is bereikbaar op {contact:06-55014277}.
+De waarborgsom kunt u terugstorten op rekening {bank:NL91 ABNA 0417 1643 00}.
+Voor de eindinspectie ben ik bereikbaar via {contact:a.schellekens@example.nl}.
+Met vriendelijke groet,
+{name:Annemiek Schellekens}
+
+# Bankafschrift met begunstigden
+Regiobank Twente | Rekeningafschrift | Maart 2026
+{name:Hidde Oldenhof} en/of {name:Marrit Oldenhof-Brandsma}
+{address:Lasondersingel 96}
+{address:7514 BV Enschede}
+IBAN: {bank:NL20 INGB 0001 2345 67}
+Datum | Omschrijving | Bedrag
+02-03 | Huur maart {name:Geertruida Kamphuis} | -815,00
+04-03 | Incasso Waterbedrijf Vitens | -22,40
+07-03 | Tikkie van {name:Lieke Oldenhof} | 12,50
+11-03 | Betaalautomaat Slagerij Ter Huurne Enschede | -27,35
+18-03 | Overboeking {name:J. Wolbers} bijles | -60,00
+25-03 | Salaris Machinefabriek Stork | 2.640,12
+Nieuw saldo 31-03-2026 | 3.418,77 €

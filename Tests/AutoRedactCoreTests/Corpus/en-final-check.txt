@@ -1,0 +1,27 @@
+# Insurance claim email
+Subject: Claim {id:CL-2026-004418} – burst pipe at {address:17 Larkspur Gardens}
+Dear Ms {name:Oyelaran},
+Thank you for your call this morning. As requested, here is a summary of what happened on 14 January.
+My wife, {name:Philippa Cathcart}, noticed water coming through the kitchen ceiling at about 7 pm.
+Our upstairs neighbour {name:Zbigniew Wrona} let the emergency plumber in.
+The plumber, {name:Callum Ainsworth} of Severn Valley Plumbing, isolated the supply.
+The loss adjuster you mentioned, {name:Rupert Hollingsworth}, is welcome to visit any weekday.
+I attach the estimate from Whitlock Decorators for £1,980.00.
+Please pay any settlement into sort code {bank:20-45-77}, account {bank:55779911}.
+You can reach me on {contact:07700 900461}.
+Kind regards
+{name:Alasdair Cathcart}
+
+# Contractor invoice (US)
+Redwood Carpentry LLC | Owner: {name:Marguerite Delacroix} | {address?:880 Sawmill Road}, {address?:Eugene, OR 97402}
+Invoice {id?:INV-20260219} | Date: 02/19/2026
+Bill to: {name:Thaddeus Kowalczuk}, {address:3315 Hawthorne Avenue}, {address:Eugene, OR 97405}
+Item | Description | Hours | Rate | Total
+1 | Custom oak cabinets | | | $4,150.00
+2 | Installation by {name:Leilani Kahale} and {name:Brody Fenwick} | 16 | $68.00 | $1,088.00
+3 | Travel | | | $60.00
+Subtotal | $5,298.00
+Total due | $5,298.00
+Work was inspected on 02/13/2026 by Mr. {name:Kowalczuk} and Ms. {name:Kahale}.
+Please make checks payable to Redwood Carpentry LLC.
+Questions? Call {name:Marguerite} at {contact?:(541) 555-0126}.

@@ -1,0 +1,46 @@
+# Minutes of a residents' meeting
+Minutes of the Annual General Meeting of Ashdown Court Residents' Association
+Held on 12 February 2026 at the Community Hall, {address?:4 Tanner Row}, {address?:Exeter EX4 3BQ}
+Chair: {name:Winifred Achebe} | Secretary: {name:Tobias Lindgren}
+Present: {name:Graham Pettifer}, {name:Yusuf Demirci}, {name:Lorna MacAllister}, {name:Bronwen Probert} and 14 other residents
+Apologies were received from {name:Desmond Okoro}.
+1. Service charge for 2026
+Mr {name:Pettifer} asked why the cleaning costs had risen by 9%.
+The managing agent, Hartwell & Sons Property Management, will send a breakdown by 1 March.
+2. Roof repairs
+The quote from Kestrel Roofing Ltd for £18,450.00 was approved by 15 votes to 3.
+{name:Lorna MacAllister} agreed to meet the contractor on site.
+3. Any other business
+{name:Yusuf Demirci} thanked the committee. The next meeting will be held in St Thomas Church Hall.
+Signed: {name:W. Achebe}, Chair
+
+# Reference letter from a landlord
+{name:Cordelia Fanshawe}
+{address:Rose Cottage, 3 Mill Lane}
+{address:Harrogate HG2 8PX}
+18 January 2026
+To whom it may concern
+I am writing to confirm that {name:Emeka Nwosu} and his partner {name:Saoirse Brennan} rented my flat
+at {address:41 Albion Terrace}, {address:Leeds LS2 9DR} from March 2022 until December 2025.
+They paid the monthly rent of £1,150.00 on time and left the property in excellent condition.
+Their deposit of £1,325.00 was returned in full by my letting agent, Northgate Lettings.
+My neighbour {name:Hamish Dalgleish}, who looked after the building, can confirm this.
+Please contact me on {contact:01423 555 0188} or at {contact:c.fanshawe@example.co.uk} if you need anything further.
+Yours faithfully
+{name:Cordelia Fanshawe}
+
+# Bank statement with payees (US)
+Pioneer Credit Union | Checking account statement | March 2026
+{name:Marisol Etxeberria} and {name:Dwayne Etxeberria-Holt}
+{address:2207 Juniper Ridge Court}
+{address:Boise, ID 83702}
+Account number: {bank:004417-8820}
+Date | Description | Amount | Balance
+03/02 | Zelle payment to {name:Kalani Akana} | -120.00 | 3,884.15
+03/04 | Direct deposit Treasure Valley School District | 2,611.48 | 6,495.63
+03/06 | Check #1042 {name:Ignatius Voss} landscaping | -340.00 | 6,155.63
+03/09 | Debit card Albertsons 0164 Boise | -86.27 | 6,069.36
+03/15 | Transfer from {name:Beatrix Etxeberria} | 500.00 | 6,569.36
+03/21 | ACH payment Idaho Power | -94.10 | 6,475.26
+03/28 | Zelle payment to {name:T Nakashima} piano lessons | -160.00 | 6,315.26
+Ending balance | 6,315.26

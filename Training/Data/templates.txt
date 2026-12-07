@@ -1,0 +1,1002 @@
+# Lines as they appear in bills, payslips, statements, contracts and letters.
+# <...> marks a person's name. Placeholders: {first} {last} {initial} {company} {street} {town}
+# {zip} {num} {amount} {date} {year} {phone} {word} {org}, {pseudo} (an invented word)
+# and {noun} (an invented ordinary word with a typical ending). Lines without <...> teach what is not a name.
+
+[de]
+{word} {word}
+{word} {word}
+{word} {noun}
+{noun} {noun}
+{noun} {word} {amount}
+Beim {noun}
+{noun}: {num}
+{noun} und {noun}
+{word} {word} {word}
+Ihre {noun} für {word}
+{noun}
+{word}
+{word} {noun} {amount} {amount}
+{pseudo} {word}
+{word} {pseudo}
+Bad {pseudo}
+{zip} {pseudo} am {pseudo}
+{noun} der {word}
+{word} zur {noun}
+Scannen Sie den Code der {pseudo} App.
+Anwesend waren die Eigentümer <{first} {last}>, <{first} {last}>, <{first} {last}> und <{first} {last}>.
+Anwesend: <{first} {last}>, <{first} {last}> und <{first} {last}>
+Entschuldigt fehlte Herr <{first} {last}>.
+Teilnehmer: <{first} {last}>, <{first} {last}>, <{initial} {last}>
+Kontoinhaber: <{first} {last}> und <{first} {last}>
+<{first} {last}> und <{first} {last}>
+<{first} {last}> · {street} · {zip} {town}
+<{initial} {last}>
+ppa. <{first} {last}>
+i. A. <{first} {last}> | ppa. <{first} {last}>
+{date} Gutschrift <{first} {last}> {word}
+{date} Überweisung <{first} {last}> {word} -{amount}
+{date} Miete {word} <{first} {last}> -{amount}
+Miete März <{first} {last}>
+Mein Lebensgefährte <{first} {last}> zieht ebenfalls aus.
+Als Nachmieterin schlage ich Frau <{first} {last}> vor.
+Für Rückfragen steht Ihnen außerdem <{first} {last}> aus der Kundenbetreuung zur Verfügung.
+Die Berechnung hat unsere Mitarbeiterin <{first} {last}> erstellt.
+Mein Nachbar <{first} {last}> kann dies bestätigen.
+Vorstand: Dr. <{first} {last}> (Vorsitzende), <{first} {last}> · Aufsichtsrat: <{first} {last}> (Vorsitzender)
+Herr <{last}> wird als Ansprechpartner benannt.
+Frau <{last}> bemängelte die gestiegenen Kosten.
+{date} Lastschrift Stadtwerke {town} Abschlag {word} -{amount}
+{date} Kartenzahlung Buchhandlung {first} {town} -{amount}
+{date} Gehalt {org} {last} GmbH {amount}
+{date} Dauerauftrag Sportverein TV {town} -{amount}
+{pseudo} {org} GmbH
+{pseudo} {org} AG · {street}
+Das Angebot der {org} {last} über {amount} wurde angenommen.
+Die nächste Versammlung findet im Gemeindehaus St. {first} statt.
+Wohnungsgenossenschaft {pseudo} eG
+{org} {pseudo} {town}
+{town} {word} {word}
+{word} {town}
+Abschlag {word} {town}
+Sitz {town} · Registergericht {town}
+Herrn <{first} {last}>
+Frau <{first} {last}>
+Herr <{last}>
+Frau Dr. <{first} {last}>
+Herrn Prof. Dr. <{initial} {last}>
+Herrn und Frau <{last}>
+Familie <{last}>
+<{first} {last}>
+<{first} {last}>
+<{first}> und <{first} {last}>
+<{last}>, <{first}>
+<{initial} {last}>
+Sehr geehrter Herr <{last}>,
+Sehr geehrte Frau <{last}>,
+Sehr geehrte Frau Dr. <{last}>,
+Guten Tag Frau <{last}>,
+Guten Tag Herr <{last}>
+Hallo <{first}>,
+Liebe Frau <{last}>, lieber Herr <{last}>,
+Mieter: <{first} {last}>
+Mieterin: <{first} {last}>
+Kontoinhaber: <{first} {last}>
+Kontoinhaberin <{first} {last}>
+Name: <{last}>, Vorname: <{first}>
+Name, Vorname <{last}>, <{first}>
+Ansprechpartner: Herr <{last}> Tel. {phone}
+Ihr Ansprechpartner ist Frau <{first} {last}>.
+Bei Rückfragen erreichen Sie Herrn <{last}> unter {phone}
+Bei Fragen wenden Sie sich bitte an Frau <{first} {last}>.
+Versicherte Person: <{first} {last}>, geb. {date}
+Patientin: <{first} {last}>, geb. {date}
+Patient <{first} {last}> wurde am {date} untersucht.
+Arbeitnehmer <{first} {last}> Personalnummer {num}
+Dienstnehmerin: <{first} {last}>
+Geschäftsführer: <{first} {last}>, <{first} {last}>
+Geschäftsführung: <{first} {last}> · Dr. <{first} {last}>
+Aufsichtsratsvorsitzender: <{first} {last}> · Vorstand: Dr. <{first} {last}>, <{first} {last}>
+Vorsitzender des Aufsichtsrats: <{first} {last}>
+Inhaber: <{first} {last}> · Steuernummer {num}
+Mit freundlichen Grüßen <{first} {last}>
+i. A. <{first} {last}>
+i. V. <{initial} {last}>
+gez. <{last}>
+gez. <{first} {last}>, Hausverwaltung
+zwischen <{first} {last}>, {street}, {zip} {town} und
+zwischen <{first}> und <{first} {last}>, {street}, {zip} {town} – Vermieter –
+und Herrn <{first} {last}>, geboren am {date}, derzeit wohnhaft {street} – Mieter –
+Herr <{first} {last}>, geboren am {date}, wohnhaft in {town}
+ich berichte über Frau <{last}>, die sich am {date} in meiner Sprechstunde vorstellte.
+wir berichten über Herrn <{first} {last}>, geb. {date}.
+{date} Überweisung <{first} {last}> {amount}
+{date} Dauerauftrag Miete <{first} {last}> -{amount}
+{date} Gutschrift von <{last} {first}> {amount}
+Die Wohnung wird an Herrn <{first} {last}> und Frau <{first} {last}> vermietet.
+<{first} {last}> hat die Rechnung am {date} bezahlt.
+Der Vertrag wurde von <{first} {last}> unterschrieben.
+Unterschrift <{first} {last}>
+erstellt von <{initial} {last}> am {date}
+Sachbearbeiterin Frau <{last}> Zimmer {num}
+Es bediente Sie: <{first} {last}>
+Zeugin: <{first} {last}> ({town})
+Vertreten durch Rechtsanwalt <{first} {last}>
+Ihre Betreuerin <{first} {last}> ist telefonisch erreichbar.
+c/o <{first} {last}>
+z. Hd. Herrn <{last}>
+Erben nach <{first} {last}>
+{company}
+{company}
+{company} · {street} · {zip} {town}
+{street}
+{street}, {zip} {town}
+{zip} {town}
+Bäckerei {last}
+Metzgerei {last} · {street}
+Autohaus {last} GmbH
+{last} & {last} GmbH
+{last} Immobilien GmbH & Co. KG
+Hausverwaltung {last} & Partner GmbH
+Kanzlei {last} und Kollegen
+Apotheke am {word}
+Dr.-{last}-Straße {num}
+{first}-{last}-Platz {num}, {zip} {town}
+{last}straße {num}
+Nebenkostenabrechnung {year}
+Abrechnungszeitraum {date} bis {date}
+Grundsteuer {amount} {amount}
+Heizkosten Wasser Abwasser {amount}
+Nachzahlung {amount}
+{word} {amount} {amount}
+{word} {word} {amount}
+{word} und {word}
+Kundennummer: {num} Rechnungsnummer: {num}
+Bitte überweisen Sie den Betrag bis zum {date} auf folgendes Konto:
+IBAN: DE{num} BIC: COBADEFFXXX
+Alle Preise verstehen sich inklusive Umsatzsteuer.
+Der Arbeitspreis beträgt {amount} je Kilowattstunde.
+Ihr Tarif Strom Privat Plus gilt ab {date}.
+Sitz der Gesellschaft: {town} · Amtsgericht {town} HRB {num}
+Tel. {phone} Fax {phone} E-Mail info@example.de
+Mit freundlichen Grüßen
+Sehr geehrte Damen und Herren,
+Sparkasse {town} · Volksbank {town}
+Gamma-GT {num} U/l Preis der Laborleistung {amount}
+Seite {num} von {num}
+Stadtwerke {town} GmbH Kundenservice
+Vielen Dank für Ihr Vertrauen.
+Diagnose: Gonarthrose rechts, Therapie: Physiotherapie
+Zählerstand alt {num} neu {num} Verbrauch {num} kWh
+Die Miete ist monatlich im Voraus zu zahlen.
+Der Mieter leistet eine Kaution in Höhe von {amount}.
+Mein Konto Meine Verträge Meine Daten
+Alle Angaben ohne Gewähr.
+Ihre Abrechnung für das Jahr {year}
+{date} Kartenzahlung {company} {amount}
+{date} Lastschrift {company} {amount}
+
+[en]
+{word} {word}
+{word} {word}
+{word} {noun}
+{noun} {noun}
+{noun} {word} {amount}
+{noun}: {num}
+{word} and {noun}
+{word} {word} {word}
+Your {noun} for {word}
+{noun}
+{word}
+{word} {noun} {amount} {amount}
+{pseudo} {word}
+{word} {pseudo}
+New {pseudo}, NJ {zip}
+{pseudo} City
+{pseudo} {pseudo}, NJ {zip}
+Understanding Your {word} {word}
+Visit the {pseudo} website.
+Present: <{first} {last}>, <{first} {last}>, <{first} {last}>, <{first} {last}> and {num} other residents
+Present: <{first} {last}>, <{first} {last}> and <{first} {last}>
+Apologies were received from <{first} {last}>.
+Chair: <{first} {last}> | Secretary: <{first} {last}>
+<{first} {last}> and <{first} {last}>
+<{first} {last}> and <{first} {last}-{last}>
+<{initial} {last}>
+{date} Zelle payment to <{first} {last}> -{amount}
+{date} Check #{num} <{first} {last}> {word} -{amount}
+{date} Transfer from <{first} {last}> {amount}
+{date} Payment to <{initial} {last}> {word} {word}
+I am writing to confirm that <{first} {last}> and his partner <{first} {last}> rented my flat.
+My neighbour <{first} {last}>, who looked after the building, can confirm this.
+<{first} {last}> agreed to meet the contractor on site.
+<{first} {last}> thanked the committee.
+Mr <{last}> asked why the costs had risen.
+Signed: <{initial} {last}>, Chair
+{date} ACH payment {town} Power -{amount}
+{date} Debit card {pseudo} {num} {town} -{amount}
+{date} Direct deposit {town} School District {amount}
+The quote from {pseudo} {org} Ltd for {amount} was approved.
+The managing agent, {last} & Sons Property Management, will send a breakdown.
+The next meeting will be held in St {first} Church Hall.
+{pseudo} {org} Ltd
+{pseudo} {org} Inc
+{pseudo} Credit Union | Checking account statement
+{town} {org}
+{org} {word}
+{town} {word} {word}
+Northgate Lettings returned the deposit in full.
+Held at the Community Hall, {street}
+Mr <{first} {last}>
+Mrs <{first} {last}>
+Ms <{first} {last}>
+Mr. <{last}>
+Dr <{first} {last}>
+Mr and Mrs <{last}>
+<{first} {last}>
+<{first} {last}>
+<{first} {initial} {last}>
+<{last}>, <{first}>
+<{initial} {last}>
+Dear Mr <{last}>,
+Dear Ms <{last}>,
+Dear <{first}>,
+Dear Mr and Mrs <{last}>,
+Hello <{first}>,
+Tenant: <{first} {last}>
+Account holder: <{first} {last}>
+Account name <{first} {last}>
+Employee: <{first} {last}> Employee No: {num}
+Patient: <{first} {last}> Date of birth: {date}
+Patient name <{last}>, <{first}>
+Applicant: <{first} {last}>
+Policyholder <{first} {last}>
+Emergency contact: <{first} {last}>, {phone}
+Previous landlord: <{first} {last}>
+Provider: Dr. <{first} {last}>, MD
+Your account manager is <{first} {last}>.
+Please contact <{first} {last}> on {phone}.
+If you have any questions, ask for <{first}> at our office.
+Prepared by <{first} {last}> on {date}
+Signed: <{first} {last}>
+Yours sincerely, <{first} {last}>
+Kind regards <{first} {last}> Customer Service
+Directors: <{first} {last}>, <{first} {last}>
+<{first} {last}>, Director
+<{first} {initial} {last}> Director, Rate Counsel
+Chief Executive: <{first} {last}>
+{date} Transfer to <{initial} {last}> {amount}
+{date} Payment from <{first} {last}> {amount}
+{date} Standing order <{last} {initial}> {amount}
+This agreement is made between <{first} {last}> (the Landlord) and <{first} {last}> (the Tenant).
+<{first} {last}> of {street}, {town}
+The tenant <{first} {last}> agrees to pay the rent on the first day of each month.
+Witnessed by <{first} {last}>
+I, <{first} {last}>, confirm that the information is correct.
+Attn: <{first} {last}>
+c/o <{first} {last}>
+Bill to: <{first} {last}>
+Next of kin: <{first} {last}> (spouse)
+Referred by Dr <{last}>
+Seen by Nurse <{first} {last}> on {date}
+{company}
+{company}
+{company} | {street}, {town}
+{street}
+{street}, {town} {zip}
+{last} & {last} Ltd
+{last} Family Clinic
+{last} Estate Agents
+{last}'s Bakery
+St {first}'s Hospital
+{first} {last} Memorial Library
+{last} Street Surgery
+Council Tax Bill {year}
+Statement period {date} to {date}
+Amount payable {amount}
+Total due by {date} {amount}
+{word} {amount} {amount}
+{word} {word} {amount}
+{word} and {word}
+Account reference: {num} Date of issue: {date}
+Sort code {num} Account number {num}
+Your Direct Debit will be collected on {date}.
+All payments are due on the first working day of the month.
+Basic pay {amount} Overtime {amount}
+National Insurance {amount} Pension {amount}
+Gross pay Net pay Tax code
+Thank you for your payment.
+Please quote your reference number in all correspondence.
+Office visit, established patient {amount}
+Registered in England and Wales No. {num}
+Phone {phone} Email info@example.com
+Yours sincerely,
+Dear Customer,
+Dear Sir or Madam,
+Page {num} of {num}
+Meter reading previous {num} current {num}
+Service Charge Statement {year}
+{date} Card payment {company} {amount}
+{date} Direct Debit {company} {amount}
+Monthly rent {amount} Security deposit {amount}
+Great Lakes Health Plan Member Services
+
+[fr]
+{word} {word}
+{word} {word}
+{word} {noun}
+{noun} {noun}
+{noun} {word} {amount}
+{noun} : {num}
+{word} et {noun}
+{word} {word} {word}
+Votre {noun} pour {word}
+{noun}
+{word}
+{pseudo} {word}
+{word} {pseudo}
+Saint-{pseudo}
+{zip} {pseudo}-sur-{pseudo}
+Étaient présents : <{first} {last}>, <{first} {last}>, <{first} {last}> et <{first} {last}>.
+Présents : <{first} {last}>, <{first} {last}> et <{first} {last}>
+Absent excusé : <{first} {last}>, représenté par Madame <{last}>.
+Président de séance : <{first} {last}> | Secrétaire : <{first} {last}>
+<{first} {last}> et <{first} {last}>
+M. ou Mme <{first} {last}>
+<{initial} {last}>
+{date} Virement loyer <{first} {last}> -{amount}
+{date} Virement reçu <{first} {last}> {amount}
+{date} Chèque n° {num} Dr <{last}> -{amount}
+Le véhicule a été vendu à Monsieur <{first} {last}>, domicilié à {town}.
+Mon conjoint, <{first} {last}>, reste titulaire du contrat.
+Monsieur <{last}> est chargé de suivre le chantier.
+Madame <{last}> présente les comptes.
+Le président, <{initial} {last}>
+{date} Virement Salaire {org} {pseudo} {amount}
+{date} Carte Boulangerie Le Fournil de {first} {town} -{amount}
+{date} Prélèvement Eau du {pseudo} -{amount}
+Le devis de l'entreprise {last} Frères, d'un montant de {amount}, est retenu.
+les comptes établis par le syndic, le cabinet {last} Immobilier.
+Employeur : {org} {last} SARL, {street}, {zip} {town}
+{pseudo} {org} SA
+{org} {pseudo}
+Assurances {pseudo}
+{town} {word} {word}
+Résidence Les {pseudo}, {street}
+Service {word}
+M. <{first} {last}>
+Mme <{first} {last}>
+Monsieur <{first} {last}>
+Madame <{first} {last}>
+Monsieur <{last}>
+M. et Mme <{last}>
+<{first} {last}>
+<{first} {last}>
+<{last} {first}>
+<{initial} {last}>
+Cher Monsieur <{last}>,
+Chère Madame <{last}>,
+Bonjour <{first}>,
+Madame, Monsieur <{last}>,
+Locataire : Madame <{first} {last}>
+Titulaire du compte : <{first} {last}>
+Salariée : Mme <{first} {last}>
+Salarié : M. <{first} {last}> Matricule : {num}
+Nom : <{last}> Prénom : <{first}>
+Patient : <{first} {last}>, né le {date}
+Assuré : <{first} {last}>
+Votre conseiller : <{first} {last}>, {phone}
+Votre interlocutrice est Mme <{first} {last}>.
+Pour toute question, contactez M. <{last}> au {phone}.
+Nous certifions que Monsieur <{first} {last}>, né le {date},
+Je soussigné <{first} {last}>, demeurant {street}, {zip} {town},
+Entre les soussignés : Madame <{first} {last}>, bailleur, et Monsieur <{first} {last}>, locataire,
+Le bailleur, M. <{first} {last}>, loue au preneur le logement situé {street}.
+Fait à {town}, le {date} <{first} {last}>
+Signature : <{first} {last}>
+Cordialement, <{first} {last}>
+Veuillez agréer, Madame <{last}>, nos salutations distinguées.
+Directeur général : <{first} {last}>
+Président : <{first} {last}> · Gérant : <{first} {last}>
+Le gérant, <{first} {last}>
+{date} Virement de <{first} {last}> {amount}
+{date} Virement à M. <{last}> {amount}
+{date} Chèque <{last} {first}> {amount}
+Dossier suivi par <{first} {last}>
+Représenté par Maître <{first} {last}>, avocat
+Docteur <{first} {last}> Médecin généraliste
+À l'attention de Mme <{last}>
+Chez M. <{first} {last}>
+Madame <{first} {last}> a réglé la facture le {date}.
+{company}
+{company}
+{company} | {street}, {zip} {town}
+{street}
+{street}, {zip} {town}
+{zip} {town}
+Boulangerie {last}
+Garage {last} SARL
+Cabinet {last} et Associés
+{last} Immobilier SAS
+Établissements {last} & Fils
+Lycée {first} {last}
+Hôpital {first}-{last}
+{num} rue {first} {last}
+Facture d'électricité du {date} au {date}
+Total TTC {amount}
+Net à payer {amount}
+{word} {amount} {amount}
+{word} {word} {amount}
+{word} et {word}
+Référence client : {num} Facture n° {num}
+Montant prélevé le {date} sur votre compte
+Tous les prix sont indiqués toutes taxes comprises.
+Salaire de base {amount} Prime d'ancienneté {amount}
+Cotisations salariales {amount}
+Loyer hors charges {amount} Provision pour charges {amount}
+Nous vous remercions de votre confiance.
+Madame, Monsieur,
+Service clients {phone}
+Tél. {phone} Courriel contact@example.fr
+Page {num} sur {num}
+Relevé de compte n° {num} Période du {date} au {date}
+{date} Prélèvement {company} {amount}
+{date} Carte {company} {town} {amount}
+Garanties : incendie, dégât des eaux, responsabilité civile
+Capital social {amount} RCS {town} {num}
+Avis d'échéance Mars {year}
+Consommation heures pleines {num} kWh
+
+[es]
+{word} {word}
+{word} {word}
+{word} {noun}
+{noun} {noun}
+{noun} {word} {amount}
+{noun}: {num}
+{word} y {noun}
+{word} {word} {word}
+Su {noun} para {word}
+{noun}
+{word}
+{pseudo} {word}
+{word} {pseudo}
+San {pseudo}
+{zip} {pseudo} de {pseudo}
+Asisten: <{first} {last}>, <{first} {last} {last}>, <{first} {last}> y <{first} {last}>.
+Asisten: <{first} {last}>, <{first} {last}> y <{first} {last} {last}>
+Excusa su asistencia <{first} {last}>.
+Presidenta: <{first} {last} {last}> | Secretario: <{first} {last} {last}>
+Titulares: <{first} {last} {last}> y <{first} {last} {last}>
+<{first} {last}> y <{first} {last}>
+<{initial} {last}>
+{date} Transferencia alquiler <{first} {last}> -{amount}
+{date} Bizum recibido de <{first} {last}> {amount}
+{date} Transferencia a Dra. <{last}> {word} -{amount}
+El técnico que vino a mi domicilio, <{first} {last}>, me confirmó la avería.
+Mi pareja, <{first} {last} {last}>, figura como segundo titular.
+La señora <{last}> pregunta por el aumento del gasto.
+Don <{first} {last}> se encargará de coordinar la obra.
+La presidenta, <{initial} {last}>
+{date} Nómina Cooperativa San {first} {amount}
+{date} Compra Ferretería Hermanos {last} -{amount}
+{date} Recibo Aguas de {town} -{amount}
+Se acepta el presupuesto de {org} {last} S.L. por importe de {amount}.
+{pseudo} {org} S.A.
+{org} {pseudo} S.L.
+Telecomunicaciones {pseudo} S.A.
+{town} {word} {word}
+Edificio Los {pseudo}, {street}
+Departamento de {word}
+D. <{first} {last} {last}>
+Dña. <{first} {last} {last}>
+Sr. <{last}>
+Sra. <{first} {last}>
+Don <{first} {last} {last}>
+Doña <{first} {last}>
+<{first} {last} {last}>
+<{first} {last}>
+<{last} {last}>, <{first}>
+<{initial} {last}>
+Estimado Sr. <{last}>:
+Estimada Sra. <{last}>:
+Hola <{first}>,
+Titular: <{first} {last} {last}>
+Trabajadora: <{first} {last} {last}>
+Trabajador: <{first} {last}> DNI: {num}
+Nombre y apellidos: <{first} {last} {last}>
+Paciente: <{first} {last}>
+Asegurada: <{first} {last} {last}>
+Arrendador: <{first} {last}>
+Su gestor personal es <{first} {last}>.
+Para cualquier consulta, contacte con <{first} {last}> en el {phone}.
+De una parte, Doña <{first} {last} {last}>, con DNI {num}, como arrendadora.
+De otra parte, Don <{first} {last} {last}>, como arrendatario.
+Yo, <{first} {last} {last}>, declaro que los datos son correctos.
+Atentamente, <{first} {last}>, Director de Clientes
+Firmado: <{first} {last} {last}>
+Fdo. <{first} {last}>
+Administrador único: <{first} {last} {last}>
+Director general: <{first} {last}>
+{date} Transferencia de <{first} {last}> {amount}
+{date} Bizum <{first} {last} {last}> {amount}
+{date} Transferencia a favor de <{last} {last} {first}> {amount}
+Atendido por <{first} {last}>
+Representado por el abogado <{first} {last} {last}>
+Dr. <{first} {last}> Médico de familia
+A la atención de Dña. <{first} {last}>
+El inquilino <{first} {last}> abonará la renta mensualmente.
+En {town}, a {date} <{first} {last} {last}>
+{company}
+{company}
+{company} | {street}, {zip} {town}
+{street}
+{street}, {zip} {town}
+{zip} {town}
+Panadería {last}
+Talleres {last} S.L.
+Hermanos {last} S.A.
+{last} y Asociados Abogados
+Farmacia {last}
+Colegio {first} {last}
+Hospital Universitario {first} {last}
+Calle {first} {last} {num}
+Factura de luz Periodo de facturación: del {date} al {date}
+Total a pagar {amount}
+Líquido a percibir {amount}
+{word} {amount} {amount}
+{word} {word} {amount}
+{word} y {word}
+Número de contrato: {num} Nº de factura: {num}
+Cargo en cuenta el {date}
+Todos los precios incluyen impuestos.
+Salario base {amount} Plus de transporte {amount}
+Prima anual {amount} Forma de pago Trimestral
+Le informamos de la renovación de su póliza para el año {year}.
+Gracias por su confianza.
+Estimado cliente:
+Atención al cliente {phone}
+Tel. {phone} Correo info@example.es
+Página {num} de {num}
+Extracto de cuenta Periodo: del {date} al {date}
+{date} Recibo {company} {amount}
+{date} Compra {company} {amount}
+{date} Nómina {company} {amount}
+Inscrita en el Registro Mercantil de {town}, Tomo {num}
+La fianza asciende a {amount} euros.
+
+[it]
+{word} {word}
+{word} {word}
+{word} {noun}
+{noun} {noun}
+{noun} {word} {amount}
+{noun}: {num}
+{word} e {noun}
+{word} {word} {word}
+Il Suo {noun} per {word}
+{noun}
+{word}
+{pseudo} {word}
+{word} {pseudo}
+San {pseudo}
+{zip} {pseudo} di {pseudo}
+Sono presenti i condomini <{first} {last}>, <{first} {last}>, <{first} {last}> e <{first} {last}>.
+Presenti: <{first} {last}>, <{first} {last}> e <{first} {last}>
+Assente giustificato: <{first} {last}>.
+Presidente: <{first} {last}> | Segretaria: <{first} {last}>
+Intestatari: <{first} {last}> e <{first} {last}>
+<{first} {last}> e <{first} {last}>
+<{initial} {last}>
+{date} Bonifico affitto a <{first} {last}> -{amount}
+{date} Bonifico da <{first} {last}> {amount}
+{date} Assegno n. {num} Dott. <{last}> -{amount}
+La linea era intestata anche a mio marito, <{first} {last}>.
+Potete rivolgervi a mio figlio <{first} {last}>, reperibile al {phone}.
+La Sig.ra <{last}> chiede chiarimenti sulle spese.
+Il Sig. <{last}> seguirà i lavori.
+Il presidente, <{initial} {last}>
+{date} Stipendio {org} {last} {amount}
+{date} Pagamento POS Pasticceria {pseudo} -{amount}
+{date} Addebito Acque {pseudo} -{amount}
+Viene accettato il preventivo dell'Impresa Edile {last} per {amount}.
+{pseudo} {org} S.p.A.
+{org} {pseudo} S.r.l.
+Spett.le Telefonia {pseudo} S.p.A.
+{town} {word} {word}
+Condominio Le {pseudo}, {street}
+Servizio {word}
+Sig. <{first} {last}>
+Sig.ra <{first} {last}>
+Egr. Sig. <{first} {last}>
+Gentile Sig.ra <{last}>,
+Gentile Sig. <{last}>,
+Egregio Dott. <{last}>,
+Dott.ssa <{first} {last}>
+<{first} {last}>
+<{first} {last}>
+<{last} {first}>
+<{initial} {last}>
+Buongiorno <{first}>,
+Intestatario: <{first} {last}>
+Dipendente: <{first} {last}> Matricola: {num}
+Cognome e nome: <{last} {first}>
+Paziente: <{first} {last}>, nato il {date}
+Assicurato: <{first} {last}>
+Il Suo consulente è <{first} {last}>.
+Per informazioni contatti la Sig.ra <{last}> al numero {phone}.
+Il Sig. <{first} {last}>, nato a {town} il {date}, locatore,
+concede in locazione alla Sig.ra <{first} {last}>, conduttrice,
+Io sottoscritto <{first} {last}>, residente in {street},
+Cordiali saluti, <{first} {last}>
+Cordiali saluti, Rag. <{first} {last}>
+Firma: <{first} {last}>
+Amministratore unico: <{first} {last}>
+Amministratore delegato: Dott. <{first} {last}> · Presidente: <{first} {last}>
+L'amministratore <{first} {last}>
+{date} Bonifico da <{first} {last}> {amount}
+{date} Bonifico a favore di <{last} {first}> {amount}
+{date} Giroconto <{initial} {last}> {amount}
+Pratica seguita da <{first} {last}>
+Rappresentato dall'Avv. <{first} {last}>
+Dott. <{first} {last}> Medico chirurgo
+Alla cortese attenzione del Sig. <{last}>
+Presso <{first} {last}>
+La Sig.ra <{first} {last}> ha saldato la fattura il {date}.
+{town}, {date} <{first} {last}>
+{company}
+{company}
+{company} | {street}, {zip} {town}
+{street}
+{street}, {zip} {town}
+{zip} {town}
+Panificio {last}
+Officine {last} S.r.l.
+Fratelli {last} S.p.A.
+Studio Legale {last} e Associati
+Farmacia {last}
+Liceo {first} {last}
+Ospedale {first} {last}
+Via {first} {last} {num}
+Bolletta del gas Periodo: dal {date} al {date}
+Totale da pagare entro il {date} {amount}
+Netto in busta {amount}
+{word} {amount} {amount}
+{word} {word} {amount}
+{word} e {word}
+Codice cliente: {num} Numero fattura: {num}
+Addebito su conto il {date}
+Tutti i prezzi sono comprensivi di IVA.
+Paga base {amount} Contingenza {amount}
+Contributi INPS {amount} IRPEF netta {amount}
+Le trasmettiamo il riparto delle spese dell'esercizio {year}.
+Grazie per la fiducia.
+Gentile Cliente,
+Servizio clienti {phone}
+Tel. {phone} E-mail info@example.it
+Pagina {num} di {num}
+Estratto conto al {date}
+{date} Addebito diretto {company} {amount}
+{date} Pagamento POS {company} {amount}
+{date} Stipendio {company} {amount}
+Capitale sociale {amount} Registro Imprese di {town} n. {num}
+Deposito cauzionale: {amount} euro
+
+[nl]
+{word} {word}
+{word} {word}
+{word} {noun}
+{noun} {noun}
+{noun} {word} {amount}
+{noun}: {num}
+{word} en {noun}
+{word} {word} {word}
+Uw {noun} voor {word}
+{noun}
+{word}
+{pseudo} {word}
+{word} {pseudo}
+Nieuw-{pseudo}
+{zip} {pseudo} aan den {pseudo}
+Aanwezig: <{first} {last}>, <{first} {last}>, <{first} {last}> en <{first} {last}>.
+Aanwezig: <{first} {last}>, <{first} {last}> en <{first} {last}>
+Afwezig met kennisgeving: <{first} {last}>.
+Voorzitter: <{first} {last}> | Secretaris: <{first} {last}>
+<{first} {last}> en/of <{first} {last}>
+<{first} {last}> en <{first} {last}>
+<{initial} {last}>
+{date} Huur maart <{first} {last}> -{amount}
+{date} Tikkie van <{first} {last}> {amount}
+{date} Overboeking <{initial} {last}> {word} -{amount}
+Mijn partner <{first} {last}> verhuist met mij mee.
+Als nieuwe huurder draag ik mevrouw <{first} {last}> voor.
+Mevrouw <{last}> vraagt waarom de kosten zijn gestegen.
+De heer <{last}> begeleidt de werkzaamheden.
+De voorzitter, <{initial} {last}>
+{date} Salaris {org} {pseudo} {amount}
+{date} Betaalautomaat Slagerij {last} {town} -{amount}
+{date} Incasso Waterbedrijf {pseudo} -{amount}
+De offerte van {org} {last} voor {amount} wordt aanvaard.
+{pseudo} {org} B.V.
+{org} {pseudo} N.V.
+Woonstichting Het {pseudo}
+{town} {word} {word}
+{first} {last}laan {num}
+Burgemeester {last}laan {num}
+Afdeling {word}
+De heer <{first} {last}>
+Mevrouw <{first} {last}>
+Dhr. <{initial} {last}>
+Mevr. <{initial} {last}>
+De heer en mevrouw <{last}>
+<{first} {last}>
+<{first} {last}>
+<{initial} {last}>
+<{last}>, <{first}>
+Geachte heer <{last}>,
+Geachte mevrouw <{last}>,
+Beste <{first}>,
+Beste meneer <{last}>,
+Huurder: <{first} {last}>
+Verhuurder: <{first} {last}>, wonende te {town}
+Rekeninghouder: <{first} {last}>
+Werknemer: <{first} {last}> Personeelsnummer: {num}
+Naam: <{last}> Voornaam: <{first}>
+Betreft: mevrouw <{first} {last}>, geboren {date}
+Verzekerde: <{first} {last}>
+Uw contactpersoon is <{first} {last}>.
+Voor vragen kunt u contact opnemen met mevrouw <{last}> via {phone}.
+Mevrouw <{last}> bezocht op {date} het spreekuur.
+Ondergetekende, <{first} {last}>, verklaart dat de gegevens juist zijn.
+Met vriendelijke groet, <{first} {last}>
+Met vriendelijke groet, dr. <{first} {last}>, huisarts
+Handtekening: <{first} {last}>
+Directeur: <{first} {last}>
+Bestuurders: <{first} {last}> en <{first} {last}>
+te voldoen op rekening NL{num} t.n.v. <{initial} {last}>
+{date} Overboeking van <{first} {last}> {amount}
+{date} Betaling aan <{initial} {last}> {amount}
+{date} Tikkie <{first} {last}> {amount}
+Behandeld door <{first} {last}>
+Vertegenwoordigd door mr. <{first} {last}>
+Ter attentie van de heer <{last}>
+p/a <{first} {last}>
+De huurder <{first} {last}> betaalt de huur vooruit.
+{town}, {date} <{first} {last}>
+{company}
+{company}
+{company} | {street}, {zip} {town}
+{street}
+{street}, {zip} {town}
+{zip} {town}
+Bakkerij {last}
+Garage {last} B.V.
+Gebroeders {last} B.V.
+{last} Advocaten
+Apotheek {last}
+{last} & {last} Makelaars
+Slagerij {last}
+{first} {last}straat {num}
+Jaarafrekening elektriciteit en gas {year}
+Nog te betalen {amount}
+Nettoloon {amount}
+{word} {amount} {amount}
+{word} {word} {amount}
+{word} en {word}
+Klantnummer: {num} Factuurnummer: {num}
+Wij schrijven het bedrag af op {date}.
+Alle bedragen zijn inclusief btw.
+Brutoloon {amount} Vakantiegeld reservering {amount}
+Loonheffing {amount} Pensioenpremie {amount}
+De huurprijs bedraagt {amount} per maand.
+Bedankt voor uw vertrouwen.
+Geachte klant,
+Geachte collega,
+Klantenservice {phone}
+Telefoon {phone} E-mail info@example.nl
+Pagina {num} van {num}
+Rekeningafschrift Periode: {date} t/m {date}
+{date} Incasso {company} {amount}
+{date} Betaalautomaat {company} {amount}
+{date} Salaris {company} {amount}
+Ingeschreven bij de Kamer van Koophandel onder nummer {num}
+Waarborgsom: {amount}
+
+[de.company]
+Stadtwerke_Lindental_GmbH Telnova_Deutschland_GmbH Hausverwaltung_Nordpark_GmbH Wohnbau_Süd_eG Energie_Rheinland_AG
+Techniker_Krankenkasse Allgemeine_Ortskrankenkasse Sparkasse_Mittelfranken Volksbank_Rhein-Main Deutsche_Rentenversicherung
+Finanzamt_Mitte Wasserwerke_Oberland Müllabfuhr_Zweckverband Gemeinschaftspraxis_am_Stadtpark Helvetia_Vita_Krankenversicherung_AG
+Tischlerei_Hofbauer_GmbH Mustermann_Elektro Edeka_Markt Rewe_Center Aldi_Süd Deutsche_Bahn_AG Wiener_Linien Zürcher_Kantonalbank
+
+[en.company]
+Northfield_Borough_Council Lakeside_Family_Clinic Brightwater_Logistics_Ltd Harbour_Bank_plc Maple_Grove_Apartments
+Cascade_Outfitters_Inc Great_Lakes_Health_Plan Northfield_Energy Tesco_Stores Thames_Water British_Gas HM_Revenue_and_Customs
+Riverside_Property_Management City_Dental_Practice Summit_Insurance_Group First_National_Bank Greenway_Utilities Walmart_Supercenter
+
+[fr.company]
+Lumière_du_Sud_SA Atelier_Vasseur_SARL Agence_Immobilière_du_Parc Banque_du_Littoral Mutuelle_des_Alpes Monoprix Carrefour_Market
+Électricité_de_France Caisse_d'Allocations_Familiales Assurance_Maladie Trésor_Public Eaux_de_Provence Crédit_Mutuel_du_Nord
+
+[es.company]
+Energía_Levante_S.A. Talleres_Navarro_S.L. Salud_Ibérica_Seguros Banco_del_Sur Mercadona Agencia_Tributaria Aguas_de_Valencia
+Seguridad_Social Gas_Natural_Mediterráneo Comunidad_de_Propietarios Inmobiliaria_Costa_Blanca Caja_Rural_del_Norte
+
+[it.company]
+Gas_Adriatica_S.p.A. Officine_Bianchi_S.r.l. Studio_Amministrazioni_Conti Banca_del_Tirreno Esselunga Agenzia_delle_Entrate
+Acque_del_Nord Poste_Italiane Assicurazioni_Lombarde Condominio_Aurora Cassa_di_Risparmio_di_Parma
+
+[nl.company]
+Noordzee_Energie_B.V. Bakkerij_Jansen_B.V. Huisartsenpraktijk_De_Linde Zuiderbank_N.V. Albert_Heijn Belastingdienst
+Waterbedrijf_Midden Woningstichting_De_Brug Zorgverzekeraar_Randstad Gemeente_Utrecht Rabobank_Amstel
+
+[de.town]
+Köln München Hamburg Berlin Frankfurt_am_Main Stuttgart Augsburg Dresden Leipzig Münster Graz Wien Zürich Bern Basel
+Bad_Homburg Stadtbergen Lindental Neustadt Freiburg
+
+[en.town]
+London Manchester Leeds Bristol Northfield Madison Portland Springfield Boston Glasgow Cardiff Newark Trenton Austin
+
+[fr.town]
+Paris Lyon Marseille Bordeaux Nantes Grenoble Villeurbanne Toulouse Lille Strasbourg Aix-en-Provence Saint-Étienne
+
+[es.town]
+Madrid Sevilla Valencia Málaga Barcelona Bilbao Zaragoza Alicante Granada Santiago_de_Compostela
+
+[it.town]
+Roma Milano Torino Bologna Firenze Napoli Padova Forlì Genova Verona Reggio_Emilia
+
+[nl.town]
+Amsterdam Utrecht Rotterdam Eindhoven Leiden Maastricht Groningen Den_Haag Haarlem Antwerpen
+
+[de.street]
+Rosenweg_7a Fichtenweg_23 Bahnhofstraße_12 Lindenallee_4 Am_Mühlenbach_12b Eppendorfer_Landstraße_118 Schulgasse_4/12
+Mariahilfer_Straße_88 Im_Wingert_9 Hauptstraße_1 Gartenweg_15 Konrad-Adenauer-Platz_3
+
+[en.street]
+27_Canal_Street 19_Kingsmead_Road 8_Orchard_Close 1289_Willow_Creek_Lane 57_Orchard_Hill_Road 100_Smith_Road
+14_Maple_Avenue 742_Evergreen_Terrace 2_Market_Square
+
+[fr.street]
+27_rue_des_Lilas 8_bis_rue_Victor_Hugo 14_allée_des_Tilleuls 15_chemin_des_Vignes 12_avenue_de_la_République
+5_place_Bellecour 3_impasse_des_Cerisiers
+
+[es.street]
+Calle_Mayor_18 Avenida_de_Andalucía_52 Plaza_de_España_4 Calle_de_Alcalá_210 Paseo_de_la_Castellana_120
+Avenida_del_Puerto_45
+
+[it.street]
+Via_Garibaldi_31 Via_Roma_15 Viale_Europa_46 Via_Toledo_148 Corso_Francia_210 Piazza_Mazzini_3 Via_Nizza_88
+
+[nl.street]
+Kerkstraat_14 Lindelaan_37 Hooigracht_55 Oudegracht_112 Parklaan_8 Brusselsestraat_77 Stationsplein_9 Dorpsstraat_21
+
+[de.word]
+Anlieferung Brennstoff Lieferantenwechsel Standardlastprofil Erläuterung Hinweise Wichtige Informationen Übersicht Zusammenfassung
+Rechnungsbetrag Abschlagsplan Zahlungsweise Bankverbindung Lastschriftmandat Verbrauchsstelle Lieferadresse Rechnungsadresse Kundenservice
+Kundenportal Störungsdienst Öffnungszeiten Servicezeiten Datenschutz Widerrufsrecht Vertragslaufzeit Kündigungsfrist Preisänderung
+Netzbetreiber Messstellenbetreiber Grundversorgung Ersatzversorgung Stromkennzeichnung Energieträger Erneuerbare Kernenergie Erdgas
+Verbrauchsvergleich Vorjahr Vorjahreszeitraum Jahresverbrauch Zählerstand Ablesung Schätzung Korrektur Gutschrift Forderung Mahngebühr
+Verzugszinsen Fälligkeit Zahlungsziel Skonto Rabatt Nettobetrag Bruttobetrag Mehrwertsteuer Umsatzsteuer Steuersatz Steuerklasse
+Kirchensteuer Solidaritätszuschlag Krankenversicherung Pflegeversicherung Rentenversicherung Arbeitslosenversicherung Arbeitgeberanteil
+Arbeitnehmeranteil Gesamtbrutto Auszahlungsbetrag Abrechnungsmonat Eintrittsdatum Urlaubsanspruch Überstunden Zuschlag Zulage Prämie
+Wohnfläche Nutzfläche Miteigentumsanteil Verteilerschlüssel Hausmeister Gartenpflege Treppenhausreinigung Schornsteinfeger Aufzug
+Gebäudeversicherung Haftpflicht Grundbesitzabgaben Niederschlagswasser Straßenreinigung Winterdienst Kabelanschluss Instandhaltung
+Rücklage Wirtschaftsplan Beschluss Tagesordnung Protokoll Einladung Vollmacht Mehrheit Enthaltung Gegenstimmen Abstimmung
+Diagnose Befund Therapie Behandlung Überweisung Verordnung Rezept Zuzahlung Praxisgebühr Laborwerte Blutbild Untersuchung
+Versicherungsschutz Versicherungssumme Selbstbeteiligung Beitrag Beitragsrechnung Schadensmeldung Leistungsantrag Erstattung
+Sehr Geehrte Damen Herren Freundlichen Grüßen Vielen Dank Bitte Beachten Wichtig Achtung Neu Jetzt Online Ihr Ihre Unser Unsere
+Beim Zum Zur Vom Nach Vor Seit Während Ohne Gegen Über Unter Zwischen Montag Dienstag Mittwoch Donnerstag Freitag Januar Februar
+Preis Grundpreis Arbeitspreis Abschlag Verbrauch Zeitraum Betrag Summe Gesamtbetrag Guthaben Rechnung Mahnung Vertrag
+Tarif Zähler Netz Netzentgelt Stromsteuer Umlage Konzessionsabgabe Messstellenbetrieb Gamma Alle Bitte Hinweis Datum
+Leistung Menge Einheit Position Bezeichnung Bruttobezug Nettobezug Lohnsteuer Sozialversicherung Resturlaub Urlaub
+Miete Kaution Wohnung Zimmer Küche Keller Stellplatz Hausordnung Kündigung Frist Anlage Betreff Auskunft Service
+
+[en.word]
+Mailing Address Generation Capacity Account Summary Billing Period Service Address Customer Service Important Dates Meter Reading
+Information Delivery Charges Supply Charges Transmission Distribution Energy Charge Demand Charge Basic Service Monthly Statement
+Previous Balance Payment Received Current Charges Amount Due Late Fee Budget Billing Usage History Average Daily Temperature
+Electric Gas Water Sewer Stormwater Recycling Collection Fuel Adjustment Sales Tax Total Taxes Federal State County Municipal
+Gross Earnings Deductions Net Pay Year Date Regular Hours Holiday Pay Sick Leave Vacation Balance Employer Contribution Withholding
+Medicare Social Security Health Insurance Dental Vision Retirement Savings Plan Loan Repayment Union Dues
+Opening Balance Closing Balance Deposits Withdrawals Interest Earned Service Fee Overdraft Available Funds Pending Transactions
+Annual Percentage Rate Minimum Payment Credit Limit Cash Advance Purchases Rewards Points Membership Renewal Notice
+Rental Agreement Lease Term Security Deposit Monthly Rent Late Charges Utilities Included Parking Space Pet Policy Maintenance Request
+Policy Number Coverage Period Premium Amount Deductible Claim Status Explanation Benefits Provider Network Prior Authorization
+Dear Customer Valued Member Thank You Please Note Important Notice Attention New Now Online Your Our Contact Us Questions
+Understanding Reading Monday Tuesday Wednesday Thursday Friday January February March April North South East West Central
+Price Charge Usage Period Amount Balance Total Subtotal Invoice Reminder Contract Tariff Meter Network Notice Date
+Service Quantity Unit Item Description Allowance Deduction Pension Overtime Holiday Rent Deposit Property Kitchen
+Garage Parking Notice Schedule Appendix Subject Enquiry Statement Summary Payment Discount Instalment Band
+
+[fr.word]
+Adresse Facturation Livraison Résumé Compte Période Consommation Estimée Relevée Index Ancien Nouveau Puissance Souscrite Option
+Tarifaire Heures Pleines Creuses Acheminement Contribution Service Public Taxe Intérieure Communale Départementale Montant Hors Taxes
+Toutes Comprises Prochaine Facture Échéancier Mensualisation Prélèvement Automatique Espace Client Service Clients Urgence Dépannage
+Informations Importantes Bon Savoir Conditions Générales Vente Protection Données Droit Rétractation Durée Contrat Résiliation
+Salaire Brut Net Imposable Cotisations Patronales Salariales Retraite Complémentaire Assurance Chômage Maladie Prévoyance Mutuelle
+Congés Payés Acquis Pris Solde Heures Supplémentaires Indemnité Transport Avantage Nature Ancienneté Convention Collective
+Solde Précédent Nouveau Opérations Débit Crédit Frais Bancaires Intérêts Découvert Autorisé Carte Bancaire Retrait Espèces Virement
+Loyer Charges Locatives Provision Régularisation Dépôt Garantie Quittance Bail Habitation Syndic Copropriété Assemblée Générale
+Ordre Jour Résolution Vote Majorité Abstention Procès Verbal Convocation Pouvoir Budget Prévisionnel Travaux Entretien Ascenseur
+Madame Monsieur Cordialement Salutations Distinguées Merci Attention Important Nouveau Votre Notre Vos Nos Lundi Mardi Mercredi
+Prix Abonnement Consommation Période Montant Solde Total Facture Rappel Contrat Tarif Compteur Réseau Avis Date
+Service Quantité Unité Désignation Cotisation Prime Congés Loyer Dépôt Logement Cuisine Cave Parking Préavis
+Annexe Objet Renseignement Relevé Paiement Remise Échéance Provision Charges
+
+[es.word]
+Dirección Suministro Facturación Resumen Cuenta Periodo Consumo Estimado Real Lectura Anterior Actual Potencia Contratada Peaje
+Acceso Término Fijo Variable Impuesto Eléctrico Alquiler Equipos Medida Importe Total Factura Próxima Domiciliación Bancaria Área
+Clientes Atención Averías Información Importante Condiciones Generales Protección Datos Derecho Desistimiento Duración Contrato
+Salario Bruto Neto Base Cotización Contingencias Comunes Desempleo Formación Profesional Retención Horas Extraordinarias Complemento
+Antigüedad Paga Extra Vacaciones Convenio Colectivo Saldo Anterior Nuevo Movimientos Debe Haber Comisiones Intereses Descubierto
+Tarjeta Débito Crédito Retirada Efectivo Transferencia Recibo Domiciliado Renta Mensual Fianza Gastos Comunidad Cuota Ordinaria
+Derrama Junta General Orden Día Acuerdo Votación Mayoría Abstención Acta Convocatoria Presupuesto Obras Mantenimiento Ascensor
+Póliza Cobertura Prima Franquicia Siniestro Parte Indemnización Tomador Asegurado Vigencia Renovación
+Estimado Cliente Atentamente Saludos Cordiales Gracias Atención Importante Nuevo Ahora Su Nuestro Lunes Martes Miércoles Enero
+Precio Cuota Consumo Periodo Importe Saldo Total Factura Aviso Contrato Tarifa Contador Red Fecha Servicio Cantidad
+Unidad Concepto Descuento Prima Vacaciones Alquiler Fianza Vivienda Cocina Garaje Plazo Anexo Asunto Consulta
+Extracto Pago Potencia Energía Impuesto Vencimiento
+
+[it.word]
+Indirizzo Fornitura Fatturazione Riepilogo Conto Periodo Consumo Stimato Effettivo Lettura Precedente Attuale Potenza Impegnata
+Spesa Materia Energia Trasporto Gestione Contatore Oneri Sistema Imposte Accise Canone Televisione Importo Totale Bolletta Prossima
+Domiciliazione Bancaria Area Clienti Servizio Guasti Informazioni Importanti Condizioni Generali Protezione Dati Diritto Recesso
+Retribuzione Lorda Netta Imponibile Contributi Previdenziali Ritenute Fiscali Addizionale Regionale Comunale Trattamento Fine Rapporto
+Straordinari Indennità Scatti Anzianità Tredicesima Ferie Permessi Contratto Collettivo Saldo Iniziale Finale Movimenti Dare Avere
+Commissioni Interessi Scoperto Carta Prelievo Contanti Bonifico Addebito Diretto Canone Locazione Deposito Cauzionale Spese
+Condominiali Rata Ordinaria Straordinaria Assemblea Ordine Giorno Delibera Votazione Maggioranza Astenuti Verbale Convocazione
+Preventivo Lavori Manutenzione Ascensore Polizza Copertura Premio Franchigia Sinistro Denuncia Risarcimento Contraente Assicurato
+Gentile Cliente Cordiali Saluti Distinti Grazie Attenzione Importante Nuovo Ora Suo Nostro Lunedì Martedì Mercoledì Gennaio
+Prezzo Canone Consumo Periodo Importo Saldo Totale Fattura Sollecito Contratto Tariffa Contatore Rete Data Servizio
+Quantità Unità Descrizione Trattenuta Premio Ferie Affitto Deposito Abitazione Cucina Cantina Preavviso Allegato
+Oggetto Richiesta Estratto Pagamento Sconto Scadenza Spesa Quota
+
+[nl.word]
+Leveringsadres Factuuradres Overzicht Samenvatting Rekening Periode Verbruik Geschat Werkelijk Meterstand Vorige Huidige
+Vastrecht Leveringstarief Netbeheerkosten Energiebelasting Opslag Duurzame Vermindering Totaalbedrag Jaarafrekening Volgende
+Termijnbedrag Automatische Incasso Klantenservice Storingsnummer Belangrijke Informatie Algemene Voorwaarden Privacy Herroepingsrecht
+Looptijd Opzegtermijn Brutoloon Nettoloon Loonheffing Pensioenpremie Werknemersverzekeringen Vakantiegeld Overuren Toeslag
+Reiskostenvergoeding Dienstjaren Verlofsaldo Beginsaldo Eindsaldo Mutaties Bijschrijving Afschrijving Kosten Rente Roodstand
+Betaalpas Creditcard Geldopname Overboeking Huurprijs Servicekosten Waarborgsom Huurovereenkomst Vereniging Eigenaren Vergadering
+Agenda Besluit Stemming Meerderheid Onthouding Notulen Uitnodiging Machtiging Begroting Werkzaamheden Onderhoud Lift
+Polis Dekking Premie Eigen Risico Schade Schademelding Vergoeding Verzekeringnemer Verzekerde Looptijd Verlenging
+Geachte Klant Vriendelijke Groet Hoogachtend Bedankt Let Belangrijk Nieuw Nu Online Uw Onze Maandag Dinsdag Woensdag Januari
+Prijs Termijn Verbruik Periode Bedrag Saldo Totaal Factuur Herinnering Contract Tarief Meter Netwerk Datum Dienst
+Aantal Eenheid Omschrijving Inhouding Premie Vakantie Huur Borg Woning Keuken Kelder Opzegging Bijlage Betreft
+Vraag Afschrift Betaling Korting Vervaldatum Voorschot Kosten Levering
+
+[de.org]
+Maschinenbau Dachdeckerei Wohnbau Werke Logistik Elektro Sanitär Gartenbau Baugesellschaft Versicherung Bank Immobilien Verwaltung Energie Netz Pflegedienst Tischlerei Spedition Druckerei Brauerei
+
+[en.org]
+Roofing Logistics Energy Power Plumbing Electrical Insurance Bank Properties Lettings Supplies Services Motors Bakery Hardware Pharmacy Utilities Holdings Outfitters Landscaping
+
+[fr.org]
+Chantiers Transports Assurances Banque Immobilier Électricité Plomberie Menuiserie Garage Pharmacie Mutuelle Énergie Services Bâtiment Couverture
+
+[es.org]
+Ascensores Transportes Seguros Banco Inmobiliaria Electricidad Fontanería Carpintería Talleres Farmacia Mutua Energía Servicios Construcciones Reformas
+
+[it.org]
+Tessitura Trasporti Assicurazioni Banca Immobiliare Elettricità Idraulica Falegnameria Officine Farmacia Energia Servizi Costruzioni Impresa
+
+[nl.org]
+Machinefabriek Dakdekkersbedrijf Transport Verzekeringen Bank Vastgoed Installatiebedrijf Timmerbedrijf Garage Apotheek Energie Diensten Bouwbedrijf Schildersbedrijf
+
+[de.suffix]
+ung heit keit schaft kosten betrag preis wechsel profil stoff zähler nummer gebühr steuer abrechnung vertrag leistung anlage dienst stelle
+
+[en.suffix]
+tion ment ness ity ing ance age ship ery ory ence ure ism
+
+[fr.suffix]
+tion ment age ité ance eur ure isme erie ence
+
+[es.suffix]
+ción miento dad aje ancia ero ura ismo ería encia
+
+[it.suffix]
+zione mento ità aggio anza tore ura ismo eria enza
+
+[nl.suffix]
+ing heid schap kosten bedrag prijs nummer tarief dienst stelling

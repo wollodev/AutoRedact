@@ -41,7 +41,7 @@ public struct Detector {
     /// Returns the findings and, per page, the recognized text with every finding replaced by a
     /// placeholder such as `[NAME]`. The text is safe to hand to tools that must not see the original.
     ///
-    /// `suggestedNames` holds, per page, the names of people that `NameModel` found; leave it out
+    /// `suggestedNames` holds, per page, the names of people that `SystemNameModel` found; leave it out
     /// (or pass nil for a page) where the model was not asked.
     public func analyze(pages: [[TextLine]], suggestedNames: [[String]?] = []) -> (findings: [Finding], redactedText: [String]) {
         let pages = pages.enumerated().map { index, lines in
@@ -58,7 +58,7 @@ public struct Detector {
         return (findings, redactedText)
     }
 
-    /// The rows of a page on which a full name could stand, as text for `NameModel`. The model only
+    /// The rows of a page on which a full name could stand, as text for `SystemNameModel`. The model only
     /// reads these, which keeps it fast. Empty when no row qualifies.
     public func rowsThatMayNameAPerson(on lines: [TextLine]) -> String {
         let page = TextPage(lines: lines)

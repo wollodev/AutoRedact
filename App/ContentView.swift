@@ -33,6 +33,21 @@ struct ContentView: View {
                 photoItems = []
             }
             #endif
+            .sheet(isPresented: $model.isShowingSettings) {
+                #if os(macOS)
+                SettingsView(model: model)
+                #else
+                NavigationStack {
+                    SettingsView(model: model)
+                        .navigationTitle("Name Detection")
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) { Button("Done") { model.isShowingSettings = false } }
+                        }
+                }
+                .presentationDetents([.medium, .large])
+                #endif
+            }
             .alert("Error", isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
                 Button("OK") {}
             } message: {
@@ -47,17 +62,29 @@ struct ContentView: View {
             phaseView
                 .navigationTitle("AutoRedact")
                 .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { settingsButton }
+                }
         }
         #else
         phaseView
+            .toolbar {
+                ToolbarItem { settingsButton }
+            }
         #endif
+    }
+
+    /// The gear in the toolbar, on every screen: choose what finds names.
+    private var settingsButton: some View {
+        Button("Name Detection", systemImage: "gearshape") { model.isShowingSettings = true }
+            .help("Choose what finds names: Apple Intelligence, the AutoRedact model or rules only")
     }
 
     @ViewBuilder
     private var phaseView: some View {
         switch model.phase {
         case .empty: StartView(model: model)
-        case .processing: ProgressView("Analyzing …").frame(maxWidth: .infinity, maxHeight: .infinity)
+        case .processing: AnalysisProgressView(progress: model.progress)
         case .ready: EditorView(model: model)
         }
     }

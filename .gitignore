@@ -5,3 +5,7 @@ xcuserdata/
 DerivedData/
 .DS_Store
 dist/
+
+# Trained models are build products; the one that ships lives in Sources/AutoRedactCore/Resources
+Training/Output/
+Training/.build/

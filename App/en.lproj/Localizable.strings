@@ -1,6 +1,5 @@
 /* Strings of the app (macOS and iOS). Keys are the English texts used in the source code. */
 
-"Analyzing …" = "Analyzing …";
 "Error" = "Error";
 "OK" = "OK";
 "Redact documents automatically" = "Redact documents automatically";
@@ -33,3 +32,19 @@
 "Add Pages" = "Add Pages";
 "New" = "New";
 "Adds more files as further pages of this document" = "Adds more files as further pages of this document";
+"Apple Intelligence" = "Apple Intelligence";
+"AutoRedact model" = "AutoRedact model";
+"Rules only" = "Rules only";
+"Apple's on-device language model. Finds the most names and takes a second or two per page." = "Apple's on-device language model. Finds the most names and takes a second or two per page.";
+"AutoRedact's own small model. Fast and available on every device." = "AutoRedact's own small model. Fast and available on every device.";
+"Titles, greetings, labels and address blocks. Fastest, but misses names in running text." = "Titles, greetings, labels and address blocks. Fastest, but misses names in running text.";
+"Find names with" = "Find names with";
+"All three run on this device only. Addresses, bank details, contact details and numbers are always found by rules." = "All three run on this device only. Addresses, bank details, contact details and numbers are always found by rules.";
+"Not available on this device." = "Not available on this device.";
+"Reading text, page %lld of %lld" = "Reading text, page %lld of %lld";
+"Finding names, page %lld of %lld" = "Finding names, page %lld of %lld";
+"Looking for codes and faces, page %lld of %lld" = "Looking for codes and faces, page %lld of %lld";
+"Loading …" = "Loading …";
+"Name Detection" = "Name Detection";
+"Name Detection …" = "Name Detection …";
+"Choose what finds names: Apple Intelligence, the AutoRedact model or rules only" = "Choose what finds names: Apple Intelligence, the AutoRedact model or rules only";

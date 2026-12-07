@@ -25,6 +25,8 @@ swift build -c release --arch arm64 --arch x86_64 --product autoredact-cli > /de
 swift build -c release --arch arm64 --arch x86_64 --product autoredact-mcp > /dev/null
 BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
 cp "$BIN/autoredact-cli" "$BIN/autoredact-mcp" build/release/tools/
+# The name model lives in this bundle and must stay next to the tools.
+cp -R "$BIN/AutoRedact_AutoRedactCore.bundle" build/release/tools/
 codesign --force --sign - build/release/tools/autoredact-cli build/release/tools/autoredact-mcp
 ditto -c -k build/release/tools "dist/autoredact-tools-$VERSION-macos.zip"
 

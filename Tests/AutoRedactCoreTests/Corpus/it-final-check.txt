@@ -1,0 +1,29 @@
+# Denuncia di sinistro
+Oggetto: danni da acqua del 12 gennaio 2026, polizza n. {id:CA-5521-0447}
+Gentile Dott.ssa {name:Quagliarella},
+domenica sera si è rotta una tubatura nell'appartamento sopra il nostro.
+L'inquilina, {name:Ermelinda Zuccarello}, ha chiamato subito un idraulico.
+L'idraulico, {name:Samuele Tornatore}, della ditta Termoidraulica Bassani, è arrivato verso le 21.
+Il nostro vicino {name:Durante Malvestiti} può testimoniare i danni.
+L'amministratore del condominio, rag. {name:Fulvio Ognibene}, è stato avvisato.
+Allego il preventivo dell'Imbiancatura Corradini per 1.860,00 €.
+Vi prego di accreditare il risarcimento sul conto {bank:IT60 X054 2811 1010 0000 0123 456}.
+Potete contattarmi al {contact:347 550 1632}.
+Cordiali saluti
+{name:Benedetta Scognamiglio}
+{address:Via Chiaia 118}, {address:80121 Napoli}
+
+# Fattura di un falegname
+Falegnameria {name?:Bortolotti} | Titolare: {name:Ruggero Bortolotti} | {address?:Via dell'Artigianato 6}, {address?:38121 Trento}
+Fattura n. {id?:147/2026} | Data: 19/02/2026
+Cliente: {name:Ilenia Dallapiccola}, {address:Via Belenzani 20}, {address:38122 Trento}
+Descrizione | Quantità | Prezzo | Totale
+Armadio in rovere su misura | 1 | 3.480,00 | 3.480,00
+Posa in opera eseguita da {name:Mattia Tomasi} e {name:Ivo Pedrotti} | 14 h | 62,00 | 868,00
+Trasferta | 2 | 35,00 | 70,00
+Imponibile | 4.418,00
+IVA 22 % | 971,96
+Totale | 5.389,96 €
+Il collaudo è stato firmato il 13/02/2026 dalla Sig.ra {name:Dallapiccola} e dal Sig. {name:Tomasi}.
+Pagamento con bonifico entro 15 giorni.
+Partita IVA {id?:01234560221}
