@@ -1,7 +1,7 @@
 import AutoRedactCore
 import SwiftUI
 
-extension NameDetection {
+extension DetectionMethod {
     var title: LocalizedStringKey {
         switch self {
         case .systemModel: return "Apple Intelligence"
@@ -12,26 +12,26 @@ extension NameDetection {
 
     var explanation: LocalizedStringKey {
         switch self {
-        case .systemModel: return "Apple's on-device language model. Finds the most names and takes a second or two per page."
+        case .systemModel: return "Apple's on-device language model. Finds the most and takes a few seconds per page."
         case .trainedModel: return "AutoRedact's own small model. Fast and available on every device."
-        case .rules: return "Titles, greetings, labels and address blocks. Fastest, but misses names in running text."
+        case .rules: return "Fixed formats, labels and address blocks only. Fastest, but misses names in running text and unusual numbers."
         }
     }
 }
 
-/// Lets the user choose what finds names of people beyond the fixed rules.
+/// Lets the user choose what supports the fixed rules in finding personal data.
 struct SettingsView: View {
     @Bindable var model: AppModel
 
-    private let choices: [NameDetection] = [.systemModel, .trainedModel, .rules]
-    private let note: LocalizedStringKey = "All three run on this device only. Addresses, bank details, contact details and numbers are always found by rules."
+    private let choices: [DetectionMethod] = [.systemModel, .trainedModel, .rules]
+    private let note: LocalizedStringKey = "All three run on this device only. The rules always apply; a model adds what they miss. Amounts and dates always stay visible."
 
     var body: some View {
         #if os(macOS)
         // One column, so the title, the choices and the note share the same left edge.
         VStack(alignment: .leading, spacing: 14) {
-            Text("Name Detection").font(.title3.bold())
-            Text("Find names with").foregroundStyle(.secondary)
+            Text("Detection").font(.title3.bold())
+            Text("Find personal data with").foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(choices, id: \.self) { choice in choiceButton(choice) }
             }
@@ -48,7 +48,7 @@ struct SettingsView: View {
             Section {
                 ForEach(choices, id: \.self) { choice in choiceButton(choice) }
             } header: {
-                Text("Find names with")
+                Text("Find personal data with")
             } footer: {
                 Text(note)
             }
@@ -56,16 +56,16 @@ struct SettingsView: View {
         #endif
     }
 
-    private func choiceButton(_ choice: NameDetection) -> some View {
-        Button { model.nameDetection = choice } label: { row(for: choice) }
+    private func choiceButton(_ choice: DetectionMethod) -> some View {
+        Button { model.detectionMethod = choice } label: { row(for: choice) }
             .buttonStyle(.plain)
             .disabled(!choice.isAvailable)
     }
 
-    private func row(for choice: NameDetection) -> some View {
+    private func row(for choice: DetectionMethod) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Image(systemName: model.nameDetection == choice ? "largecircle.fill.circle" : "circle")
-                .foregroundStyle(model.nameDetection == choice ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+            Image(systemName: model.detectionMethod == choice ? "largecircle.fill.circle" : "circle")
+                .foregroundStyle(model.detectionMethod == choice ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
             VStack(alignment: .leading, spacing: 3) {
                 Text(choice.title)
                 Text(choice.isAvailable ? choice.explanation : "Not available on this device.")
@@ -74,7 +74,7 @@ struct SettingsView: View {
             Spacer(minLength: 0)
         }
         .contentShape(Rectangle())
-        .accessibilityAddTraits(model.nameDetection == choice ? .isSelected : [])
+        .accessibilityAddTraits(model.detectionMethod == choice ? .isSelected : [])
     }
 }
 
@@ -94,7 +94,7 @@ struct AnalysisProgressView: View {
     private var label: LocalizedStringKey {
         switch progress?.step {
         case .readingText(let page, let count): return "Reading text, page \(page) of \(count)"
-        case .findingNames(let page, let count): return "Finding names, page \(page) of \(count)"
+        case .askingModel(let page, let count): return "Looking for personal data, page \(page) of \(count)"
         case .lookingAtImages(let page, let count): return "Looking for codes and faces, page \(page) of \(count)"
         case .loading, nil: return "Loading …"
         }

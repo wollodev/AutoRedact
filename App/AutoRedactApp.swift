@@ -32,7 +32,7 @@ struct AutoRedactApp: App {
                     .disabled(!model.hasDocument)
             }
             CommandGroup(replacing: .appSettings) {
-                Button("Name Detection …") { model.isShowingSettings = true }.keyboardShortcut(",")
+                Button("Detection …") { model.isShowingSettings = true }.keyboardShortcut(",")
             }
         }
         #else

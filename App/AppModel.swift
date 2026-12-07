@@ -31,21 +31,21 @@ final class AppModel {
     /// How far the running analysis has come.
     var progress: PipelineProgress?
 
-    /// What finds names beyond the rules. The choice is remembered and applied to the open document at once.
-    var nameDetection: NameDetection = AppModel.storedNameDetection {
+    /// What supports the rules. The choice is remembered and applied to the open document at once.
+    var detectionMethod: DetectionMethod = AppModel.storedDetectionMethod {
         didSet {
-            guard nameDetection != oldValue else { return }
-            UserDefaults.standard.set(nameDetection.rawValue, forKey: AppModel.nameDetectionKey)
+            guard detectionMethod != oldValue else { return }
+            UserDefaults.standard.set(detectionMethod.rawValue, forKey: AppModel.detectionMethodKey)
             analyzeAgain()
         }
     }
 
     /// The chosen way, or the best one that works here if the chosen one is not available at the moment.
-    var effectiveNameDetection: NameDetection { nameDetection.isAvailable ? nameDetection : .best }
+    var effectiveDetectionMethod: DetectionMethod { detectionMethod.isAvailable ? detectionMethod : .best }
 
-    private static let nameDetectionKey = "nameDetection"
-    private static var storedNameDetection: NameDetection {
-        let stored = UserDefaults.standard.string(forKey: nameDetectionKey).flatMap(NameDetection.init(rawValue:))
+    private static let detectionMethodKey = "nameDetection" // the name it had when only names were covered
+    private static var storedDetectionMethod: DetectionMethod {
+        let stored = UserDefaults.standard.string(forKey: detectionMethodKey).flatMap(DetectionMethod.init(rawValue:))
         return stored.flatMap { $0.isAvailable ? $0 : nil } ?? .best
     }
 
@@ -114,7 +114,7 @@ final class AppModel {
         }
     }
 
-    /// Analyzes the open document again, for example after the way names are found was changed.
+    /// Analyzes the open document again, for example after the detection method was changed.
     /// Redactions the user drew by hand are kept.
     private func analyzeAgain() {
         guard hasDocument, !inputs.isEmpty else { return }
@@ -128,12 +128,15 @@ final class AppModel {
     private func analyze(_ inputs: [DocumentInput], then use: @escaping (RedactionDocument) -> Void) {
         phase = .processing
         progress = nil
-        let names = effectiveNameDetection
+        let method = effectiveDetectionMethod
         Task {
             do {
                 let document = try await Task.detached(priority: .userInitiated) {
-                    try await Pipeline.process(inputs: inputs, names: names) { progress in
-                        Task { @MainActor in AppModel.shared.progress = progress }
+                    try await Pipeline.process(inputs: inputs, method: method) { progress in
+                        // The updates hop to the main actor one by one and may overtake each other.
+                        Task { @MainActor in
+                            if progress.fraction >= (AppModel.shared.progress?.fraction ?? 0) { AppModel.shared.progress = progress }
+                        }
                     }
                 }.value
                 use(document)

@@ -8,6 +8,6 @@ let package = Package(
     platforms: [.macOS(.v14)],
     dependencies: [.package(name: "AutoRedact", path: "..")],
     targets: [
-        .executableTarget(name: "train-name-model", dependencies: [.product(name: "AutoRedactCore", package: "AutoRedact")]),
+        .executableTarget(name: "train-model", dependencies: [.product(name: "AutoRedactCore", package: "AutoRedact")]),
     ]
 )

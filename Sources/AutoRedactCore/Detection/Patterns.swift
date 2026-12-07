@@ -34,8 +34,8 @@ enum Patterns {
 
     /// A calendar date: "12.03.1980", "12 March 1980", "12 de marzo de 1980", "March 12, 1980".
     static let date = #"\d{1,2}[./\-]\s?\d{1,2}[./\-]\s?\d{2,4}"#
-        + #"|\d{1,2}(?:st|nd|rd|th|er)?\.?\s(?:de\s)?\p{L}+\s(?:de\s)?\d{4}"#
-        + #"|\p{Lu}\p{L}+\s\d{1,2},?\s\d{4}"#
+        + #"|\d{1,2}(?:st|nd|rd|th|er)?\.?\s(?:de\s)?\p{L}+\s(?:de\s)?(?:19|20)\d{2}(?!\d)"#
+        + #"|\p{Lu}\p{L}+\s\d{1,2},?\s(?:19|20)\d{2}(?!\d)"#
 
     private static let amountOrDate = #"^(?:(?:[€$£]|CHF|Fr\.|EUR)\s?)?(?:"#
         + #"-?\d{1,3}(?:[.,'’   ]\d{3})*[.,]\d{1,2}"#      // 1.234,56  1,234.56  1'234.50  1 234,56
@@ -47,6 +47,19 @@ enum Patterns {
     /// Amounts and dates are never redacted, even after a label that usually introduces an ID.
     static func isAmountOrDate(_ text: some StringProtocol) -> Bool {
         Regex.isMatch(amountOrDate, String(text))
+    }
+
+    private static let unit = #"(?:€|EUR|Euro|euros?|CHF|USD|GBP|Fr\.|%|kWh|kW|MWh|m²|m³|m2|m3|Smc|Std\.|hrs?\b|h\b|ct\b|U/l)"#
+    private static let amountsAndDates = #"(?:[€$£]|CHF|EUR)\s?-?\d[\d.,'’   ]*\d"#              // CHF 1'184.70  £1,381.62
+        + #"|-?\d[\d.'’   ]*,\d{1,2}(?!\d)(?:\s?\#(unit))?"#                                 // 9.600,00 euro  12,50
+        + #"|-?\d[\d,'’]*\.\d{2}(?!\d)(?:\s?\#(unit))?"#                                        // 1,381.62  49.80
+        + #"|\d[\d.,'’]*\s?\#(unit)"#                                                             // 21 %  2.845 kWh
+        + #"|\#(date)|\d{4}-\d{2}-\d{2}"#
+
+    /// Where amounts, quantities and dates stand in a line. They stay visible, so nothing a model
+    /// proposes may touch them.
+    static func amountsAndDates(in text: String) -> [Range<String.Index>] {
+        Regex.matches(amountsAndDates, in: text)
     }
 
     // MARK: Addresses

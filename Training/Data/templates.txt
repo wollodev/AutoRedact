@@ -1,9 +1,80 @@
 # Lines as they appear in bills, payslips, statements, contracts and letters.
-# <...> marks a person's name. Placeholders: {first} {last} {initial} {company} {street} {town}
-# {zip} {num} {amount} {date} {year} {phone} {word} {org}, {pseudo} (an invented word)
+# <...> marks a person's name, <a:...> an address, <b:...> a bank detail, <c:...> a contact detail
+# and <i:...> a number that identifies a person or contract. Placeholders: {first} {last} {initial} {company} {street} {town}
+# {ziptown} {zip} {iban} {bic} {account} {sortcode} {email} {id} {idlabel}
+# {num} {amount} {date} {year} {phone} {word} {org}, {pseudo} (an invented word)
 # and {noun} (an invented ordinary word with a typical ending). Lines without <...> teach what is not a name.
 
 [de]
+{zip} {word}
+{zip} {noun}
+{year} {word}
+{year} {word} {amount}
+{num} {word}
+{num} {word}
+{num} {noun}
+{num} {word} {word}
+{word} {year}
+{word} {zip}
+{num}x {word}
+{num} {word} | {amount}
+{word} {num} {word} {num}
+{num}. {word}
+{word} {word} {num}
+{amount}
+{amount} | {amount}
+{amount} | {amount} | {amount}
+{word} {amount}
+{word} | {num} | {amount} | {amount}
+{date} – {date}
+{date} | {word} | {amount}
+{word} {date} {word} {date}
+{num} % | {amount}
+{num},{num} kW | {amount}
+{num}/{num}
+{word} {num}/{num}, {word}
+{num} {word} {amount} {word} {amount}
+{word}: {num} | {word}: {year}
+{idlabel}: <i:{id}>
+{idlabel} <i:{id}>
+{idlabel}: <i:{id}> | {word}: {date}
+Ihre {idlabel}: <i:{id}>
+{idlabel} | <i:{id}>
+Bitte geben Sie bei Rückfragen Ihre {idlabel} <i:{id}> an.
+Kündigung des Vertrags, {idlabel} <i:{id}>
+Betreff: {word} vom {date}, {idlabel} <i:{id}>
+IBAN: <b:{iban}>
+IBAN <b:{iban}> | BIC <b:{bic}>
+Bankverbindung: <b:{iban}> bei der Sparkasse {town}
+Die Miete ist auf das Konto <b:{iban}> zu zahlen.
+Bitte überweisen Sie den Betrag auf das Konto <b:{iban}>.
+Der Betrag wird von Ihrem Konto <b:{iban}> abgebucht.
+Kontonummer <b:{account}> BLZ <b:{account}>
+Tel.: <c:{phone}>
+Telefon <c:{phone}> | E-Mail <c:{email}>
+Sie erreichen mich tagsüber unter <c:{phone}>.
+Sie erreichen uns unter <c:{phone}> oder per E-Mail an <c:{email}>.
+Mobil: <c:{phone}>
+E-Mail: <c:{email}>
+Für Rückfragen bin ich unter <c:{email}> erreichbar.
+<a:{street}>
+<a:{ziptown}>
+<a:{street}>, <a:{ziptown}>
+<{first} {last}>, <a:{street}>, <a:{ziptown}>
+wohnhaft <a:{street}>, <a:{ziptown}>
+Lieferanschrift: <a:{street}>, <a:{ziptown}>
+Die Wohnung befindet sich in der <a:{street}> in {town}.
+Geburtsdatum: <i:{date}>
+<{first} {last}>, geboren am <i:{date}> in {town}
+Rechnungsdatum: {date} | Fällig am {date}
+{num} kWh x {amount} = {amount}
+{num} % Umsatzsteuer {amount}
+Zeitraum {date} – {date}
+{word}: {amount}
+{num} Tage | {num} Stück | {num} Std.
+Abrechnung {year} | Seite {num}
+{town}, den {date}
+§ {num} {word}
 {word} {word}
 {word} {word}
 {word} {noun}
@@ -20,7 +91,7 @@ Ihre {noun} für {word}
 {pseudo} {word}
 {word} {pseudo}
 Bad {pseudo}
-{zip} {pseudo} am {pseudo}
+<a:{zip} {pseudo} am {pseudo}>
 {noun} der {word}
 {word} zur {noun}
 Scannen Sie den Code der {pseudo} App.
@@ -30,7 +101,7 @@ Entschuldigt fehlte Herr <{first} {last}>.
 Teilnehmer: <{first} {last}>, <{first} {last}>, <{initial} {last}>
 Kontoinhaber: <{first} {last}> und <{first} {last}>
 <{first} {last}> und <{first} {last}>
-<{first} {last}> · {street} · {zip} {town}
+<{first} {last}> · <a:{street}> · <a:{ziptown}>
 <{initial} {last}>
 ppa. <{first} {last}>
 i. A. <{first} {last}> | ppa. <{first} {last}>
@@ -51,7 +122,7 @@ Frau <{last}> bemängelte die gestiegenen Kosten.
 {date} Gehalt {org} {last} GmbH {amount}
 {date} Dauerauftrag Sportverein TV {town} -{amount}
 {pseudo} {org} GmbH
-{pseudo} {org} AG · {street}
+{pseudo} {org} AG · <a:{street}>
 Das Angebot der {org} {last} über {amount} wurde angenommen.
 Die nächste Versammlung findet im Gemeindehaus St. {first} statt.
 Wohnungsgenossenschaft {pseudo} eG
@@ -85,31 +156,31 @@ Kontoinhaber: <{first} {last}>
 Kontoinhaberin <{first} {last}>
 Name: <{last}>, Vorname: <{first}>
 Name, Vorname <{last}>, <{first}>
-Ansprechpartner: Herr <{last}> Tel. {phone}
+Ansprechpartner: Herr <{last}> Tel. <c:{phone}>
 Ihr Ansprechpartner ist Frau <{first} {last}>.
-Bei Rückfragen erreichen Sie Herrn <{last}> unter {phone}
+Bei Rückfragen erreichen Sie Herrn <{last}> unter <c:{phone}>
 Bei Fragen wenden Sie sich bitte an Frau <{first} {last}>.
-Versicherte Person: <{first} {last}>, geb. {date}
-Patientin: <{first} {last}>, geb. {date}
+Versicherte Person: <{first} {last}>, geb. <i:{date}>
+Patientin: <{first} {last}>, geb. <i:{date}>
 Patient <{first} {last}> wurde am {date} untersucht.
-Arbeitnehmer <{first} {last}> Personalnummer {num}
+Arbeitnehmer <{first} {last}> Personalnummer <i:{id}>
 Dienstnehmerin: <{first} {last}>
 Geschäftsführer: <{first} {last}>, <{first} {last}>
 Geschäftsführung: <{first} {last}> · Dr. <{first} {last}>
 Aufsichtsratsvorsitzender: <{first} {last}> · Vorstand: Dr. <{first} {last}>, <{first} {last}>
 Vorsitzender des Aufsichtsrats: <{first} {last}>
-Inhaber: <{first} {last}> · Steuernummer {num}
+Inhaber: <{first} {last}> · Steuernummer <i:{id}>
 Mit freundlichen Grüßen <{first} {last}>
 i. A. <{first} {last}>
 i. V. <{initial} {last}>
 gez. <{last}>
 gez. <{first} {last}>, Hausverwaltung
-zwischen <{first} {last}>, {street}, {zip} {town} und
-zwischen <{first}> und <{first} {last}>, {street}, {zip} {town} – Vermieter –
-und Herrn <{first} {last}>, geboren am {date}, derzeit wohnhaft {street} – Mieter –
-Herr <{first} {last}>, geboren am {date}, wohnhaft in {town}
+zwischen <{first} {last}>, <a:{street}>, <a:{ziptown}> und
+zwischen <{first}> und <{first} {last}>, <a:{street}>, <a:{ziptown}> – Vermieter –
+und Herrn <{first} {last}>, geboren am <i:{date}>, derzeit wohnhaft <a:{street}> – Mieter –
+Herr <{first} {last}>, geboren am <i:{date}>, wohnhaft in {town}
 ich berichte über Frau <{last}>, die sich am {date} in meiner Sprechstunde vorstellte.
-wir berichten über Herrn <{first} {last}>, geb. {date}.
+wir berichten über Herrn <{first} {last}>, geb. <i:{date}>.
 {date} Überweisung <{first} {last}> {amount}
 {date} Dauerauftrag Miete <{first} {last}> -{amount}
 {date} Gutschrift von <{last} {first}> {amount}
@@ -128,12 +199,12 @@ z. Hd. Herrn <{last}>
 Erben nach <{first} {last}>
 {company}
 {company}
-{company} · {street} · {zip} {town}
-{street}
-{street}, {zip} {town}
-{zip} {town}
+{company} · <a:{street}> · <a:{ziptown}>
+<a:{street}>
+<a:{street}>, <a:{ziptown}>
+<a:{ziptown}>
 Bäckerei {last}
-Metzgerei {last} · {street}
+Metzgerei {last} · <a:{street}>
 Autohaus {last} GmbH
 {last} & {last} GmbH
 {last} Immobilien GmbH & Co. KG
@@ -141,7 +212,7 @@ Hausverwaltung {last} & Partner GmbH
 Kanzlei {last} und Kollegen
 Apotheke am {word}
 Dr.-{last}-Straße {num}
-{first}-{last}-Platz {num}, {zip} {town}
+{first}-{last}-Platz {num}, <a:{ziptown}>
 {last}straße {num}
 Nebenkostenabrechnung {year}
 Abrechnungszeitraum {date} bis {date}
@@ -151,14 +222,14 @@ Nachzahlung {amount}
 {word} {amount} {amount}
 {word} {word} {amount}
 {word} und {word}
-Kundennummer: {num} Rechnungsnummer: {num}
+Kundennummer: <i:{id}> Rechnungsnummer: <i:{id}>
 Bitte überweisen Sie den Betrag bis zum {date} auf folgendes Konto:
-IBAN: DE{num} BIC: COBADEFFXXX
+IBAN: <b:{iban}> BIC: <b:{bic}>
 Alle Preise verstehen sich inklusive Umsatzsteuer.
 Der Arbeitspreis beträgt {amount} je Kilowattstunde.
 Ihr Tarif Strom Privat Plus gilt ab {date}.
 Sitz der Gesellschaft: {town} · Amtsgericht {town} HRB {num}
-Tel. {phone} Fax {phone} E-Mail info@example.de
+Tel. <c:{phone}> Fax <c:{phone}> E-Mail <c:{email}>
 Mit freundlichen Grüßen
 Sehr geehrte Damen und Herren,
 Sparkasse {town} · Volksbank {town}
@@ -177,6 +248,72 @@ Ihre Abrechnung für das Jahr {year}
 {date} Lastschrift {company} {amount}
 
 [en]
+{zip} {word}
+{zip} {noun}
+{year} {word}
+{year} {word} {amount}
+{num} {word}
+{num} {word}
+{num} {noun}
+{num} {word} {word}
+{word} {year}
+{word} {zip}
+{num}x {word}
+{num} {word} | {amount}
+{word} {num} {word} {num}
+{num}. {word}
+{word} {word} {num}
+{amount}
+{amount} | {amount}
+{amount} | {amount} | {amount}
+{word} {amount}
+{word} | {num} | {amount} | {amount}
+{date} – {date}
+{date} | {word} | {amount}
+{word} {date} {word} {date}
+{num} % | {amount}
+{num},{num} kW | {amount}
+{num}/{num}
+{word} {num}/{num}, {word}
+{num} {word} {amount} {word} {amount}
+{word}: {num} | {word}: {year}
+{idlabel}: <i:{id}>
+{idlabel} <i:{id}>
+{idlabel}: <i:{id}> | {word}: {date}
+Your {idlabel}: <i:{id}>
+{idlabel} | <i:{id}>
+Please quote your {idlabel} <i:{id}> in all correspondence.
+Subject: Claim <i:{id}> – {word} at <a:{street}>
+IBAN: <b:{iban}>
+IBAN <b:{iban}> | BIC <b:{bic}>
+Sort code <b:{sortcode}> | Account number <b:{account}>
+Please pay into sort code <b:{sortcode}>, account <b:{account}>.
+Your Direct Debit will be collected from account <b:{account}>.
+Routing number <b:{account}> Account <b:{account}>
+Tel: <c:{phone}>
+Phone <c:{phone}> | Email <c:{email}>
+You can reach me on <c:{phone}>.
+Please contact us on <c:{phone}> or at <c:{email}>.
+Cell: <c:{phone}> | Email: <c:{email}>
+Email: <c:{email}>
+<a:{street}>
+<a:{ziptown}>
+<a:{street}>, <a:{ziptown}>
+<{first} {last}>, <a:{street}>, <a:{ziptown}>
+Current address: <a:{street}>, <a:{ziptown}>
+Bill to: <{first} {last}>, <a:{street}>, <a:{ziptown}>
+rented my flat at <a:{street}>, <a:{ziptown}> from {date}
+Date of birth: <i:{date}>
+DOB: <i:{date}> | SSN: <i:{id}>
+Invoice date: {date} | Due {date}
+{num} kWh x {amount} = {amount}
+{num}% VAT {amount}
+Period {date} to {date}
+{word}: {amount}
+{num} days | {num} units | {num} hrs
+Statement {year} | Page {num}
+{town}, {date}
+Section {num} {word}
 {word} {word}
 {word} {word}
 {word} {noun}
@@ -191,9 +328,9 @@ Your {noun} for {word}
 {word} {noun} {amount} {amount}
 {pseudo} {word}
 {word} {pseudo}
-New {pseudo}, NJ {zip}
+<a:New {pseudo}, NJ {zip}>
 {pseudo} City
-{pseudo} {pseudo}, NJ {zip}
+<a:{pseudo} {pseudo}, NJ {zip}>
 Understanding Your {word} {word}
 Visit the {pseudo} website.
 Present: <{first} {last}>, <{first} {last}>, <{first} {last}>, <{first} {last}> and {num} other residents
@@ -226,7 +363,7 @@ The next meeting will be held in St {first} Church Hall.
 {org} {word}
 {town} {word} {word}
 Northgate Lettings returned the deposit in full.
-Held at the Community Hall, {street}
+Held at the Community Hall, <a:{street}>
 Mr <{first} {last}>
 Mrs <{first} {last}>
 Ms <{first} {last}>
@@ -246,16 +383,16 @@ Hello <{first}>,
 Tenant: <{first} {last}>
 Account holder: <{first} {last}>
 Account name <{first} {last}>
-Employee: <{first} {last}> Employee No: {num}
-Patient: <{first} {last}> Date of birth: {date}
+Employee: <{first} {last}> Employee No: <i:{id}>
+Patient: <{first} {last}> Date of birth: <i:{date}>
 Patient name <{last}>, <{first}>
 Applicant: <{first} {last}>
 Policyholder <{first} {last}>
-Emergency contact: <{first} {last}>, {phone}
+Emergency contact: <{first} {last}>, <c:{phone}>
 Previous landlord: <{first} {last}>
 Provider: Dr. <{first} {last}>, MD
 Your account manager is <{first} {last}>.
-Please contact <{first} {last}> on {phone}.
+Please contact <{first} {last}> on <c:{phone}>.
 If you have any questions, ask for <{first}> at our office.
 Prepared by <{first} {last}> on {date}
 Signed: <{first} {last}>
@@ -269,7 +406,7 @@ Chief Executive: <{first} {last}>
 {date} Payment from <{first} {last}> {amount}
 {date} Standing order <{last} {initial}> {amount}
 This agreement is made between <{first} {last}> (the Landlord) and <{first} {last}> (the Tenant).
-<{first} {last}> of {street}, {town}
+<{first} {last}> of <a:{street}>, {town}
 The tenant <{first} {last}> agrees to pay the rent on the first day of each month.
 Witnessed by <{first} {last}>
 I, <{first} {last}>, confirm that the information is correct.
@@ -281,9 +418,9 @@ Referred by Dr <{last}>
 Seen by Nurse <{first} {last}> on {date}
 {company}
 {company}
-{company} | {street}, {town}
-{street}
-{street}, {town} {zip}
+{company} | <a:{street}>, {town}
+<a:{street}>
+<a:{street}>, <a:{ziptown}>
 {last} & {last} Ltd
 {last} Family Clinic
 {last} Estate Agents
@@ -298,8 +435,8 @@ Total due by {date} {amount}
 {word} {amount} {amount}
 {word} {word} {amount}
 {word} and {word}
-Account reference: {num} Date of issue: {date}
-Sort code {num} Account number {num}
+Account reference: <i:{id}> Date of issue: {date}
+Sort code <b:{sortcode}> Account number <b:{account}>
 Your Direct Debit will be collected on {date}.
 All payments are due on the first working day of the month.
 Basic pay {amount} Overtime {amount}
@@ -309,7 +446,7 @@ Thank you for your payment.
 Please quote your reference number in all correspondence.
 Office visit, established patient {amount}
 Registered in England and Wales No. {num}
-Phone {phone} Email info@example.com
+Phone <c:{phone}> Email <c:{email}>
 Yours sincerely,
 Dear Customer,
 Dear Sir or Madam,
@@ -322,6 +459,70 @@ Monthly rent {amount} Security deposit {amount}
 Great Lakes Health Plan Member Services
 
 [fr]
+{zip} {word}
+{zip} {noun}
+{year} {word}
+{year} {word} {amount}
+{num} {word}
+{num} {word}
+{num} {noun}
+{num} {word} {word}
+{word} {year}
+{word} {zip}
+{num}x {word}
+{num} {word} | {amount}
+{word} {num} {word} {num}
+{num}. {word}
+{word} {word} {num}
+{amount}
+{amount} | {amount}
+{amount} | {amount} | {amount}
+{word} {amount}
+{word} | {num} | {amount} | {amount}
+{date} – {date}
+{date} | {word} | {amount}
+{word} {date} {word} {date}
+{num} % | {amount}
+{num},{num} kW | {amount}
+{num}/{num}
+{word} {num}/{num}, {word}
+{num} {word} {amount} {word} {amount}
+{word}: {num} | {word}: {year}
+{idlabel} : <i:{id}>
+{idlabel} <i:{id}>
+{idlabel} : <i:{id}> | {word} : {date}
+Votre {idlabel} : <i:{id}>
+{idlabel} | <i:{id}>
+Merci de rappeler votre {idlabel} <i:{id}> dans toute correspondance.
+Objet : résiliation du contrat n° <i:{id}>
+IBAN : <b:{iban}>
+IBAN <b:{iban}> | BIC <b:{bic}>
+Montant prélevé sur le compte <b:{iban}>
+Merci de verser l'indemnité sur le compte <b:{iban}>.
+Numéro de compte : <b:{account}>
+Tél. : <c:{phone}>
+Téléphone <c:{phone}> | Courriel <c:{email}>
+Vous pouvez me joindre au <c:{phone}>.
+Contactez-nous au <c:{phone}> ou à l'adresse <c:{email}>.
+Portable : <c:{phone}>
+Courriel : <c:{email}>
+<a:{street}>
+<a:{ziptown}>
+<a:{street}>, <a:{ziptown}>
+<{first} {last}>, <a:{street}>, <a:{ziptown}>
+demeurant <a:{street}>, <a:{ziptown}>,
+Logement : <a:{street}>, <a:{ziptown}>
+Date de naissance : <i:{date}>
+<{first} {last}>, né le <i:{date}> à {town}
+Date de la facture : {date} | Échéance le {date}
+{num} kWh x {amount} = {amount}
+TVA {num} % {amount}
+Période du {date} au {date}
+{word} : {amount}
+{num} jours | {num} unités | {num} h
+Relevé {year} | Page {num}
+{town}, le {date}
+Article {num} {word}
 {word} {word}
 {word} {word}
 {word} {noun}
@@ -336,7 +537,7 @@ Votre {noun} pour {word}
 {pseudo} {word}
 {word} {pseudo}
 Saint-{pseudo}
-{zip} {pseudo}-sur-{pseudo}
+<a:{zip} {pseudo}-sur-{pseudo}>
 Étaient présents : <{first} {last}>, <{first} {last}>, <{first} {last}> et <{first} {last}>.
 Présents : <{first} {last}>, <{first} {last}> et <{first} {last}>
 Absent excusé : <{first} {last}>, représenté par Madame <{last}>.
@@ -357,12 +558,12 @@ Le président, <{initial} {last}>
 {date} Prélèvement Eau du {pseudo} -{amount}
 Le devis de l'entreprise {last} Frères, d'un montant de {amount}, est retenu.
 les comptes établis par le syndic, le cabinet {last} Immobilier.
-Employeur : {org} {last} SARL, {street}, {zip} {town}
+Employeur : {org} {last} SARL, <a:{street}>, <a:{ziptown}>
 {pseudo} {org} SA
 {org} {pseudo}
 Assurances {pseudo}
 {town} {word} {word}
-Résidence Les {pseudo}, {street}
+Résidence Les {pseudo}, <a:{street}>
 Service {word}
 M. <{first} {last}>
 Mme <{first} {last}>
@@ -381,17 +582,17 @@ Madame, Monsieur <{last}>,
 Locataire : Madame <{first} {last}>
 Titulaire du compte : <{first} {last}>
 Salariée : Mme <{first} {last}>
-Salarié : M. <{first} {last}> Matricule : {num}
+Salarié : M. <{first} {last}> Matricule : <i:{id}>
 Nom : <{last}> Prénom : <{first}>
-Patient : <{first} {last}>, né le {date}
+Patient : <{first} {last}>, né le <i:{date}>
 Assuré : <{first} {last}>
-Votre conseiller : <{first} {last}>, {phone}
+Votre conseiller : <{first} {last}>, <c:{phone}>
 Votre interlocutrice est Mme <{first} {last}>.
-Pour toute question, contactez M. <{last}> au {phone}.
-Nous certifions que Monsieur <{first} {last}>, né le {date},
-Je soussigné <{first} {last}>, demeurant {street}, {zip} {town},
+Pour toute question, contactez M. <{last}> au <c:{phone}>.
+Nous certifions que Monsieur <{first} {last}>, né le <i:{date}>,
+Je soussigné <{first} {last}>, demeurant <a:{street}>, <a:{ziptown}>,
 Entre les soussignés : Madame <{first} {last}>, bailleur, et Monsieur <{first} {last}>, locataire,
-Le bailleur, M. <{first} {last}>, loue au preneur le logement situé {street}.
+Le bailleur, M. <{first} {last}>, loue au preneur le logement situé <a:{street}>.
 Fait à {town}, le {date} <{first} {last}>
 Signature : <{first} {last}>
 Cordialement, <{first} {last}>
@@ -410,10 +611,10 @@ Chez M. <{first} {last}>
 Madame <{first} {last}> a réglé la facture le {date}.
 {company}
 {company}
-{company} | {street}, {zip} {town}
-{street}
-{street}, {zip} {town}
-{zip} {town}
+{company} | <a:{street}>, <a:{ziptown}>
+<a:{street}>
+<a:{street}>, <a:{ziptown}>
+<a:{ziptown}>
 Boulangerie {last}
 Garage {last} SARL
 Cabinet {last} et Associés
@@ -428,7 +629,7 @@ Net à payer {amount}
 {word} {amount} {amount}
 {word} {word} {amount}
 {word} et {word}
-Référence client : {num} Facture n° {num}
+Référence client : <i:{id}> Facture n° <i:{id}>
 Montant prélevé le {date} sur votre compte
 Tous les prix sont indiqués toutes taxes comprises.
 Salaire de base {amount} Prime d'ancienneté {amount}
@@ -436,8 +637,8 @@ Cotisations salariales {amount}
 Loyer hors charges {amount} Provision pour charges {amount}
 Nous vous remercions de votre confiance.
 Madame, Monsieur,
-Service clients {phone}
-Tél. {phone} Courriel contact@example.fr
+Service clients <c:{phone}>
+Tél. <c:{phone}> Courriel <c:{email}>
 Page {num} sur {num}
 Relevé de compte n° {num} Période du {date} au {date}
 {date} Prélèvement {company} {amount}
@@ -448,6 +649,70 @@ Avis d'échéance Mars {year}
 Consommation heures pleines {num} kWh
 
 [es]
+{zip} {word}
+{zip} {noun}
+{year} {word}
+{year} {word} {amount}
+{num} {word}
+{num} {word}
+{num} {noun}
+{num} {word} {word}
+{word} {year}
+{word} {zip}
+{num}x {word}
+{num} {word} | {amount}
+{word} {num} {word} {num}
+{num}. {word}
+{word} {word} {num}
+{amount}
+{amount} | {amount}
+{amount} | {amount} | {amount}
+{word} {amount}
+{word} | {num} | {amount} | {amount}
+{date} – {date}
+{date} | {word} | {amount}
+{word} {date} {word} {date}
+{num} % | {amount}
+{num},{num} kW | {amount}
+{num}/{num}
+{word} {num}/{num}, {word}
+{num} {word} {amount} {word} {amount}
+{word}: {num} | {word}: {year}
+{idlabel}: <i:{id}>
+{idlabel} <i:{id}>
+{idlabel}: <i:{id}> | {word}: {date}
+Su {idlabel}: <i:{id}>
+{idlabel} | <i:{id}>
+Indique su {idlabel} <i:{id}> en cualquier consulta.
+Asunto: {word} del {date}, póliza n.º <i:{id}>
+IBAN: <b:{iban}>
+IBAN <b:{iban}> | BIC <b:{bic}>
+Cargo en cuenta: <b:{iban}>
+Les ruego que ingresen el importe en la cuenta <b:{iban}>.
+Número de cuenta: <b:{account}>
+Tel.: <c:{phone}>
+Teléfono <c:{phone}> | Correo <c:{email}>
+Pueden localizarme en el <c:{phone}>.
+Llámenos al <c:{phone}> o escriba a <c:{email}>.
+Móvil: <c:{phone}>
+Correo: <c:{email}>
+<a:{street}>
+<a:{ziptown}>
+<a:{street}>, <a:{ziptown}>
+<{first} {last}>, <a:{street}>, <a:{ziptown}>
+con domicilio en <a:{street}>, <a:{ziptown}>.
+La vivienda está situada en <a:{street}>, <a:{ziptown}>.
+Fecha de nacimiento: <i:{date}>
+<{first} {last}>, nacido el <i:{date}> en {town}
+Fecha de factura: {date} | Vencimiento {date}
+{num} kWh x {amount} = {amount}
+IVA {num} % {amount}
+Periodo del {date} al {date}
+{word}: {amount}
+{num} días | {num} unidades | {num} h
+Extracto {year} | Página {num}
+En {town}, a {date}
+Artículo {num} {word}
 {word} {word}
 {word} {word}
 {word} {noun}
@@ -462,7 +727,7 @@ Su {noun} para {word}
 {pseudo} {word}
 {word} {pseudo}
 San {pseudo}
-{zip} {pseudo} de {pseudo}
+<a:{zip} {pseudo} de {pseudo}>
 Asisten: <{first} {last}>, <{first} {last} {last}>, <{first} {last}> y <{first} {last}>.
 Asisten: <{first} {last}>, <{first} {last}> y <{first} {last} {last}>
 Excusa su asistencia <{first} {last}>.
@@ -486,7 +751,7 @@ Se acepta el presupuesto de {org} {last} S.L. por importe de {amount}.
 {org} {pseudo} S.L.
 Telecomunicaciones {pseudo} S.A.
 {town} {word} {word}
-Edificio Los {pseudo}, {street}
+Edificio Los {pseudo}, <a:{street}>
 Departamento de {word}
 D. <{first} {last} {last}>
 Dña. <{first} {last} {last}>
@@ -503,14 +768,14 @@ Estimada Sra. <{last}>:
 Hola <{first}>,
 Titular: <{first} {last} {last}>
 Trabajadora: <{first} {last} {last}>
-Trabajador: <{first} {last}> DNI: {num}
+Trabajador: <{first} {last}> DNI: <i:{id}>
 Nombre y apellidos: <{first} {last} {last}>
 Paciente: <{first} {last}>
 Asegurada: <{first} {last} {last}>
 Arrendador: <{first} {last}>
 Su gestor personal es <{first} {last}>.
-Para cualquier consulta, contacte con <{first} {last}> en el {phone}.
-De una parte, Doña <{first} {last} {last}>, con DNI {num}, como arrendadora.
+Para cualquier consulta, contacte con <{first} {last}> en el <c:{phone}>.
+De una parte, Doña <{first} {last} {last}>, con DNI <i:{id}>, como arrendadora.
 De otra parte, Don <{first} {last} {last}>, como arrendatario.
 Yo, <{first} {last} {last}>, declaro que los datos son correctos.
 Atentamente, <{first} {last}>, Director de Clientes
@@ -529,10 +794,10 @@ El inquilino <{first} {last}> abonará la renta mensualmente.
 En {town}, a {date} <{first} {last} {last}>
 {company}
 {company}
-{company} | {street}, {zip} {town}
-{street}
-{street}, {zip} {town}
-{zip} {town}
+{company} | <a:{street}>, <a:{ziptown}>
+<a:{street}>
+<a:{street}>, <a:{ziptown}>
+<a:{ziptown}>
 Panadería {last}
 Talleres {last} S.L.
 Hermanos {last} S.A.
@@ -547,7 +812,7 @@ Líquido a percibir {amount}
 {word} {amount} {amount}
 {word} {word} {amount}
 {word} y {word}
-Número de contrato: {num} Nº de factura: {num}
+Número de contrato: <i:{id}> Nº de factura: <i:{id}>
 Cargo en cuenta el {date}
 Todos los precios incluyen impuestos.
 Salario base {amount} Plus de transporte {amount}
@@ -555,8 +820,8 @@ Prima anual {amount} Forma de pago Trimestral
 Le informamos de la renovación de su póliza para el año {year}.
 Gracias por su confianza.
 Estimado cliente:
-Atención al cliente {phone}
-Tel. {phone} Correo info@example.es
+Atención al cliente <c:{phone}>
+Tel. <c:{phone}> Correo <c:{email}>
 Página {num} de {num}
 Extracto de cuenta Periodo: del {date} al {date}
 {date} Recibo {company} {amount}
@@ -566,6 +831,70 @@ Inscrita en el Registro Mercantil de {town}, Tomo {num}
 La fianza asciende a {amount} euros.
 
 [it]
+{zip} {word}
+{zip} {noun}
+{year} {word}
+{year} {word} {amount}
+{num} {word}
+{num} {word}
+{num} {noun}
+{num} {word} {word}
+{word} {year}
+{word} {zip}
+{num}x {word}
+{num} {word} | {amount}
+{word} {num} {word} {num}
+{num}. {word}
+{word} {word} {num}
+{amount}
+{amount} | {amount}
+{amount} | {amount} | {amount}
+{word} {amount}
+{word} | {num} | {amount} | {amount}
+{date} – {date}
+{date} | {word} | {amount}
+{word} {date} {word} {date}
+{num} % | {amount}
+{num},{num} kW | {amount}
+{num}/{num}
+{word} {num}/{num}, {word}
+{num} {word} {amount} {word} {amount}
+{word}: {num} | {word}: {year}
+{idlabel}: <i:{id}>
+{idlabel} <i:{id}>
+{idlabel}: <i:{id}> | {word}: {date}
+Il Suo {idlabel}: <i:{id}>
+{idlabel} | <i:{id}>
+Indichi il {idlabel} <i:{id}> in ogni comunicazione.
+Oggetto: disdetta del contratto n. <i:{id}>
+IBAN: <b:{iban}>
+IBAN <b:{iban}> | BIC <b:{bic}>
+Addebito su conto <b:{iban}>
+Vi prego di accreditare l'importo sul conto <b:{iban}>.
+Numero di conto: <b:{account}>
+Tel. <c:{phone}>
+Telefono <c:{phone}> | E-mail <c:{email}>
+Potete contattarmi al <c:{phone}>.
+Ci chiami al <c:{phone}> o scriva a <c:{email}>.
+Cellulare: <c:{phone}>
+E-mail: <c:{email}>
+<a:{street}>
+<a:{ziptown}>
+<a:{street}>, <a:{ziptown}>
+<{first} {last}>, <a:{street}>, <a:{ziptown}>
+residente in <a:{street}>, <a:{ziptown}>
+l'immobile sito in <a:{street}>, <a:{ziptown}>.
+Data di nascita: <i:{date}>
+<{first} {last}>, nato il <i:{date}> a {town}
+Data fattura: {date} | Scadenza {date}
+{num} kWh x {amount} = {amount}
+IVA {num} % {amount}
+Periodo dal {date} al {date}
+{word}: {amount}
+{num} giorni | {num} unità | {num} h
+Estratto {year} | Pagina {num}
+{town}, {date}
+Articolo {num} {word}
 {word} {word}
 {word} {word}
 {word} {noun}
@@ -580,7 +909,7 @@ Il Suo {noun} per {word}
 {pseudo} {word}
 {word} {pseudo}
 San {pseudo}
-{zip} {pseudo} di {pseudo}
+<a:{zip} {pseudo} di {pseudo}>
 Sono presenti i condomini <{first} {last}>, <{first} {last}>, <{first} {last}> e <{first} {last}>.
 Presenti: <{first} {last}>, <{first} {last}> e <{first} {last}>
 Assente giustificato: <{first} {last}>.
@@ -592,7 +921,7 @@ Intestatari: <{first} {last}> e <{first} {last}>
 {date} Bonifico da <{first} {last}> {amount}
 {date} Assegno n. {num} Dott. <{last}> -{amount}
 La linea era intestata anche a mio marito, <{first} {last}>.
-Potete rivolgervi a mio figlio <{first} {last}>, reperibile al {phone}.
+Potete rivolgervi a mio figlio <{first} {last}>, reperibile al <c:{phone}>.
 La Sig.ra <{last}> chiede chiarimenti sulle spese.
 Il Sig. <{last}> seguirà i lavori.
 Il presidente, <{initial} {last}>
@@ -604,7 +933,7 @@ Viene accettato il preventivo dell'Impresa Edile {last} per {amount}.
 {org} {pseudo} S.r.l.
 Spett.le Telefonia {pseudo} S.p.A.
 {town} {word} {word}
-Condominio Le {pseudo}, {street}
+Condominio Le {pseudo}, <a:{street}>
 Servizio {word}
 Sig. <{first} {last}>
 Sig.ra <{first} {last}>
@@ -619,15 +948,15 @@ Dott.ssa <{first} {last}>
 <{initial} {last}>
 Buongiorno <{first}>,
 Intestatario: <{first} {last}>
-Dipendente: <{first} {last}> Matricola: {num}
+Dipendente: <{first} {last}> Matricola: <i:{id}>
 Cognome e nome: <{last} {first}>
-Paziente: <{first} {last}>, nato il {date}
+Paziente: <{first} {last}>, nato il <i:{date}>
 Assicurato: <{first} {last}>
 Il Suo consulente è <{first} {last}>.
-Per informazioni contatti la Sig.ra <{last}> al numero {phone}.
-Il Sig. <{first} {last}>, nato a {town} il {date}, locatore,
+Per informazioni contatti la Sig.ra <{last}> al numero <c:{phone}>.
+Il Sig. <{first} {last}>, nato a {town} il <i:{date}>, locatore,
 concede in locazione alla Sig.ra <{first} {last}>, conduttrice,
-Io sottoscritto <{first} {last}>, residente in {street},
+Io sottoscritto <{first} {last}>, residente in <a:{street}>,
 Cordiali saluti, <{first} {last}>
 Cordiali saluti, Rag. <{first} {last}>
 Firma: <{first} {last}>
@@ -646,10 +975,10 @@ La Sig.ra <{first} {last}> ha saldato la fattura il {date}.
 {town}, {date} <{first} {last}>
 {company}
 {company}
-{company} | {street}, {zip} {town}
-{street}
-{street}, {zip} {town}
-{zip} {town}
+{company} | <a:{street}>, <a:{ziptown}>
+<a:{street}>
+<a:{street}>, <a:{ziptown}>
+<a:{ziptown}>
 Panificio {last}
 Officine {last} S.r.l.
 Fratelli {last} S.p.A.
@@ -664,7 +993,7 @@ Netto in busta {amount}
 {word} {amount} {amount}
 {word} {word} {amount}
 {word} e {word}
-Codice cliente: {num} Numero fattura: {num}
+Codice cliente: <i:{id}> Numero fattura: <i:{id}>
 Addebito su conto il {date}
 Tutti i prezzi sono comprensivi di IVA.
 Paga base {amount} Contingenza {amount}
@@ -672,8 +1001,8 @@ Contributi INPS {amount} IRPEF netta {amount}
 Le trasmettiamo il riparto delle spese dell'esercizio {year}.
 Grazie per la fiducia.
 Gentile Cliente,
-Servizio clienti {phone}
-Tel. {phone} E-mail info@example.it
+Servizio clienti <c:{phone}>
+Tel. <c:{phone}> E-mail <c:{email}>
 Pagina {num} di {num}
 Estratto conto al {date}
 {date} Addebito diretto {company} {amount}
@@ -683,6 +1012,70 @@ Capitale sociale {amount} Registro Imprese di {town} n. {num}
 Deposito cauzionale: {amount} euro
 
 [nl]
+{zip} {word}
+{zip} {noun}
+{year} {word}
+{year} {word} {amount}
+{num} {word}
+{num} {word}
+{num} {noun}
+{num} {word} {word}
+{word} {year}
+{word} {zip}
+{num}x {word}
+{num} {word} | {amount}
+{word} {num} {word} {num}
+{num}. {word}
+{word} {word} {num}
+{amount}
+{amount} | {amount}
+{amount} | {amount} | {amount}
+{word} {amount}
+{word} | {num} | {amount} | {amount}
+{date} – {date}
+{date} | {word} | {amount}
+{word} {date} {word} {date}
+{num} % | {amount}
+{num},{num} kW | {amount}
+{num}/{num}
+{word} {num}/{num}, {word}
+{num} {word} {amount} {word} {amount}
+{word}: {num} | {word}: {year}
+{idlabel}: <i:{id}>
+{idlabel} <i:{id}>
+{idlabel}: <i:{id}> | {word}: {date}
+Uw {idlabel}: <i:{id}>
+{idlabel} | <i:{id}>
+Vermeld bij vragen uw {idlabel} <i:{id}>.
+Betreft: opzegging, contractnummer <i:{id}>
+IBAN: <b:{iban}>
+IBAN <b:{iban}> | BIC <b:{bic}>
+Wij schrijven het bedrag af van rekening <b:{iban}>
+Wilt u het bedrag overmaken op rekening <b:{iban}>?
+Rekeningnummer: <b:{iban}>
+Tel. <c:{phone}>
+Telefoon <c:{phone}> | E-mail <c:{email}>
+U kunt mij bereiken op <c:{phone}>.
+Bel ons op <c:{phone}> of mail naar <c:{email}>.
+Mobiel: <c:{phone}>
+E-mail: <c:{email}>
+<a:{street}>
+<a:{ziptown}>
+<a:{street}>, <a:{ziptown}>
+<{first} {last}>, <a:{street}>, <a:{ziptown}>
+wonende te <a:{street}>, <a:{ziptown}>
+Het gehuurde: <a:{street}>, <a:{ziptown}>
+Geboortedatum: <i:{date}>
+<{first} {last}>, geboren op <i:{date}> te {town}
+Factuurdatum: {date} | Vervaldatum {date}
+{num} kWh x {amount} = {amount}
+Btw {num} % {amount}
+Periode {date} t/m {date}
+{word}: {amount}
+{num} dagen | {num} stuks | {num} uur
+Afschrift {year} | Pagina {num}
+{town}, {date}
+Artikel {num} {word}
 {word} {word}
 {word} {word}
 {word} {noun}
@@ -697,7 +1090,7 @@ Uw {noun} voor {word}
 {pseudo} {word}
 {word} {pseudo}
 Nieuw-{pseudo}
-{zip} {pseudo} aan den {pseudo}
+<a:{zip} {pseudo} aan den {pseudo}>
 Aanwezig: <{first} {last}>, <{first} {last}>, <{first} {last}> en <{first} {last}>.
 Aanwezig: <{first} {last}>, <{first} {last}> en <{first} {last}>
 Afwezig met kennisgeving: <{first} {last}>.
@@ -740,12 +1133,12 @@ Beste meneer <{last}>,
 Huurder: <{first} {last}>
 Verhuurder: <{first} {last}>, wonende te {town}
 Rekeninghouder: <{first} {last}>
-Werknemer: <{first} {last}> Personeelsnummer: {num}
+Werknemer: <{first} {last}> Personeelsnummer: <i:{id}>
 Naam: <{last}> Voornaam: <{first}>
-Betreft: mevrouw <{first} {last}>, geboren {date}
+Betreft: mevrouw <{first} {last}>, geboren <i:{date}>
 Verzekerde: <{first} {last}>
 Uw contactpersoon is <{first} {last}>.
-Voor vragen kunt u contact opnemen met mevrouw <{last}> via {phone}.
+Voor vragen kunt u contact opnemen met mevrouw <{last}> via <c:{phone}>.
 Mevrouw <{last}> bezocht op {date} het spreekuur.
 Ondergetekende, <{first} {last}>, verklaart dat de gegevens juist zijn.
 Met vriendelijke groet, <{first} {last}>
@@ -753,7 +1146,7 @@ Met vriendelijke groet, dr. <{first} {last}>, huisarts
 Handtekening: <{first} {last}>
 Directeur: <{first} {last}>
 Bestuurders: <{first} {last}> en <{first} {last}>
-te voldoen op rekening NL{num} t.n.v. <{initial} {last}>
+te voldoen op rekening <b:{iban}> t.n.v. <{initial} {last}>
 {date} Overboeking van <{first} {last}> {amount}
 {date} Betaling aan <{initial} {last}> {amount}
 {date} Tikkie <{first} {last}> {amount}
@@ -765,10 +1158,10 @@ De huurder <{first} {last}> betaalt de huur vooruit.
 {town}, {date} <{first} {last}>
 {company}
 {company}
-{company} | {street}, {zip} {town}
-{street}
-{street}, {zip} {town}
-{zip} {town}
+{company} | <a:{street}>, <a:{ziptown}>
+<a:{street}>
+<a:{street}>, <a:{ziptown}>
+<a:{ziptown}>
 Bakkerij {last}
 Garage {last} B.V.
 Gebroeders {last} B.V.
@@ -783,7 +1176,7 @@ Nettoloon {amount}
 {word} {amount} {amount}
 {word} {word} {amount}
 {word} en {word}
-Klantnummer: {num} Factuurnummer: {num}
+Klantnummer: <i:{id}> Factuurnummer: <i:{id}>
 Wij schrijven het bedrag af op {date}.
 Alle bedragen zijn inclusief btw.
 Brutoloon {amount} Vakantiegeld reservering {amount}
@@ -792,8 +1185,8 @@ De huurprijs bedraagt {amount} per maand.
 Bedankt voor uw vertrouwen.
 Geachte klant,
 Geachte collega,
-Klantenservice {phone}
-Telefoon {phone} E-mail info@example.nl
+Klantenservice <c:{phone}>
+Telefoon <c:{phone}> E-mail <c:{email}>
 Pagina {num} van {num}
 Rekeningafschrift Periode: {date} t/m {date}
 {date} Incasso {company} {amount}
@@ -1000,3 +1393,21 @@ zione mento ità aggio anza tore ura ismo eria enza
 
 [nl.suffix]
 ing heid schap kosten bedrag prijs nummer tarief dienst stelling
+
+[de.idlabel]
+Kundennummer Vertragsnummer Vertragskonto Versicherungsnummer Versichertennummer Mitgliedsnummer Personalnummer Steuernummer Steuer-ID Zählernummer Aktenzeichen Policennummer Kunden-Nr. Vertrags-Nr. Mandatsreferenz Sozialversicherungsnummer Rentenversicherungsnummer Ausweisnummer Buchungsnummer Versicherungsscheinnummer
+
+[en.idlabel]
+Account_number Customer_number Customer_ID Policy_number Member_ID Reference_number Employee_No National_Insurance_number Tax_ID Meter_number Contract_number Patient_ID Claim_number SSN Account_reference Membership_number Case_number
+
+[fr.idlabel]
+Référence_client Numéro_de_contrat N°_client N°_de_contrat Numéro_d'adhérent N°_de_sécurité_sociale Matricule Numéro_fiscal N°_de_police Numéro_de_dossier N°_allocataire Identifiant
+
+[es.idlabel]
+Número_de_contrato N.º_de_cliente Número_de_póliza DNI NIF NIE Número_de_afiliación N.º_de_expediente Referencia Número_de_socio Código_de_cliente
+
+[it.idlabel]
+Codice_cliente Numero_contratto Codice_fiscale Numero_polizza Matricola N._pratica Numero_utente Codice_utenza Numero_tessera
+
+[nl.idlabel]
+Klantnummer Contractnummer Polisnummer BSN Relatienummer Personeelsnummer Verzekerdenummer Dossiernummer Lidnummer Debiteurnummer Kenmerk

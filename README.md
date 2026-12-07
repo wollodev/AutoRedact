@@ -20,7 +20,7 @@ The documents shown here are synthetic test data.
 
 - **Automatic detection** of names, postal addresses, IBANs and other bank details, phone numbers, e-mail addresses, and labelled numbers such as customer, contract, meter, invoice or tax numbers.
 - **QR codes, barcodes and faces**: payment codes repeat the name and IBAN in machine-readable form, and ID cards carry a photo. Both are found with the on-device image models built into macOS and iOS.
-- **Three ways to find names, your choice**: names can stand anywhere in a text, so rules alone miss most of them. AutoRedact ships its own small name model, which is fast and works on every device. On devices with Apple Intelligence (macOS 26 or iOS 26 and later) it can use Apple's on-device language model instead, which finds a little more and takes a second or two per page. Or switch both off and use rules only. See the [benchmark](docs/benchmark.md).
+- **Rules plus a model, your choice**: fixed rules find what has a fixed form or a label. What they miss (names in running text, numbers with unusual labels, addresses in unusual forms) is found by a model. AutoRedact ships its own small model, which is fast and works on every device. On devices with Apple Intelligence (macOS 26 or iOS 26 and later) it can use Apple's on-device language model instead, which finds more and takes a few seconds per page. Or switch both off and use rules only. Amounts and dates stay visible whatever a model says. See the [benchmark](docs/benchmark.md).
 - **Works on scans and photos**: text is read with the on-device OCR built into macOS and iOS, so image files and image-only PDFs work like digital PDFs.
 - **Scan with the iPhone or iPad camera**: capture one or more pages, or pick photos and files, and get a single redacted PDF to share with any app.
 - **Review before export**: every finding is listed and marked on the page. Click a marker to keep that text visible, or drag on the page to add your own redaction.
@@ -114,13 +114,13 @@ Keep in mind:
 - **Give Claude the path, not the file.** A file that you attach to the chat, drag into it or reference with `@` is sent to Claude as it is, before any tool can run.
 - The tool description tells Claude not to read the original. That is an instruction, not a technical barrier.
 - Detection is automatic and can miss things. Check the redacted PDF before you share it with other people.
-- The command-line tool prints only counts by default. `--verbose` also prints the redacted values, and `--names apple|model|rules` chooses what finds names.
+- The command-line tool prints only counts by default. `--verbose` also prints the redacted values, and `--method apple|model|rules` chooses what supports the rules.
 
 ## How it works
 
 1. **Load**: every PDF page or image is rendered to a bitmap (`DocumentLoader`).
 2. **Read**: Apple's Vision framework recognizes the text and the position of every word (`TextRecognizer`).
-3. **Detect**: a chain of small detectors decides what is sensitive (`Detector`). They take their labels, formats and word lists from one vocabulary per language. A name found once is redacted everywhere in the document. Names that no rule catches are suggested by AutoRedact's own model (`TrainedNameModel`) or by the system's on-device language model (`SystemNameModel`). Vision also looks at the page itself for QR codes, barcodes and faces (`VisualDetector`).
+3. **Detect**: a chain of small detectors decides what is sensitive (`Detector`). They take their labels, formats and word lists from one vocabulary per language. A name found once is redacted everywhere in the document. What no rule catches is suggested by AutoRedact's own model (`TrainedModel`) or by the system's on-device language model (`SystemModel`), and checked before it counts. Vision also looks at the page itself for QR codes, barcodes and faces (`VisualDetector`).
 4. **Export**: the selected areas are painted black on the bitmap, and the pages are written to a new PDF (`Exporter`).
 
 The repository is laid out like this:
@@ -134,8 +134,8 @@ The repository is laid out like this:
 | `Sources/autoredact-cli` | Command-line front end |
 | `Sources/autoredact-mcp` | Local MCP server for Claude and other assistants |
 | `Tests/` | Unit tests, the labelled sample documents and the benchmark |
-| `Training/` | Separate package that trains AutoRedact's own name model with Create ML |
-| `docs/benchmark.md` | How the three ways of finding names compare |
+| `Training/` | Separate package that trains AutoRedact's own model with Create ML |
+| `docs/benchmark.md` | How the detection methods compare |
 
 The library, the command-line tool and the MCP server build with Swift Package Manager alone (`swift build`). The app needs Xcode.
 

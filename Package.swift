@@ -10,7 +10,7 @@ let package = Package(
     ],
     targets: [
         // Shared logic: loading, OCR, detection, export. The app itself lives in AutoRedact.xcodeproj.
-        .target(name: "AutoRedactCore", resources: [.copy("Resources/AutoRedactNames.mlmodelc")]),
+        .target(name: "AutoRedactCore", resources: [.copy("Resources/AutoRedactModel.mlmodelc")]),
         // Command-line front end for scripting and batch use.
         .executableTarget(name: "autoredact-cli", dependencies: ["AutoRedactCore"]),
         // Local MCP server, so AI assistants can redact a document before reading it.

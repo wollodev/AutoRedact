@@ -27,7 +27,7 @@ public struct Detector {
             ShortPostcodeDetector(lexicon: lexicon),
             NamePhraseDetector(lexicon: lexicon),
             AddressBlockNameDetector(lexicon: lexicon),
-            SuggestedNameDetector(lexicon: lexicon),
+            SuggestionDetector(lexicon: lexicon),
             NameTaggerDetector(lexicon: lexicon),
         ]
         repeatedNames = RepeatedNameDetector(lexicon: lexicon)
@@ -41,11 +41,11 @@ public struct Detector {
     /// Returns the findings and, per page, the recognized text with every finding replaced by a
     /// placeholder such as `[NAME]`. The text is safe to hand to tools that must not see the original.
     ///
-    /// `suggestedNames` holds, per page, the names of people that `SystemNameModel` found; leave it out
-    /// (or pass nil for a page) where the model was not asked.
-    public func analyze(pages: [[TextLine]], suggestedNames: [[String]?] = []) -> (findings: [Finding], redactedText: [String]) {
+    /// `suggestions` holds, per page, what a model proposes to redact (see `DetectionMethod`); leave it
+    /// out, or pass nil for a page, where no model was asked.
+    public func analyze(pages: [[TextLine]], suggestions: [[Suggestion]?] = []) -> (findings: [Finding], redactedText: [String]) {
         let pages = pages.enumerated().map { index, lines in
-            TextPage(lines: lines, suggestedNames: index < suggestedNames.count ? suggestedNames[index] : nil)
+            TextPage(lines: lines, suggestions: index < suggestions.count ? suggestions[index] : nil)
         }
         let hits = self.hits(on: pages)
 
@@ -58,13 +58,32 @@ public struct Detector {
         return (findings, redactedText)
     }
 
-    /// The rows of a page on which a full name could stand, as text for `SystemNameModel`. The model only
-    /// reads these, which keeps it fast. Empty when no row qualifies.
+    /// The rows of a page on which a full name could stand, as text for a language model. A model that
+    /// only reads these is fast and stays focused. Empty when no row qualifies.
     public func rowsThatMayNameAPerson(on lines: [TextLine]) -> String {
         let page = TextPage(lines: lines)
         return page.rows()
             .map { row in row.map { page.lines[$0].text }.joined(separator: "\t") }
             .filter { NameCandidate.mayContainFullName($0, lexicon: lexicon) }
+            .joined(separator: "\n")
+    }
+
+    /// The rows of a page with a number, code or e-mail address that no rule explains: not redacted,
+    /// and not an amount, quantity or date. These are the rows worth a second look by a language model.
+    public func rowsWithUnexplainedNumbers(on lines: [TextLine]) -> String {
+        let page = TextPage(lines: lines, suggestions: [])
+        let hits = self.hits(on: [page])[0]
+        // At least four digits in a row, but not a year.
+        let numberOrCode = #"[\p{L}\d]*\d{4,}[\p{L}\d]*|@"#
+        let isOpen = page.lines.enumerated().map { index, line -> Bool in
+            let explained = hits.hits(inLine: index).map(\.range) + Patterns.amountsAndDates(in: line.text)
+            return Regex.matches(numberOrCode, in: line.text).contains { candidate in
+                !Regex.isMatch(#"^(?:19|20)\d{2}$"#, String(line.text[candidate])) && !explained.contains { $0.overlaps(candidate) }
+            }
+        }
+        return page.rows()
+            .filter { row in row.contains { isOpen[$0] } }
+            .map { row in row.map { page.lines[$0].text }.joined(separator: "\t") }
             .joined(separator: "\n")
     }
 

@@ -1,29 +1,42 @@
-# Benchmark: finding names
+# Benchmark: detection methods
 
-AutoRedact finds addresses, bank details, contact details and numbers with rules. Names are harder,
-because a name can stand anywhere. This table compares the ways AutoRedact can find them. Create it
-again with `scripts/benchmark.sh`.
+AutoRedact always applies its rules. On top of them it can use its own small model or the on-device
+language model of Apple Intelligence, which add what the rules miss: names in running text, numbers
+with unusual labels, addresses in unusual forms. These tables compare the methods. Create them again
+with `scripts/benchmark.sh`.
 
-| Method | Everything found | Redactions needed | Names found | Name redactions needed | Names found in running text | Names found in the final check | Time per page |
+All 62 documents:
+
+| Method | Found | Needed | Names | Addresses | Bank | Contact | Numbers | Time per page |
+|---|---|---|---|---|---|---|---|---|
+| Rules only |  72.0 % |  99.7 % |  43.2 % |  96.9 % | 100.0 % | 100.0 % |  94.3 % | 0.01 s |
+| Rules + system name tagger |  80.0 % |  99.4 % |  60.3 % |  96.9 % | 100.0 % | 100.0 % |  94.3 % | 0.01 s |
+| Rules + own model |  94.1 % |  98.2 % |  88.4 % |  98.6 % | 100.0 % | 100.0 % |  98.6 % | 0.01 s |
+| Rules + Apple language model |  96.3 % |  99.5 % |  93.7 % |  96.9 % | 100.0 % | 100.0 % | 100.0 % | 1.50 s |
+
+Only the final check, a set of documents written after the rules and models were finished:
+
+| Method | Found | Needed | Names | Addresses | Bank | Contact | Numbers |
 |---|---|---|---|---|---|---|---|
-| Rules only |  72.3 % |  99.6 % |  43.2 % |  98.7 % |  26.9 % |  42.4 % | 0.01 s |
-| Rules + system name tagger |  80.2 % |  99.4 % |  60.2 % |  98.0 % |  49.4 % |  57.6 % | 0.01 s |
-| Rules + own model |  92.0 % |  98.1 % |  85.6 % |  95.1 % |  80.0 % |  88.3 % | 0.01 s |
-| Rules + Apple language model |  95.5 % |  99.5 % |  93.3 % |  98.9 % |  92.6 % |  91.8 % | 1.24 s |
+| Rules only |  61.2 % |  98.6 % |  42.4 % | 100.0 % | 100.0 % | 100.0 % |  50.0 % |
+| Rules + system name tagger |  70.9 % |  97.1 % |  57.6 % | 100.0 % | 100.0 % | 100.0 % |  50.0 % |
+| Rules + own model |  93.1 % |  95.2 % |  89.3 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % |
+| Rules + Apple language model |  94.8 % |  99.0 % |  91.8 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % |
 
-62 invented documents in six languages. Percentages count characters, so a half-redacted name counts as half found.
-The final check is a set of documents written after the rules and models were finished; nothing was tuned on it.
-
-- **Rules only**: titles, greetings, labels and address blocks.
+- **Rules only**: fixed formats, labels, titles, greetings and address blocks.
 - **System name tagger**: the small name tagger of macOS and iOS; a last resort when no model can be loaded.
 - **Own model**: AutoRedact's own model in `Sources/AutoRedactCore/Resources`, trained with `Training/`.
-- **Apple language model**: the on-device language model of Apple Intelligence.
+- **Apple language model**: the on-device language model of Apple Intelligence. It is asked two things
+  per page: for names on the lines that could hold one, and for a second look at lines with a number
+  that no rule explains.
 
 How to read it:
 
-- *Found* is the share of the sensitive text that was redacted. *Needed* is the share of the redacted
-  text that was sensitive or harmless to redact. Both count characters.
+- *Found* is the share of the sensitive text that was redacted, in total and per kind of information.
+  *Needed* is the share of the redacted text that was sensitive or harmless to redact. Both count
+  letters and digits.
+- Whatever a model proposes, amounts, quantities and dates are never redacted on its word.
 - The documents are invented and were written by the same people who wrote the rules and the training
   templates. Real documents are messier, and text recognition adds mistakes of its own, so expect lower
-  numbers in practice. Use the table to compare the methods, not as a promise.
+  numbers in practice. Use the tables to compare the methods, not as a promise.
 - The rules and the training data were improved with every group of documents except the final check.

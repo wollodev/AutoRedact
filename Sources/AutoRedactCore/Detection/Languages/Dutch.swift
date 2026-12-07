@@ -6,7 +6,7 @@ extension Vocabulary {
         numberLabels: [
             // "Klantnummer", "Contract-nr.", "Polisnummer", "Betalingskenmerk"
             Regex.anyOf(dutchNumberSubjects) + #"[\s\-]?(?:nummer|nr\.?|no\.?|ID|code|kenmerk)"#,
-            "BSN", #"KvK(?:-?nummer|-?nr\.?)?"#, #"BTW(?:-?nummer|-?nr\.?|-?id)?"#, #"EAN(?:-?code)?(?:\saansluiting)?"#, #"Incassant-?ID"#,
+            "BSN", #"KvK(?:-?nummer|-?nr\.?)?"#, #"BTW(?:-?nummer|-?nr\.?|-?id)"#, #"EAN(?:-?code)?(?:\saansluiting)?"#, #"Incassant-?ID"#,
             #"Uw\skenmerk"#, #"Ons\skenmerk"#, "Betalingskenmerk", "Machtigingskenmerk", "Kenmerk", "Referentie",
         ],
         nameLabels: [

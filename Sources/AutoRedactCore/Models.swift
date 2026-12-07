@@ -20,6 +20,18 @@ public enum RedactionCategory: String, CaseIterable, Sendable {
     }
 }
 
+/// Something a model proposes to redact: a piece of text as it stands in the document, and what kind
+/// of information it is. The detector checks every suggestion before it becomes a finding.
+public struct Suggestion: Hashable, Sendable {
+    public let text: String
+    public let category: RedactionCategory
+
+    public init(_ text: String, _ category: RedactionCategory) {
+        self.text = text
+        self.category = category
+    }
+}
+
 /// One area to black out. `rect` is normalized (0...1) with the origin at the top left of the page.
 public struct Finding: Identifiable {
     public let id = UUID()

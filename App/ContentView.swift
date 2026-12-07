@@ -39,7 +39,7 @@ struct ContentView: View {
                 #else
                 NavigationStack {
                     SettingsView(model: model)
-                        .navigationTitle("Name Detection")
+                        .navigationTitle("Detection")
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
                             ToolbarItem(placement: .confirmationAction) { Button("Done") { model.isShowingSettings = false } }
@@ -74,10 +74,10 @@ struct ContentView: View {
         #endif
     }
 
-    /// The gear in the toolbar, on every screen: choose what finds names.
+    /// The gear in the toolbar, on every screen: choose the detection method.
     private var settingsButton: some View {
-        Button("Name Detection", systemImage: "gearshape") { model.isShowingSettings = true }
-            .help("Choose what finds names: Apple Intelligence, the AutoRedact model or rules only")
+        Button("Detection", systemImage: "gearshape") { model.isShowingSettings = true }
+            .help("Choose what finds personal data: Apple Intelligence, the AutoRedact model or rules only")
     }
 
     @ViewBuilder
