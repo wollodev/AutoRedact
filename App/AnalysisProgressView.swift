@@ -54,45 +54,44 @@ struct RedactionAnimation: View {
     private let firstMarker = 0.3, markerGap = 0.32, wipe = 0.3
     private let turnBlack = 2.2, blackening = 0.35, fadeOut = 3.3, round = 3.8
 
+    // Sizes in points. The page is as tall as its lines need, with the same margin on all sides.
+    private let textWidth: CGFloat = 78, margin: CGFloat = 11
+    private let lineHeight: CGFloat = 8, lineSpacing: CGFloat = 7, strokeHeight: CGFloat = 4
+
     var body: some View {
         TimelineView(.animation(paused: reduceMotion)) { context in
             // Without motion: the finished state, everything blacked out.
             let time = reduceMotion ? fadeOut : context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: round)
             page(at: time)
         }
-        .frame(width: 124, height: 156)
         .accessibilityHidden(true)
     }
 
     private func page(at time: Double) -> some View {
-        GeometryReader { geometry in
-            let textWidth = geometry.size.width - 28
-            let markerIndices = lines.indices.filter { lines[$0].marker != nil }
-            VStack(alignment: .leading, spacing: 9) {
-                ForEach(lines.indices, id: \.self) { index in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(Color.black.opacity(0.16)).frame(width: textWidth * lines[index].width, height: 5)
-                        if let marker = lines[index].marker, let order = markerIndices.firstIndex(of: index) {
-                            let appeared = fraction(of: time, from: firstMarker + Double(order) * markerGap, lasting: wipe)
-                            let blackness = fraction(of: time, from: turnBlack, lasting: blackening)
-                            let opacity = 1 - fraction(of: time, from: fadeOut, lasting: round - fadeOut)
-                            ZStack {
-                                Rectangle().fill(marker.category.color.opacity(0.75))
-                                Rectangle().fill(Color.black.opacity(blackness))
-                            }
-                            .frame(width: textWidth * marker.length * appeared, height: 10)
-                            .offset(x: textWidth * marker.start)
-                            .opacity(opacity)
+        let markerIndices = lines.indices.filter { lines[$0].marker != nil }
+        return VStack(alignment: .leading, spacing: lineSpacing) {
+            ForEach(lines.indices, id: \.self) { index in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.black.opacity(0.16)).frame(width: textWidth * lines[index].width, height: strokeHeight)
+                    if let marker = lines[index].marker, let order = markerIndices.firstIndex(of: index) {
+                        let appeared = fraction(of: time, from: firstMarker + Double(order) * markerGap, lasting: wipe)
+                        let blackness = fraction(of: time, from: turnBlack, lasting: blackening)
+                        let opacity = 1 - fraction(of: time, from: fadeOut, lasting: round - fadeOut)
+                        ZStack {
+                            Rectangle().fill(marker.category.color.opacity(0.75))
+                            Rectangle().fill(Color.black.opacity(blackness))
                         }
+                        .frame(width: textWidth * marker.length * appeared, height: lineHeight)
+                        .offset(x: textWidth * marker.start)
+                        .opacity(opacity)
                     }
-                    .frame(height: 10)
                 }
+                .frame(width: textWidth, height: lineHeight, alignment: .leading)
             }
-            .padding(14)
-            .frame(width: geometry.size.width, height: geometry.size.height, alignment: .topLeading)
-            .background(Color.white, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-            .shadow(color: .black.opacity(0.18), radius: 4, y: 1)
         }
+        .padding(margin)
+        .background(Color.white, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+        .shadow(color: .black.opacity(0.18), radius: 3, y: 1)
     }
 
     /// How far a step that starts at `start` and takes `duration` has come at `time`, from 0 to 1, eased.
