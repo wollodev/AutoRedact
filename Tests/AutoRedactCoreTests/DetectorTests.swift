@@ -160,4 +160,109 @@ final class DetectorTests: XCTestCase {
         let found = Detector().detect(pages: [[head, tail]]).map(\.text)
         XCTAssertEqual(found, ["CH93", "0076 2011 6238 5295 7"])
     }
+
+    // MARK: French, Spanish, Italian, Dutch
+
+    func testFrenchDocument() {
+        let found = detect([
+            "Madame Claire Dupont",
+            "12 rue de la Paix",
+            "75002 Paris",
+            "N° client : 4711-0815",
+            "Référence : FR-2026-0042",
+            "Chère Madame Dupont,",
+            "Tél. : 01 23 45 67 89   Portable : 06.12.34.56.78",
+            "IBAN : FR76 3000 6000 0112 3456 7890 189",
+            "Née le 12/03/1980, n° de sécurité sociale 2 80 03 75 116 005 42",
+            "Titulaire du compte : Jean-Luc Martin",
+        ])
+        for expected in ["Claire Dupont", "12 rue de la Paix", "75002 Paris", "4711-0815", "FR-2026-0042", "Dupont",
+                         "01 23 45 67 89", "06.12.34.56.78", "FR76 3000 6000 0112 3456 7890 189", "12/03/1980",
+                         "2 80 03 75 116 005 42", "Jean-Luc Martin"] {
+            XCTAssertTrue(found.contains(expected), "missing \(expected) in \(found)")
+        }
+    }
+
+    func testSpanishDocument() {
+        let found = detect([
+            "Sra. María García López",
+            "Calle Mayor 12, 3º B",
+            "28013 Madrid",
+            "N.º de cliente: 88412290",
+            "DNI: 12345678Z",
+            "Estimada Sra. García:",
+            "Teléfono: 912 34 56 78, móvil 612 345 678",
+            "IBAN ES91 2100 0418 4502 0005 1332",
+            "Titular: Juan Pérez",
+            "Avda. de la Constitución 8",
+        ])
+        for expected in ["María García López", "Calle Mayor 12, 3º B", "28013 Madrid", "88412290", "12345678Z", "García",
+                         "912 34 56 78", "612 345 678", "ES91 2100 0418 4502 0005 1332", "Juan Pérez",
+                         "Avda. de la Constitución 8"] {
+            XCTAssertTrue(found.contains(expected), "missing \(expected) in \(found)")
+        }
+    }
+
+    func testItalianDocument() {
+        let found = detect([
+            "Egr. Sig. Marco Rossi",
+            "Via Giuseppe Garibaldi, 45",
+            "20121 Milano (MI)",
+            "Codice cliente: 55731-A2",
+            "Codice fiscale: RSSMRC85T10F205Z",
+            "Gentile Sig. Rossi,",
+            "Tel. 02 12345678 - Cell. 333 123 4567",
+            "IBAN IT60 X054 2811 1010 0000 0123 456",
+            "Intestatario: Anna Bianchi",
+            "Piazza del Duomo 1",
+        ])
+        for expected in ["Marco Rossi", "Via Giuseppe Garibaldi, 45", "20121 Milano (MI)", "55731-A2", "RSSMRC85T10F205Z",
+                         "Rossi", "02 12345678", "333 123 4567", "IT60 X054 2811 1010 0000 0123 456", "Anna Bianchi",
+                         "Piazza del Duomo 1"] {
+            XCTAssertTrue(found.contains(expected), "missing \(expected) in \(found)")
+        }
+    }
+
+    func testDutchDocument() {
+        let found = detect([
+            "De heer J. de Vries",
+            "Kalverstraat 92",
+            "1012 AB Amsterdam",
+            "Klantnummer: 4711-0815",
+            "BSN 123456782",
+            "Geachte heer De Vries,",
+            "Telefoon: 020 123 4567, mobiel 06-12345678",
+            "IBAN NL91 ABNA 0417 1643 00 t.n.v. P. Jansen",
+            "Huurder: Sanne Bakker",
+            "Laan van Meerdervoort 12",
+        ])
+        for expected in ["J. de Vries", "Kalverstraat 92", "1012 AB Amsterdam", "4711-0815", "123456782", "De Vries",
+                         "020 123 4567", "06-12345678", "NL91 ABNA 0417 1643 00", "P. Jansen", "Sanne Bakker",
+                         "Laan van Meerdervoort 12"] {
+            XCTAssertTrue(found.contains(expected), "missing \(expected) in \(found)")
+        }
+    }
+
+    func testAmountsAreKeptInNewLanguages() {
+        let found = detect([
+            "Décompte de charges 2025",
+            "Eau froide                  1 234,56 €      154,32 €",
+            "3 place de parking             45,00 €",
+            "12 mois de nettoyage        1 280,00 €",
+            "Solde à payer                 375,40 €",
+            "Liquidación de gastos 2025",
+            "Agua y calefacción          3.912,40 €      489,05 €",
+            "Plaza de garaje                45,00 €",
+            "Total a pagar                 375,40 €",
+            "Rendiconto spese 2025",
+            "Riscaldamento               9.640,80 €    1.205,10 €",
+            "Corso di manutenzione 2025    120,00 €",
+            "Totale da pagare              375,40 €",
+            "Afrekening servicekosten 2025",
+            "Schoonmaak                € 1.280,00      € 160,00",
+            "Periode 01-01-2025 t/m 31-12-2025",
+            "Totaal te betalen             € 375,40",
+        ])
+        XCTAssertEqual(found, [])
+    }
 }

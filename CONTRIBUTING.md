@@ -17,15 +17,48 @@ Thanks for your interest in improving AutoRedact.
 - **One app for all platforms.** Put shared UI in `App/` and keep platform-specific code behind `#if os(macOS)` or `#if os(iOS)`.
 - Code, comments and commit messages are written in English.
 
+## How detection is organized
+
+The detection code lives in `Sources/AutoRedactCore/Detection` and separates what is language-specific from the logic that uses it.
+
+| Part | Role |
+|---|---|
+| `Detector.swift` | The public entry point. Runs the detectors in order and turns their hits into findings and redacted text. |
+| `Languages/` | One `Vocabulary` per language: labels, titles, formats and ordinary words. Pure data, no logic. |
+| `Vocabulary.swift` | The `Vocabulary` type, and `Lexicon`, which merges all active vocabularies. |
+| `Detectors/` | Small detectors, each with one job. They read the lexicon and add hits. |
+| `Patterns.swift` | Named regular-expression building blocks, such as a house number or a person's name. |
+| `TextPage.swift`, `PageHits.swift` | The page layout (neighbouring lines, table rows) and the hits collected so far. |
+
+The detectors, in the order they run:
+
+| Detector | Finds |
+|---|---|
+| `PatternDetector` | Fixed formats from the vocabularies: IBANs, phone numbers, national IDs, street addresses |
+| `LabeledValueDetector` | Values after a label: "Kundennummer: 4711", "Tel. 0221 123456", "geb. 12.03.1980" |
+| `SplitIBANDetector` | An IBAN that OCR returned in two pieces |
+| `ShortPostcodeDetector` | Four-digit postcodes, only in an address context |
+| `NamePhraseDetector` | Names after a title, a letter opening or a label |
+| `AddressBlockNameDetector` | The name line of an address block |
+| `LanguageModelNameDetector` | Names known to the on-device language model |
+| `RepeatedNameDetector` | Every further occurrence of a name that was found once |
+
 ## Improving detection
 
-Detection rules live in `Sources/AutoRedactCore/Detector.swift`:
+- **A label or word is missing** (for example "Teilnehmernummer" or a salutation): add it to the matching list in the language file under `Languages/`.
+- **A format is missing** (a phone or ID format, a street type): add a `PatternRule` to the `rules` of the language, with a comment showing an example.
+- **Something harmless is redacted**: if it is an ordinary capitalized word, add it to `stopWords`. Otherwise tighten the rule that matched.
+- **A new kind of reasoning is needed**: add a detector in `Detectors/` and list it in `Detector.swift`.
 
-- `rules` holds the patterns for bank details, contact details, IDs, names and addresses.
-- `idLabel` and `nameLabel` list the labels that introduce a number or a name, such as "Customer number" or "Tenant:".
-- `stopWords` lists ordinary words that must never be treated as a name.
+Patterns are written as raw strings (`#"..."#`), so backslashes appear exactly as in any regex reference.
 
-To support another language, add its labels, address formats and common words there, add its code to the OCR languages in `TextRecognizer.swift`, and add tests.
+## Adding a language
+
+1. Copy an existing file in `Languages/`, for example `French.swift`, and fill in the lists for the new language.
+2. Add the new vocabulary to `Vocabulary.all` in `Vocabulary.swift`.
+3. Add a test with a typical document and a test that shows amounts and ordinary text are kept.
+
+All vocabularies are active at the same time, so a rule must not misfire on text in the other languages. Run the whole test suite before you open a pull request.
 
 ## Translating the app
 

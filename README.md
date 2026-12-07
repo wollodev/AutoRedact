@@ -23,7 +23,7 @@ The documents shown here are synthetic test data.
 - **Scan with the iPhone or iPad camera**: capture one or more pages, or pick photos and files, and get a single redacted PDF to share with any app.
 - **Review before export**: every finding is listed and marked on the page. Click a marker to keep that text visible, or drag on the page to add your own redaction.
 - **Real redaction**: the exported PDF contains only flattened page images with the black boxes burned in. There is no hidden text layer, and the original's metadata is not carried over.
-- **German and English** documents are supported, including the address, phone and ID formats of Germany, Austria, Switzerland, the UK and the US. The apps themselves are available in both languages.
+- **Six document languages**: German, English, French, Spanish, Italian and Dutch, including the address, phone and ID formats of Germany, Austria, Switzerland, the UK, the US, France, Spain, Italy and the Netherlands. The apps themselves are available in English and German.
 - **Works with Claude**: a local MCP server lets Claude redact a document before reading it.
 - **Command-line tool** for scripting and batch use.
 
@@ -32,7 +32,7 @@ The documents shown here are synthetic test data.
 - Detection is rule-based and will miss things or redact too much now and then. **Always review the result before you share a document.**
 - Signatures, handwriting, logos and photos are not detected. Add a manual redaction for those.
 - Because pages are exported as images, text in the redacted PDF can no longer be selected or searched.
-- Only German and English documents are covered so far.
+- Documents in other languages than German, English, French, Spanish, Italian and Dutch are not covered yet.
 
 ## Download
 
@@ -118,7 +118,7 @@ Keep in mind:
 
 1. **Load**: every PDF page or image is rendered to a bitmap (`DocumentLoader`).
 2. **Read**: Apple's Vision framework recognizes the text and the position of every word (`TextRecognizer`).
-3. **Detect**: patterns, label rules and the NaturalLanguage name tagger decide what is sensitive (`Detector`). A name found once is redacted everywhere in the document.
+3. **Detect**: a chain of small detectors decides what is sensitive (`Detector`). They take their labels, formats and word lists from one vocabulary per language. A name found once is redacted everywhere in the document.
 4. **Export**: the selected areas are painted black on the bitmap, and the pages are written to a new PDF (`Exporter`).
 
 The repository is laid out like this:
@@ -143,7 +143,7 @@ swift test
 
 ## Roadmap
 
-- More document languages
+- More document languages (Portuguese, Polish, the Scandinavian languages)
 - Batch processing in the app
 - Optional text-preserving redaction for digital PDFs
 - Windows and Linux versions

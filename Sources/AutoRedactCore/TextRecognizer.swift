@@ -8,7 +8,7 @@ public enum TextRecognizer {
     public static func recognize(_ image: CGImage) throws -> [TextLine] {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
-        request.recognitionLanguages = ["de-DE", "en-US"]
+        request.recognitionLanguages = Vocabulary.ocrLanguages
         request.usesLanguageCorrection = true
         #if os(macOS)
         avoidNeuralEngine(request)
