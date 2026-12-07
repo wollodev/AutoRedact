@@ -4,7 +4,7 @@
 #
 # Signing and notarization happen when the environment provides what they need, as the Release
 # workflow does. Without it (on your own Mac) the files are signed ad hoc, as before.
-#   SIGNING_IDENTITY   a "Developer ID Application: ..." identity in the keychain
+#   SIGNING_IDENTITY   a Developer ID Application identity in the keychain, by name or fingerprint
 #   NOTARY_KEY_FILE    an App Store Connect API key (.p8), with NOTARY_KEY_ID and NOTARY_ISSUER_ID
 set -euo pipefail
 cd "$(dirname "$0")/.."
