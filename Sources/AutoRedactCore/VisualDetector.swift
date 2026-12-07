@@ -8,14 +8,19 @@ import Vision
 /// on an ID card identifies its holder. Both are found with the system's on-device Vision models.
 public enum VisualDetector {
     /// The areas to black out on one page image.
-    public static func findings(in image: CGImage, pageIndex: Int) throws -> [Finding] {
+    ///
+    /// Codes and faces are looked for separately, and a search that fails finds nothing instead of
+    /// stopping the analysis: where a model cannot run (as in the iOS simulator), the text is still redacted.
+    public static func findings(in image: CGImage, pageIndex: Int) -> [Finding] {
         let codes = VNDetectBarcodesRequest()
         let faces = VNDetectFaceRectanglesRequest()
-        #if os(macOS)
+        #if os(macOS) || targetEnvironment(simulator)
         TextRecognizer.avoidNeuralEngine(codes)
         TextRecognizer.avoidNeuralEngine(faces)
         #endif
-        try VNImageRequestHandler(cgImage: image, options: [:]).perform([codes, faces])
+        let handler = VNImageRequestHandler(cgImage: image, options: [:])
+        try? handler.perform([codes])
+        try? handler.perform([faces])
 
         let codeFindings = (codes.results ?? [])
             .filter { isSensitive(symbology: $0.symbology, payload: $0.payloadStringValue) }

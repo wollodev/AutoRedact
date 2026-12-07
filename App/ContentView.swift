@@ -56,13 +56,18 @@ struct ContentView: View {
                 .navigationTitle("AutoRedact")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) { settingsButton }
+                    if model.phase != .ready {
+                        ToolbarItem(placement: .topBarTrailing) { settingsButton }
+                    }
                 }
         }
         #else
         phaseView
             .toolbar {
-                ToolbarItem { settingsButton }
+                // With a document open, the editor places the gear among its own toolbar items.
+                if model.phase != .ready {
+                    ToolbarItem { settingsButton }
+                }
             }
         #endif
     }

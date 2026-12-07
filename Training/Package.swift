@@ -5,7 +5,7 @@ import PackageDescription
 // Create ML, which only exists on macOS.
 let package = Package(
     name: "AutoRedactTraining",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS("26.0")],
     dependencies: [.package(name: "AutoRedact", path: "..")],
     targets: [
         .executableTarget(name: "train-model", dependencies: [.product(name: "AutoRedactCore", package: "AutoRedact")]),

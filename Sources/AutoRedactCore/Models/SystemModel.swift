@@ -1,60 +1,45 @@
 import Foundation
-#if canImport(FoundationModels)
 import FoundationModels
-#endif
 
 /// Asks the language model built into the system (Apple Intelligence) for the personal information in a text.
 ///
-/// Only the model that runs on this device is used, never one of Apple's cloud models. Where it is
-/// missing, switched off or still downloading, detection works without it.
+/// Only the model that runs on this device is used, never one of Apple's cloud models. Where Apple
+/// Intelligence is not supported, switched off or still downloading, detection works without it.
 public enum SystemModel {
     /// Whether the model can be used on this device right now.
     public static var isAvailable: Bool {
-        #if canImport(FoundationModels)
-        if #available(macOS 26.0, iOS 26.0, *) { return SystemLanguageModel.default.isAvailable }
-        #endif
-        return false
+        SystemLanguageModel.default.isAvailable
     }
 
     /// Asks the system to load the model, so the first question does not have to wait for that.
     public static func prepare() {
-        #if canImport(FoundationModels)
-        if #available(macOS 26.0, iOS 26.0, *), SystemLanguageModel.default.isAvailable { session().prewarm() }
-        #endif
+        if isAvailable { session().prewarm() }
     }
 
     /// The full names of people in the text, as the model wrote them down. Nil when the model is not
     /// available, fails or takes too long.
     public static func names(in text: String) async -> [Suggestion]? {
-        #if canImport(FoundationModels)
-        if #available(macOS 26.0, iOS 26.0, *), SystemLanguageModel.default.isAvailable {
-            return await firstResult(within: secondsPerQuestion) {
-                await ask(about: text) { part in
-                    let prompt = "List the names of all private persons in these lines of a document. Companies and shops are not persons.\n\n" + part
-                    return try? await session().respond(to: prompt, generating: PersonNames.self, options: options).content.names.map { Suggestion($0, .name) }
-                }
+        guard isAvailable else { return nil }
+        return await firstResult(within: secondsPerQuestion) {
+            await ask(about: text) { part in
+                let prompt = "List the names of all private persons in these lines of a document. Companies and shops are not persons.\n\n" + part
+                return try? await session().respond(to: prompt, generating: PersonNames.self, options: options).content.names.map { Suggestion($0, .name) }
             }
         }
-        #endif
-        return nil
     }
 
     /// Addresses, bank details, contact details and identifying numbers in the text. Nil when the
     /// model is not available, fails or takes too long.
     public static func details(in text: String) async -> [Suggestion]? {
-        #if canImport(FoundationModels)
-        if #available(macOS 26.0, iOS 26.0, *), SystemLanguageModel.default.isAvailable {
-            return await firstResult(within: secondsPerQuestion) {
-                await ask(about: text) { part in
-                    let prompt = "List the addresses, bank details, contact details and identifying numbers in these lines of a document.\n\n" + part
-                    guard let found = try? await session().respond(to: prompt, generating: PersonalDetails.self, options: options).content else { return nil }
-                    return found.addresses.map { Suggestion($0, .address) } + found.bankDetails.map { Suggestion($0, .bank) }
-                        + found.contactDetails.map { Suggestion($0, .contact) } + found.identifyingNumbers.map { Suggestion($0, .id) }
-                }
+        guard isAvailable else { return nil }
+        return await firstResult(within: secondsPerQuestion) {
+            await ask(about: text) { part in
+                let prompt = "List the addresses, bank details, contact details and identifying numbers in these lines of a document.\n\n" + part
+                guard let found = try? await session().respond(to: prompt, generating: PersonalDetails.self, options: options).content else { return nil }
+                return found.addresses.map { Suggestion($0, .address) } + found.bankDetails.map { Suggestion($0, .bank) }
+                    + found.contactDetails.map { Suggestion($0, .contact) } + found.identifyingNumbers.map { Suggestion($0, .id) }
             }
         }
-        #endif
-        return nil
     }
 
     /// A question about a page takes a second or two. Much longer means the model is stuck or still loading.
@@ -64,15 +49,12 @@ public enum SystemModel {
     /// The model reads about 4,000 tokens at once, including its answer. Longer texts are asked in parts.
     private static let charactersPerRequest = 3000
 
-    #if canImport(FoundationModels)
-    @available(macOS 26.0, iOS 26.0, *)
     @Generable
     struct PersonNames {
         @Guide(description: "The full names of private persons, copied exactly as written. Leave out companies, shops and organisations, even when they are named after a person, and towns, streets, products and job titles.")
         var names: [String]
     }
 
-    @available(macOS 26.0, iOS 26.0, *)
     @Generable
     struct PersonalDetails {
         @Guide(description: "Postal addresses: each street with its house number, and each postcode with its town, as separate entries.")
@@ -86,18 +68,21 @@ public enum SystemModel {
     }
 
     /// A new session for every request: the model keeps no memory of the document.
-    @available(macOS 26.0, iOS 26.0, *)
     private static func session() -> LanguageModelSession {
         LanguageModelSession(
             model: .default,
             instructions: "You find personal information in documents such as bills, payslips, statements and letters, so that it can be blacked out. Copy every piece exactly as it is written in the document.")
     }
 
-    @available(macOS 26.0, iOS 26.0, *)
     private static var options: GenerationOptions {
+        // Greedy: the same question always gets the same answer.
+        #if compiler(>=6.4)
+        GenerationOptions(samplingMode: .greedy, maximumResponseTokens: maximumResponseTokens)
+        #else
+        // Xcode 26 knows this parameter under its earlier name.
         GenerationOptions(sampling: .greedy, maximumResponseTokens: maximumResponseTokens)
+        #endif
     }
-    #endif
 
     /// Asks about a text part by part and collects the answers. Nil when no part was answered.
     private static func ask(about text: String, answer: (String) async -> [Suggestion]?) async -> [Suggestion]? {

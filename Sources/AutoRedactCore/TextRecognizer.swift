@@ -10,7 +10,7 @@ public enum TextRecognizer {
         request.recognitionLevel = .accurate
         request.recognitionLanguages = Vocabulary.ocrLanguages
         request.usesLanguageCorrection = true
-        #if os(macOS)
+        #if os(macOS) || targetEnvironment(simulator)
         avoidNeuralEngine(request)
         #endif
         try VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
@@ -30,7 +30,13 @@ public enum TextRecognizer {
         for (stage, devices) in stages {
             let usable = devices.filter { if case .neuralEngine = $0 { return false } else { return true } }
             let gpu = usable.first { if case .gpu = $0 { return true } else { return false } }
+            #if targetEnvironment(simulator)
+            // The simulator has no usable graphics processor for these models either.
+            let cpu = usable.first { if case .cpu = $0 { return true } else { return false } }
+            if let device = cpu ?? usable.first { request.setComputeDevice(device, for: stage) }
+            #else
             if let device = gpu ?? usable.first { request.setComputeDevice(device, for: stage) }
+            #endif
         }
     }
 

@@ -72,8 +72,9 @@ struct SettingsView: View {
         .navigationTitle("Detection")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { cancel() } }
-            ToolbarItem(placement: .confirmationAction) { Button("Done") { confirm() } }
+            // The X discards the selection, the checkmark applies it.
+            ToolbarItem(placement: .cancellationAction) { Button(role: .close) { cancel() } }
+            ToolbarItem(placement: .confirmationAction) { Button(role: .confirm) { confirm() } }
         }
         #endif
     }
@@ -94,16 +95,25 @@ struct SettingsView: View {
             .disabled(!choice.isAvailable)
     }
 
+    /// One choice with its explanation. The Mac marks the selected one with a radio button in front,
+    /// iOS with a checkmark at the end, as each system does in its own lists.
     private func row(for choice: DetectionMethod) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
+            #if os(macOS)
             Image(systemName: selection == choice ? "largecircle.fill.circle" : "circle")
                 .foregroundStyle(selection == choice ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+            #endif
             VStack(alignment: .leading, spacing: 3) {
                 Text(choice.title)
                 Text(choice.isAvailable ? choice.explanation : "Not available on this device.")
                     .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
+            #if os(iOS)
+            if selection == choice {
+                Image(systemName: "checkmark").fontWeight(.semibold).foregroundStyle(.tint)
+            }
+            #endif
         }
         .contentShape(Rectangle())
         .accessibilityAddTraits(selection == choice ? .isSelected : [])

@@ -4,7 +4,8 @@ import PackageDescription
 let package = Package(
     name: "AutoRedact",
     defaultLocalization: "en",
-    platforms: [.macOS(.v14), .iOS(.v17)],
+    // macOS 26 and iOS 26: the first systems with the on-device language model and the current design.
+    platforms: [.macOS("26.0"), .iOS("26.0")],
     products: [
         .library(name: "AutoRedactCore", targets: ["AutoRedactCore"]),
     ],

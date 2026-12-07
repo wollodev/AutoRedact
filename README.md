@@ -20,7 +20,7 @@ The documents shown here are synthetic test data.
 
 - **Automatic detection** of names, postal addresses, IBANs and other bank details, phone numbers, e-mail addresses, and labelled numbers such as customer, contract, meter, invoice or tax numbers.
 - **QR codes, barcodes and faces**: payment codes repeat the name and IBAN in machine-readable form, and ID cards carry a photo. Both are found with the on-device image models built into macOS and iOS.
-- **Rules plus a model**: fixed rules find what has a fixed form or a label. What they miss (names in running text, numbers with unusual labels, addresses in unusual forms) is found by a model. By default that is AutoRedact AI, AutoRedact's own small model, which is fast and works on every device. On devices with Apple Intelligence (macOS 26 or iOS 26 and later) you can switch to Apple's on-device language model, which finds a little more and takes a few seconds per page, or switch both off and use rules only. Amounts and dates stay visible whatever a model says. See the [benchmark](docs/benchmark.md).
+- **Rules plus a model**: fixed rules find what has a fixed form or a label. What they miss (names in running text, numbers with unusual labels, addresses in unusual forms) is found by a model. By default that is AutoRedact AI, AutoRedact's own small model, which is fast and works on every device. On devices with Apple Intelligence you can switch to Apple's on-device language model, which finds a little more and takes a few seconds per page, or switch both off and use rules only. Amounts and dates stay visible whatever a model says. See the [benchmark](docs/benchmark.md).
 - **Works on scans and photos**: text is read with the on-device OCR built into macOS and iOS, so image files and image-only PDFs work like digital PDFs.
 - **Scan with the iPhone or iPad camera**: capture one or more pages, or pick photos and files, and get a single redacted PDF to share with any app.
 - **Review before export**: every finding is listed and marked on the page. Click a marker to keep that text visible, or drag on the page to add your own redaction.
@@ -46,8 +46,8 @@ The release also contains a zip with the command-line tool and the MCP server. T
 
 ## Requirements
 
-- macOS 14 or later, or iOS / iPadOS 17 or later
-- To build: Xcode 16 or later (the Command Line Tools alone cannot build the apps)
+- macOS 26 or later, or iOS / iPadOS 26 or later
+- To build: Xcode 26 or later (the Command Line Tools alone cannot build the apps)
 
 ## Build and run
 

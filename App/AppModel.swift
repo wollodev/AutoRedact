@@ -49,7 +49,8 @@ final class AppModel {
         return stored.flatMap { $0.isAvailable ? $0 : nil } ?? .standard
     }
 
-    private var documentName = "Scan"
+    /// The name of the open document, shown as the title of the window or navigation bar.
+    private(set) var documentName = "Scan"
     /// The files and images of the open document, kept to analyze it again.
     private var inputs: [DocumentInput] = []
     /// The folders with the temporary copies of the opened files.

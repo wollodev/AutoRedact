@@ -26,7 +26,7 @@ final class VisualDetectorTests: XCTestCase {
     func testPaymentCodeIsRedacted() throws {
         let payment = "BCD\n002\n1\nSCT\nCOBADEFFXXX\nMaximilian Bergmann\nDE89370400440532013000\nEUR375.40"
         let page = try page(withCode: payment)
-        let findings = try VisualDetector.findings(in: page.image, pageIndex: 3)
+        let findings = VisualDetector.findings(in: page.image, pageIndex: 3)
 
         XCTAssertEqual(findings.count, 1)
         XCTAssertEqual(findings.first?.category, .code)
@@ -40,7 +40,7 @@ final class VisualDetectorTests: XCTestCase {
 
     func testLinkToAWebsiteIsKept() throws {
         let page = try page(withCode: "https://www.example.com/help")
-        XCTAssertTrue(try VisualDetector.findings(in: page.image, pageIndex: 0).isEmpty)
+        XCTAssertTrue(VisualDetector.findings(in: page.image, pageIndex: 0).isEmpty)
     }
 
     func testWhichCodesAreSensitive() {

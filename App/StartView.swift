@@ -16,7 +16,7 @@ struct StartView: View {
                 .multilineTextAlignment(.center).foregroundStyle(.secondary)
             #if os(macOS)
             Text("Drop a PDF or scan here, or choose a file.").foregroundStyle(.secondary)
-            Button("Choose Files …") { model.isImporting = true }.padding(.top, 6)
+            Button("Choose Files…") { model.isImporting = true }.padding(.top, 6)
             Spacer()
             #else
             Spacer()

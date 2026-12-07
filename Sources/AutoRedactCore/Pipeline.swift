@@ -51,7 +51,7 @@ public enum Pipeline {
                 lines.append(try TextRecognizer.recognize(image))
                 done += 1
                 report(.lookingAtImages(page: index + 1, of: pageCount))
-                visualFindings += try VisualDetector.findings(in: image, pageIndex: index)
+                visualFindings += VisualDetector.findings(in: image, pageIndex: index)
                 done += imageShare
             }
         }
