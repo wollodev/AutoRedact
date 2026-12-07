@@ -20,8 +20,17 @@ extension DetectionMethod {
 }
 
 /// Lets the user choose what supports the fixed rules in finding personal data.
+///
+/// The choice only takes effect with "Done". Until then it is a selection in this sheet, so trying
+/// the options does not start a new analysis, and "Cancel" or an unchanged choice does nothing.
 struct SettingsView: View {
     @Bindable var model: AppModel
+    @State private var selection: DetectionMethod
+
+    init(model: AppModel) {
+        self.model = model
+        _selection = State(initialValue: model.detectionMethod)
+    }
 
     private let choices: [DetectionMethod] = [.trainedModel, .systemModel, .rules]
     private let note: LocalizedStringKey = "All three run on this device only. The rules always apply; a model adds what they miss. Amounts and dates always stay visible."
@@ -44,7 +53,8 @@ struct SettingsView: View {
             Text(note).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
                 Spacer()
-                Button("Done") { model.isShowingSettings = false }.keyboardShortcut(.defaultAction)
+                Button("Cancel") { cancel() }.keyboardShortcut(.cancelAction)
+                Button("Done") { confirm() }.keyboardShortcut(.defaultAction)
             }
         }
         .padding(20)
@@ -59,19 +69,35 @@ struct SettingsView: View {
                 Text(note)
             }
         }
+        .navigationTitle("Detection")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { cancel() } }
+            ToolbarItem(placement: .confirmationAction) { Button("Done") { confirm() } }
+        }
         #endif
     }
 
+    /// Applies the selection. The model analyzes the open document again only if the choice changed.
+    private func confirm() {
+        model.isShowingSettings = false
+        if selection != model.detectionMethod { model.detectionMethod = selection }
+    }
+
+    private func cancel() {
+        model.isShowingSettings = false
+    }
+
     private func choiceButton(_ choice: DetectionMethod) -> some View {
-        Button { model.detectionMethod = choice } label: { row(for: choice) }
+        Button { selection = choice } label: { row(for: choice) }
             .buttonStyle(.plain)
             .disabled(!choice.isAvailable)
     }
 
     private func row(for choice: DetectionMethod) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Image(systemName: model.detectionMethod == choice ? "largecircle.fill.circle" : "circle")
-                .foregroundStyle(model.detectionMethod == choice ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+            Image(systemName: selection == choice ? "largecircle.fill.circle" : "circle")
+                .foregroundStyle(selection == choice ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
             VStack(alignment: .leading, spacing: 3) {
                 Text(choice.title)
                 Text(choice.isAvailable ? choice.explanation : "Not available on this device.")
@@ -80,7 +106,7 @@ struct SettingsView: View {
             Spacer(minLength: 0)
         }
         .contentShape(Rectangle())
-        .accessibilityAddTraits(model.detectionMethod == choice ? .isSelected : [])
+        .accessibilityAddTraits(selection == choice ? .isSelected : [])
     }
 }
 

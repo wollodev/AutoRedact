@@ -37,15 +37,8 @@ struct ContentView: View {
                 #if os(macOS)
                 SettingsView(model: model)
                 #else
-                NavigationStack {
-                    SettingsView(model: model)
-                        .navigationTitle("Detection")
-                        .navigationBarTitleDisplayMode(.inline)
-                        .toolbar {
-                            ToolbarItem(placement: .confirmationAction) { Button("Done") { model.isShowingSettings = false } }
-                        }
-                }
-                .presentationDetents([.medium, .large])
+                NavigationStack { SettingsView(model: model) }
+                    .presentationDetents([.medium, .large])
                 #endif
             }
             .alert("Error", isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
