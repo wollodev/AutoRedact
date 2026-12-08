@@ -100,7 +100,10 @@ final class ZoomingUIScrollView: UIScrollView, UIScrollViewDelegate {
 
     func viewForZooming(in scrollView: UIScrollView) -> UIView? { host.view }
 
-    func scrollViewDidZoom(_ scrollView: UIScrollView) { reportViewport() }
+    func scrollViewDidZoom(_ scrollView: UIScrollView) {
+        viewport.scale = zoomScale
+        reportViewport()
+    }
 
     @objc private func doubleTapped(_ recognizer: UITapGestureRecognizer) {
         if zoomScale > minimumZoomScale {

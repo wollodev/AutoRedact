@@ -20,6 +20,8 @@ extension RedactionCategory {
 @Observable
 final class Viewport {
     var rect = CGRect.zero
+    /// How much the pages are magnified: 1 unless the reader has zoomed in.
+    var scale: CGFloat = 1
 
     /// Whether a page is on screen or within one screen of it.
     func isNear(_ frame: CGRect) -> Bool {
@@ -136,6 +138,10 @@ struct PageView: View {
                     ZStack(alignment: .topLeading) {
                         Color.clear.contentShape(Rectangle())
                             .gesture(drawEnabled ? drawGesture(in: size) : nil)
+                            #if os(iOS)
+                            // A tap that lands next to a marker rather than on it.
+                            .onTapGesture { point in toggleMarker(near: point, in: size) }
+                            #endif
                         ForEach(model.findings.filter { $0.pageIndex == index }) { finding in
                             marker(finding)
                                 .frame(width: finding.rect.width * size.width, height: finding.rect.height * size.height)
@@ -182,6 +188,26 @@ struct PageView: View {
                 dragRect = nil
             }
     }
+
+    #if os(iOS)
+    /// Toggles the marker next to a tap. A marker is often only a few points high, far too small for
+    /// a finger, so each one counts as at least 44 points wide and high on screen, the smallest target
+    /// a finger hits reliably. Where the targets of several markers overlap, the closest marker wins.
+    private func toggleMarker(near point: CGPoint, in size: CGSize) {
+        // Zoomed in, the same finger covers fewer points of the page.
+        let target = 44 / viewport.scale
+        var closest: (id: Finding.ID, distance: CGFloat)?
+        for finding in model.findings where finding.pageIndex == index {
+            let rect = CGRect(x: finding.rect.minX * size.width, y: finding.rect.minY * size.height,
+                              width: finding.rect.width * size.width, height: finding.rect.height * size.height)
+            let reach = rect.insetBy(dx: min(0, (rect.width - target) / 2), dy: min(0, (rect.height - target) / 2))
+            guard reach.contains(point) else { continue }
+            let distance = hypot(max(rect.minX - point.x, 0, point.x - rect.maxX), max(rect.minY - point.y, 0, point.y - rect.maxY))
+            if distance < closest?.distance ?? .infinity { closest = (finding.id, distance) }
+        }
+        if let closest { model.toggle(closest.id) }
+    }
+    #endif
 
     @ViewBuilder
     private func marker(_ finding: Finding) -> some View {
