@@ -1,0 +1,10 @@
+// Settings that differ from one developer to the next are not part of the project. They live in
+// Local.xcconfig next to this file, which is not committed. To run the app on a device, create it
+// with your Apple developer team in it:
+//
+//     DEVELOPMENT_TEAM = ABCDE12345
+//
+// Do not choose the team under Signing & Capabilities in Xcode: that writes it into the project file.
+// Without Local.xcconfig the project builds for the Mac and the simulators as before.
+
+#include? "Local.xcconfig"

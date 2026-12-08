@@ -8,6 +8,7 @@ Thanks for your interest in improving AutoRedact.
 2. Clone the repository.
 3. Run the tests with `swift test`.
 4. Open `AutoRedact.xcodeproj` and run the app on your Mac or in an iOS simulator.
+5. To run it on an iPhone or iPad, put your Apple developer team into `Config/Local.xcconfig`, as described in `Config/Signing.xcconfig`. That file is not committed, so the project file stays free of team IDs.
 
 ## Guidelines
 
