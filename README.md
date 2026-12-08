@@ -1,3 +1,5 @@
+<img src="docs/icon.png" alt="AutoRedact app icon" width="128">
+
 # AutoRedact
 
 [![CI](https://github.com/wollodev/AutoRedact/actions/workflows/ci.yml/badge.svg)](https://github.com/wollodev/AutoRedact/actions/workflows/ci.yml)
@@ -136,6 +138,7 @@ The repository is laid out like this:
 | `Sources/autoredact-mcp` | Local MCP server for Claude and other assistants |
 | `Tests/` | Unit tests, the labelled sample documents and the benchmark |
 | `Training/` | Separate package that trains AutoRedact's own model with Create ML |
+| `scripts/make-icon.swift` | Draws the app icons and the icon at the top of this page |
 | `docs/benchmark.md` | How the detection methods compare |
 
 The library, the command-line tool and the MCP server build with Swift Package Manager alone (`swift build`). The app needs Xcode.
