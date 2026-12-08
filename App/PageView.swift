@@ -16,29 +16,49 @@ extension RedactionCategory {
     }
 }
 
+/// The part of the pages that is on screen, in the coordinates of `PagesView.pages`.
+@Observable
+final class Viewport {
+    var rect = CGRect.zero
+
+    /// Whether a page is on screen or within one screen of it.
+    func isNear(_ frame: CGRect) -> Bool {
+        frame.maxY > rect.minY - rect.height && frame.minY < rect.maxY + rect.height
+    }
+}
+
 /// All pages below each other, scrollable and zoomable with a pinch.
 struct PagesView: View {
     @Bindable var model: AppModel
     let drawEnabled: Bool
+    @State private var viewport = Viewport()
+    #if os(macOS)
     @State private var zoom: CGFloat = 1
     @State private var pinchStart: CGFloat?
+    #endif
 
     var body: some View {
+        #if os(iOS)
+        // The scroll view reaches under the bars and keeps the pages clear of them itself.
+        ZoomingScrollView(viewport: viewport, oneFingerDraws: drawEnabled) {
+            pageStack
+                .frame(maxWidth: 920)
+                .frame(maxWidth: .infinity)
+                // The height the pages need at this width, whatever height is on offer.
+                .fixedSize(horizontal: false, vertical: true)
+                .coordinateSpace(name: PagesView.pages)
+        }
+        .ignoresSafeArea()
+        .background(background)
+        #else
         GeometryReader { geo in
             ScrollView([.vertical, .horizontal]) {
-                // Not a lazy stack: a lazy stack keeps the rows that have scrolled away alive but stops telling
-                // them where they are, so they could never give their bitmaps back. Rows here are cheap
-                // (a page without its bitmap is a white sheet with markers) and always know their position.
-                VStack(spacing: 16) {
-                    ForEach(model.pages.indices, id: \.self) { index in
-                        PageView(model: model, index: index, drawEnabled: drawEnabled, viewportHeight: geo.size.height)
-                    }
-                }
-                .padding(12)
-                .frame(width: min(geo.size.width, 920) * zoom)
-                .frame(minWidth: geo.size.width)
+                pageStack
+                    .frame(width: min(geo.size.width, 920) * zoom)
+                    .frame(minWidth: geo.size.width)
             }
-            .coordinateSpace(name: PagesView.viewport)
+            .coordinateSpace(name: PagesView.pages)
+            .onChange(of: geo.size, initial: true) { _, size in viewport.rect = CGRect(origin: .zero, size: size) }
             .simultaneousGesture(MagnifyGesture()
                 .onChanged { value in
                     let base = pinchStart ?? zoom
@@ -48,10 +68,27 @@ struct PagesView: View {
                 .onEnded { _ in pinchStart = nil })
         }
         .background(background)
+        #endif
     }
 
-    /// The visible part of the scroll view. Pages measure their position in it to know whether they are in view.
-    static let viewport = "viewport"
+    // Not a lazy stack: a lazy stack keeps the rows that have scrolled away alive but stops telling
+    // them where they are, so they could never give their bitmaps back. Rows here are cheap
+    // (a page without its bitmap is a white sheet with markers) and always know their position.
+    private var pageStack: some View {
+        // Each row gets its page as a value. A row that looked its page up by index would crash when
+        // the document is closed: it is asked to draw once more after the pages are gone.
+        let pages = model.pages
+        return VStack(spacing: 16) {
+            ForEach(pages.indices, id: \.self) { index in
+                PageView(model: model, page: pages[index], index: index, drawEnabled: drawEnabled, viewport: viewport)
+            }
+        }
+        .padding(12)
+    }
+
+    /// The coordinates in which the pages and the viewport are measured: the scroll view's visible part
+    /// on the Mac, the unzoomed content on iOS.
+    static let pages = "pages"
 
     private var background: Color {
         #if os(macOS)
@@ -65,10 +102,10 @@ struct PagesView: View {
 /// One page with its redaction markers. A click or tap toggles a marker; dragging adds one when drawing is enabled.
 struct PageView: View {
     @Bindable var model: AppModel
+    let page: PageImage
     let index: Int
     let drawEnabled: Bool
-    /// The height of the visible part of the scroll view.
-    let viewportHeight: CGFloat
+    let viewport: Viewport
     @State private var dragRect: CGRect?
     /// The page's bitmap, held only while the page is in or near the visible area. A document with
     /// many pages would otherwise keep some 15 MB per page in memory, and as much again for drawing it.
@@ -76,7 +113,6 @@ struct PageView: View {
     @State private var loading: Task<Void, Never>?
 
     var body: some View {
-        let page = model.pages[index]
         // The shadow belongs to a plain white sheet behind the page. A shadow on the picture itself makes
         // the system keep a rendered copy of every page, also of those that have scrolled away.
         Rectangle().fill(Color.white).shadow(radius: 3)
@@ -87,8 +123,7 @@ struct PageView: View {
             .background {
                 // The page watches where it is: in view or within one screen of it, it holds its bitmap.
                 GeometryReader { proxy in
-                    let frame = proxy.frame(in: .named(PagesView.viewport))
-                    let isNearViewport = frame.maxY > -viewportHeight && frame.minY < 2 * viewportHeight
+                    let isNearViewport = viewport.isNear(proxy.frame(in: .named(PagesView.pages)))
                     Color.clear.onChange(of: isNearViewport, initial: true) { _, isNear in
                         if isNear { loadBitmap(of: page) } else { releaseBitmap() }
                     }
