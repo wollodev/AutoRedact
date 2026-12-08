@@ -43,7 +43,7 @@ The documents shown here are synthetic test data.
 
 Get the latest macOS version from the [releases page](https://github.com/wollodev/AutoRedact/releases/latest): download the `.dmg`, open it and drag AutoRedact to Applications.
 
-The app is not notarized by Apple yet. On first start macOS will refuse to open it: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+The app is signed and notarized by Apple, so it opens without a warning.
 
 The release also contains a zip with the command-line tool and the MCP server. The iOS app is not distributed yet; build it from source with Xcode.
 
