@@ -57,6 +57,9 @@ final class TrainedModelTests: XCTestCase {
 
     /// Dates in every form, language and place. None of them may be redacted, with the rules alone or with
     /// the model, and the model itself should rarely even propose one.
+    ///
+    /// What the model says about the other words of a line may differ between system versions, so with the
+    /// model only the dates are looked at: nothing that is redacted may reach into one.
     func testDatesStayInEveryFormAndPlace() throws {
         let model = try XCTUnwrap(TrainedModel.bundled)
         let detector = Detector()
@@ -68,9 +71,16 @@ final class TrainedModelTests: XCTestCase {
                     let line = TextLine(text: text, rect: CGRect(x: 0.1, y: 0.1, width: 0.8, height: 0.02))
                     let suggestions = model.suggestions(in: text)
                     lineCount += 1
-                    if !suggestions.isEmpty { proposed += 1 }
+                    if suggestions.contains(where: { $0.text.contains(where: \.isNumber) }) { proposed += 1 }
                     XCTAssertEqual(detector.analyze(pages: [[line]], suggestions: [[]]).findings.map(\.text), [], "rules: \(text)")
-                    XCTAssertEqual(detector.analyze(pages: [[line]], suggestions: [suggestions]).findings.map(\.text), [], "model: \(text)")
+
+                    var dates: [Range<String.Index>] = []
+                    var start = text.startIndex
+                    while let range = text.range(of: date, range: start..<text.endIndex) { dates.append(range); start = range.upperBound }
+                    let hits = detector.hits(on: [TextPage(lines: [line], suggestions: suggestions)])[0].hits(inLine: 0)
+                    for hit in hits where dates.contains(where: { $0.overlaps(hit.range) }) {
+                        XCTFail("model: “\(text[hit.range])” is redacted in “\(text)”")
+                    }
                 }
             }
         }
