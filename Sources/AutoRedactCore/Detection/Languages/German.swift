@@ -25,6 +25,11 @@ extension Vocabulary {
         phoneLabels: ["Telefonnummer", "Mobilnummer", "Handynummer", "Faxnummer", "Rufnummer", "Mobiltelefon", "Telefon",
                       "Telefax", "Mobil", "Handy", "Natel", "Festnetz", "Direktwahl", "Fon"],
         birthLabels: [#"geb\."#, #"geboren(?:\sam)?"#, "Geburtsdatum"],
+        // "Kontonummer", "Konto-Nr.", "Kto.", "BLZ", "Bankleitzahl (BLZ)", and the Swiss "Clearing-Nr."
+        bankLabels: [#"Konto(?:nummer|-?\s?Nr\b\.?|nr\b\.?)?"#, #"Kto\b\.?(?:-?\s?Nr\b\.?)?"#, #"Bankleitzahl(?:\s?\(BLZ\))?"#, #"BLZ\b\.?"#,
+                     #"Bank-?code"#, #"Clearing(?:nummer|-?\s?Nr\b\.?)?"#, #"BC-?\s?Nr\b\.?"#],
+        months: ["Januar", "Jänner", "Februar", "Feber", "März", "Maerz", "April", "Mai", "Juni", "Juli", "August", "September",
+                 "Oktober", "November", "Dezember", "Jan", "Feb", "Mrz", "Mär", "Apr", "Jun", "Jul", "Aug", "Sep", "Sept", "Okt", "Nov", "Dez"],
         titles: ["Herrn", "Herr", "Frau", "Familie", #"Fam\."#, "Eheleute"],
         greetings: ["Hallo", "Liebe", "Lieber", "Guten Tag"],
         nameConnectors: ["und", "u."],
@@ -48,7 +53,8 @@ extension Vocabulary {
             // Street as separate words: "Mariahilfer Straße 12/3/7", "Alter Markt Platz 3"
             PatternRule(.address, #"\b(?:[A-ZÄÖÜ][\wäöüß\-.]*\s){1,2}(?:Straße|Strasse|Str\.|Weg|Platz|Allee|Gasse|Ring|Damm|Ufer|Chaussee|Gürtel|Zeile|Kai|Promenade)\s+\#(Patterns.houseNumber)"#),
             // Street with a preposition: "Am Hang 3", "An der Alster 12"
-            PatternRule(.address, #"\b(?:Am|An der|An den|Im|In der|In den|Zum|Zur|Auf dem|Auf der|Unter den|Hinter dem|Hinter der)\s[A-ZÄÖÜ][\wäöüß\-]+\s+\#(Patterns.houseNumber)"#),
+            PatternRule(.address, #"\b(?:Am|An der|An den|Im|In der|In den|Zum|Zur|Auf dem|Auf der|Unter den|Hinter dem|Hinter der)\s[A-ZÄÖÜ][\wäöüß\-]+\s+\#(Patterns.houseNumber)"#,
+                        isValid: RuleCheck.isStreetAfterPreposition),
         ],
         stopWords: [
             "Kollege", "Kollegin", "Kollegen", "Vorname", "Nachname", "Name", "Ihre", "Ihr", "Ihren", "Ihrer", "Ihnen", "Sie", "Wir", "Die", "Der", "Das", "Den", "Dem", "Und", "Für", "Mit", "Von",
@@ -72,6 +78,11 @@ extension Vocabulary {
             "Miete", "Franken", "Rappen", "Stiege", "Top", "Tür", "Rauchfangkehrer", "Kanal", "Kanalgebühr", "Müllgebühr",
             "Verwaltungshonorar", "Rücklage", "Reparaturrücklage", "Zwischentotal", "Mieterschaft", "Vermieterschaft",
             "Bewirtschaftung", "Schlussabrechnung", "Nachforderung", "Gutschrift", "Immo", "Verwaltungen",
+            // Words that follow "im", "am" or "zum" with a number and are no street: "im Anhang 3", "am Montag 12"
+            "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonnabend", "Sonntag", "Woche", "Tag",
+            "Quartal", "Halbjahr", "Kalenderjahr", "Abrechnungsjahr", "Geschäftsjahr", "Wirtschaftsjahr", "Vorjahr", "Folgejahr",
+            "Stichtag", "Termin", "Beginn", "Anfang", "Ende", "Stand", "Anhang", "Anlage", "Abschnitt", "Absatz", "Punkt",
+            "Kapitel", "Paragraph", "Position", "Standort", "Vertrag", "Kontoauszug", "Zähler", "Schreiben", "Bescheid",
         ]
     )
 

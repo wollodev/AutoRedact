@@ -35,13 +35,14 @@ The detectors, in the order they run:
 
 | Detector | Finds |
 |---|---|
+| `LabeledValueDetector` (bank labels) | Bank details after a label, on the same line or in the next cell of a table: "BLZ 370 400 44", "Sort code 20-45-77", "BIC COBADEFFXXX". They run first, because an account number often looks like a phone number |
 | `PatternDetector` | Fixed formats from the vocabularies: IBANs, phone numbers, national IDs, street addresses |
-| `LabeledValueDetector` | Values after a label: "Kundennummer: 4711", "Tel. 0221 123456", "geb. 12.03.1980" |
+| `LabeledValueDetector` | Other values after a label: "Kundennummer: 4711", "Tel. 0221 123456", "geb. 12.03.1980" |
 | `SplitIBANDetector` | An IBAN that OCR returned in two pieces |
 | `ShortPostcodeDetector` | Four-digit postcodes, only in an address context |
 | `NamePhraseDetector` | Names after a title, a letter opening or a label |
 | `AddressBlockNameDetector` | The name line of an address block |
-| `SuggestionDetector` | What AutoRedact's own model (`TrainedModel`) or the system's on-device language model (`SystemModel`) proposes, after strict checks: full names only, and nothing that touches an amount or a date |
+| `SuggestionDetector` | What AutoRedact's own model (`TrainedModel`) or the system's on-device language model (`SystemModel`) proposes, after strict checks: full names only, numbers and codes without plain words, and nothing that touches an amount, a date or a time |
 | `NameTaggerDetector` | Full names known to the system's small name tagger; the last resort when no model could be asked |
 | `RepeatedNameDetector` | Every further occurrence of a name that was found once |
 
@@ -81,7 +82,7 @@ When you write new sample documents, measure first and fix rules afterwards: the
 
 ## The model
 
-AutoRedact's own model is a small word tagger (a conditional random field of about 2.5 MB). It gives every piece
+AutoRedact's own model is a small word tagger (a conditional random field of about 3 MB). It gives every piece
 of a line a label: part of a name, an address, a bank detail, a contact detail, an identifying number, or nothing.
 It lives in `Sources/AutoRedactCore/Resources/AutoRedactModel.mlmodelc` and is trained with the package in
 `Training/`, which needs a Mac because it uses Create ML.
@@ -89,16 +90,21 @@ It lives in `Sources/AutoRedactCore/Resources/AutoRedactModel.mlmodelc` and is t
 - `Training/Data/names.txt` holds first names and surnames per language.
 - `Training/Data/templates.txt` holds lines as they appear in documents. `<...>` marks a name, `<a:...>` an address,
   `<b:...>` a bank detail, `<c:...>` a contact detail and `<i:...>` an identifying number. Placeholders such as
-  `{first}`, `{street}`, `{iban}`, `{phone}`, `{id}` or `{amount}` are filled with generated values. Lines without
-  marks teach the model what is not sensitive: amounts, dates, quantities, headings, company names.
-  Word lists for towns, streets, companies and labels are at the end of the file.
+  `{first}`, `{street}`, `{iban}`, `{blz}`, `{phone}`, `{id}`, `{amount}` or `{date}` are filled with generated values.
+  Lines without marks teach the model what is not personal: amounts, dates, quantities, headings, company names.
+  Word lists for towns, streets, companies, months and labels are at the end of the file.
+- A date is never marked in a template, not even a date of birth: the rule for birth labels finds that one. `{date}`,
+  `{month}`, `{years}` and `{time}` produce dates in every form a document uses ("14.01.2026", "14 January 2026",
+  "01/2026", "2025/26", "09:41"), so the model learns to leave all of them alone.
+- Four lines in nine have a person's name in them, however many templates there are for other things. New
+  templates for dates or numbers therefore do not leave the model with fewer names to learn from.
 - Every fourth name is an invented word, so the model learns from the position and shape of a name and not only
   from the list. One name in seven is kept out of training to measure how well it finds names it has never seen.
 
 To train and install a new model:
 
 ```bash
-cd Training && swift run -c release train-model crf 12000
+cd Training && swift run -c release train-model crf 20000
 ```
 
 ```bash
@@ -115,10 +121,13 @@ To try a model without installing it, set `AUTOREDACT_MODEL` to the path of its 
 benchmark as "candidate model". Set `AUTOREDACT_BENCHMARK_DETAILS` to a folder to get every miss and needless
 redaction per method as a text file, and `AUTOREDACT_SKIP_SYSTEM_MODEL` to leave out Apple's model, which is slow.
 
-Three things to keep in mind:
+Four things to keep in mind:
 
-- A model only proposes. `SuggestionDetector` decides, and it never redacts an amount, a quantity or a date on a
-  model's word. Keep it that way: the point of AutoRedact is that costs and dates stay readable.
+- A model only proposes. `SuggestionDetector` decides, and it never redacts an amount, a quantity, a date or a
+  time on a model's word. Keep it that way: the point of AutoRedact is that costs and dates stay readable.
+  `TrainedModelTests.testDatesStayInEveryFormAndPlace` checks it with several thousand lines in all languages,
+  for the rules alone and with the model. When you add a form of date, add it to that test as well.
+- The only date that is redacted is a date of birth after its label ("geb.", "date of birth"), by a rule.
 - The model's answers for borderline lines differ a little between system versions. Tests must not depend on
   one particular answer; `TrainedModelTests` shows how to check it tolerantly.
 - Do not tune rules, templates or name lists on the documents in `Corpus/*-final-check.txt`. They exist to show

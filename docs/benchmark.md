@@ -5,14 +5,14 @@ language model of Apple Intelligence, which add what the rules miss: names in ru
 with unusual labels, addresses in unusual forms. These tables compare the methods. Create them again
 with `scripts/benchmark.sh`.
 
-All 62 documents:
+All 63 documents:
 
 | Method | Found | Needed | Names | Addresses | Bank | Contact | Numbers | Time per page |
 |---|---|---|---|---|---|---|---|---|
-| Rules only |  72.0 % |  99.7 % |  43.2 % |  96.9 % | 100.0 % | 100.0 % |  94.3 % | 0.01 s |
-| Rules + system name tagger |  80.0 % |  99.4 % |  60.3 % |  96.9 % | 100.0 % | 100.0 % |  94.3 % | 0.01 s |
-| Rules + own model |  94.1 % |  98.2 % |  88.4 % |  98.6 % | 100.0 % | 100.0 % |  98.6 % | 0.01 s |
-| Rules + Apple language model |  96.3 % |  99.5 % |  93.7 % |  96.9 % | 100.0 % | 100.0 % | 100.0 % | 1.50 s |
+| Rules only |  72.3 % |  99.7 % |  43.5 % |  97.0 % | 100.0 % | 100.0 % |  94.3 % | 0.01 s |
+| Rules + system name tagger |  80.3 % |  99.4 % |  60.5 % |  97.0 % | 100.0 % | 100.0 % |  94.3 % | 0.01 s |
+| Rules + own model |  94.1 % |  98.9 % |  88.1 % |  98.7 % | 100.0 % | 100.0 % | 100.0 % | 0.01 s |
+| Rules + Apple language model |  96.4 % |  99.5 % |  93.7 % |  97.0 % | 100.0 % | 100.0 % | 100.0 % | 1.50 s |
 
 Only the final check, a set of documents written after the rules and models were finished:
 
@@ -20,7 +20,7 @@ Only the final check, a set of documents written after the rules and models were
 |---|---|---|---|---|---|---|---|
 | Rules only |  61.2 % |  98.6 % |  42.4 % | 100.0 % | 100.0 % | 100.0 % |  50.0 % |
 | Rules + system name tagger |  70.9 % |  97.1 % |  57.6 % | 100.0 % | 100.0 % | 100.0 % |  50.0 % |
-| Rules + own model |  93.1 % |  95.2 % |  89.3 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % |
+| Rules + own model |  91.8 % |  96.4 % |  87.1 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % |
 | Rules + Apple language model |  94.8 % |  99.0 % |  91.8 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % |
 
 - **Rules only**: fixed formats, labels, titles, greetings and address blocks.

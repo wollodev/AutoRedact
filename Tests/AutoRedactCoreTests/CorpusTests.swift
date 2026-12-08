@@ -8,7 +8,7 @@ import XCTest
 final class CorpusTests: XCTestCase {
     func testDetectionQuality() throws {
         let documents = try CorpusDocument.loadAll()
-        XCTAssertGreaterThanOrEqual(documents.count, 62)
+        XCTAssertGreaterThanOrEqual(documents.count, 63)
         let model = try XCTUnwrap(TrainedModel.bundled, "The name model is missing from the package resources.")
 
         // Measured the way every device can run it: rules plus AutoRedact's own model.

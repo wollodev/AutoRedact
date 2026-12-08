@@ -1,7 +1,7 @@
 /// Finds a value by the label in front of it: "Kundennummer: 4711", "Tel. 0221 123456", "geb. 12.03.1980".
 ///
-/// The value may follow on the same line, or stand in the next cell to the right or below when the
-/// label is alone on its line, as in forms and tables.
+/// The value may follow on the same line, or stand in the next cell when the label is alone on its
+/// line, as in forms and tables: to the right, or below when the label heads a column.
 struct LabeledValueDetector: SpanDetector {
     let category: RedactionCategory
     /// Alternation of the labels, matched case-insensitively.
@@ -24,11 +24,14 @@ struct LabeledValueDetector: SpanDetector {
                 hits.add(range, inLine: index, as: category)
             }
 
-            guard Regex.isMatch(labelAlone, line.text),
-                  let neighbor = page.nearestLine(.right, of: index) ?? page.nearestLine(.below, of: index) else { continue }
-            let neighborText = page.lines[neighbor].text
-            if let range = Regex.firstMatch(valueAtStart, in: neighborText, group: 1), accepts(neighborText[range]) {
-                hits.add(range, inLine: neighbor, as: category)
+            guard Regex.isMatch(labelAlone, line.text) else { continue }
+            // In the header row of a table the cell to the right is the next label, and the value stands below.
+            for neighbor in [page.nearestLine(.right, of: index), page.nearestLine(.below, of: index)].compactMap({ $0 }) {
+                let neighborText = page.lines[neighbor].text
+                if let range = Regex.firstMatch(valueAtStart, in: neighborText, group: 1), accepts(neighborText[range]) {
+                    hits.add(range, inLine: neighbor, as: category)
+                    break
+                }
             }
         }
     }
@@ -48,7 +51,21 @@ extension LabeledValueDetector {
         }
     }
 
+    /// The only dates that are redacted: a date of birth identifies a person.
     static func birthDates(_ lexicon: Lexicon) -> LabeledValueDetector {
-        LabeledValueDetector(category: .id, labels: lexicon.birthLabels, value: Patterns.date)
+        LabeledValueDetector(category: .id, labels: lexicon.birthLabels, value: lexicon.date)
+    }
+
+    /// Account numbers and the numbers of a bank: "Konto-Nr. 0532013000", "BLZ 370 400 44", "Sort code 20-45-77".
+    static func bankNumbers(_ lexicon: Lexicon) -> LabeledValueDetector {
+        LabeledValueDetector(category: .bank, labels: lexicon.bankLabels, value: Patterns.bankNumber) { value in
+            value.filter(\.isNumber).count >= 5 && !lexicon.touchesDateOrAmount(value)
+        }
+    }
+
+    /// The BIC of a bank: "BIC COBADEFFXXX", "SWIFT/BIC: WESTGB22".
+    static func bankCodes(_ lexicon: Lexicon) -> LabeledValueDetector {
+        LabeledValueDetector(category: .bank, labels: #"(?:BIC|SWIFT)(?:\s?[-/]\s?(?:BIC|SWIFT|Code))?(?:\sCode)?"#, value: Patterns.bic,
+                             accepts: { Patterns.isBIC($0) })
     }
 }

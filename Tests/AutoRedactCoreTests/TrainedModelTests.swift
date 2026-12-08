@@ -32,11 +32,15 @@ final class TrainedModelTests: XCTestCase {
             ("wohnhaft Kastanienallee 31, 28205 Bremen", "address Kastanienallee 31"),
             ("Current address: 57 Orchard Hill Road, Portland, OR 97205", "address 57 Orchard Hill Road"),
             ("Mevrouw Lotte Visser", "name Lotte Visser"),
+            ("BLZ 370 400 44", "bank 370 400 44"),
+            ("Bankverbindung: Konto 4711000 bei der Sparkasse (BLZ 12345678)", "bank 12345678"),
+            ("Sort code 20-45-77", "bank 20-45-77"),
+            ("Vorgang KD-2025-7781", "id KD-2025-7781"),
         ]
         let found = expected.filter { example in
             model.suggestions(in: example.line).contains { "\($0.category.rawValue) \($0.text)" == example.finding }
         }
-        XCTAssertGreaterThanOrEqual(found.count, 9, "Only found: \(found.map(\.finding))")
+        XCTAssertGreaterThanOrEqual(found.count, 12, "Only found: \(found.map(\.finding))")
         XCTAssertEqual(model.suggestions(in: ""), [])
     }
 
@@ -49,6 +53,70 @@ final class TrainedModelTests: XCTestCase {
             let findings = detector.analyze(pages: [[line]], suggestions: [model.suggestions(in: text)]).findings
             XCTAssertEqual(findings.map(\.text), [], text)
         }
+    }
+
+    /// Dates in every form, language and place. None of them may be redacted, with the rules alone or with
+    /// the model, and the model itself should rarely even propose one.
+    func testDatesStayInEveryFormAndPlace() throws {
+        let model = try XCTUnwrap(TrainedModel.bundled)
+        let detector = Detector()
+        var proposed = 0, lineCount = 0
+        for (language, contexts) in Self.dateContexts {
+            for date in Self.dates(language: language) {
+                for context in contexts {
+                    let text = context.replacingOccurrences(of: "#", with: date)
+                    let line = TextLine(text: text, rect: CGRect(x: 0.1, y: 0.1, width: 0.8, height: 0.02))
+                    let suggestions = model.suggestions(in: text)
+                    lineCount += 1
+                    if !suggestions.isEmpty { proposed += 1 }
+                    XCTAssertEqual(detector.analyze(pages: [[line]], suggestions: [[]]).findings.map(\.text), [], "rules: \(text)")
+                    XCTAssertEqual(detector.analyze(pages: [[line]], suggestions: [suggestions]).findings.map(\.text), [], "model: \(text)")
+                }
+            }
+        }
+        XCTAssertGreaterThan(lineCount, 3000)
+        XCTAssertLessThan(Double(proposed) / Double(lineCount), 0.02, "The model proposes dates on \(proposed) of \(lineCount) lines.")
+    }
+
+    private static let dateContexts: [String: [String]] = [
+        "de": ["#", "Datum: #", "Rechnungsdatum #", "Im #", "Am #", "Zum #", "Ab # gilt der neue Abschlag.", "Bis #", "Seit #", "vom # bis #", "Stand #",
+               "Köln, den #", "Köln, #", "Fällig am #", "Zeitraum # – #", "Am # erfolgte die Ablesung.", "Die Rechnung vom # ist offen.",
+               "Ihr Schreiben vom #", "# Lastschrift Stadtwerke -64,00", "Wertstellung #", "Vertragsbeginn #", "Im Monat # betrug der Verbrauch 312 kWh.",
+               "An der Abrechnung # ändert sich nichts.", "Auf dem Kontoauszug #", "Unterschrift, #"],
+        "en": ["#", "Date: #", "Invoice date #", "Due #", "On #", "From # to #", "from # until #", "As of #", "Since #", "Period # - #", "London, #",
+               "Statement date: #", "# Card payment -12.40", "Payment received on #. Thank you.", "Your tenancy began on #.", "Signed, #", "valid until #"],
+        "fr": ["#", "Date : #", "Le #", "Paris, le #", "Du # au #", "Échéance le #", "Période du # au #", "Facture du #", "à compter du #",
+               "depuis le #", "# Prélèvement -64,00", "Fait à Lyon, le #"],
+        "es": ["#", "Fecha: #", "El #", "Madrid, a #", "Del # al #", "Vencimiento #", "Periodo del # al #", "Factura de #", "desde el #",
+               "# Recibo -64,00", "En Madrid, a #"],
+        "it": ["#", "Data: #", "Il #", "Roma, #", "Dal # al #", "Scadenza #", "Periodo dal # al #", "Fattura del #", "a partire dal #",
+               "# Addebito -64,00", "Roma, lì #"],
+        "nl": ["#", "Datum: #", "Op #", "Amsterdam, #", "Van # tot #", "Vervaldatum #", "Periode # t/m #", "Factuur van #", "vanaf #", "sinds #",
+               "# Incasso -64,00"],
+    ]
+
+    private static func dates(language: String) -> [String] {
+        let months: [String: [String]] = [
+            "de": ["Januar", "März", "Mai", "August", "Dezember", "Jan.", "Okt.", "Dez."], "en": ["January", "March", "May", "August", "Jun", "Sept", "Dec"],
+            "fr": ["janvier", "mars", "août", "décembre", "févr.", "juil."], "es": ["enero", "marzo", "agosto", "diciembre", "sept."],
+            "it": ["gennaio", "marzo", "agosto", "dicembre", "ott."], "nl": ["januari", "maart", "mei", "augustus", "okt."],
+        ]
+        var dates: [String] = []
+        for (day, month, year) in [(14, 1, 2026), (3, 11, 1998), (31, 12, 2025), (5, 9, 2019)] {
+            let dd = String(format: "%02d", day), mm = String(format: "%02d", month), yy = String(format: "%02d", year % 100)
+            dates += ["\(dd).\(mm).\(year)", "\(day).\(month).\(year)", "\(dd).\(mm).\(yy)", "\(dd)/\(mm)/\(year)", "\(dd)-\(mm)-\(year)", "\(year)-\(mm)-\(dd)",
+                      "\(day)/\(month)/\(yy)", "\(mm)/\(year)", "\(mm).\(year)", "\(dd).\(mm).", "\(dd). \(mm). \(year)", "\(dd).\(mm).\(year) 09:41",
+                      "\(year)/\(year + 1)", "\(year)/\(String(format: "%02d", (year + 1) % 100))", "\(dd).\(mm).-\(dd).\(mm).\(year)"]
+            if language == "en" { dates += ["\(mm)/\(dd)/\(year)"] }
+        }
+        for (index, name) in (months[language] ?? []).enumerated() {
+            let day = [14, 3, 31, 5][index % 4], year = [2026, 1998, 2025, 2019][index % 4]
+            dates += ["\(name) \(year)", "\(day) \(name) \(year)", "\(day). \(name) \(year)"]
+            if language == "en" { dates += ["\(name) \(day), \(year)", "\(day)th \(name) \(year)"] }
+            if language == "es" { dates += ["\(day) de \(name) de \(year)", "\(name) de \(year)"] }
+            if language == "fr" { dates += ["1er \(name) \(year)"] }
+        }
+        return dates
     }
 
     func testChoicesOfDetectionMethod() async {

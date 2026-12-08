@@ -25,3 +25,22 @@ Die Miete ist auf das Konto {bank:DE02 3002 0900 0106 5310 65} bei der Targobank
 § 3 Kaution
 Der Mieter leistet eine Kaution in Höhe von 2.460,00 €.
 Dresden, den 01.09.2025
+
+# Rechnung mit Bankverbindung in einer Tabelle (DE)
+Malerbetrieb Sonnleitner · {address?:Gewerbering 14} · {address?:93047 Regensburg}
+Herrn {name:Valentin Oberhuber}
+{address:Am Weinberg 6}
+{address:93049 Regensburg}
+Rechnungsdatum | Leistungszeitraum | Kundennummer
+14.01.2026 | Dezember 2025 | {id:40-22871}
+Im Dezember 2025 wurden die Malerarbeiten im Treppenhaus ausgeführt.
+Am 12.12.2025 erfolgte die Abnahme, im Januar 2026 die Schlussrechnung.
+Malerarbeiten Treppenhaus | 18 Std. | 46,00 € | 828,00 €
+Material | 1 | 212,40 € | 212,40 €
+Rechnungsbetrag | 1.040,40 €
+Zahlbar bis 28.01.2026 ohne Abzug. Bei Zahlung bis zum 21.01.2026 gewähren wir 2 % Skonto.
+Bankverbindung
+Kontoinhaber | Kontonummer | BLZ | BIC
+{name?:Malerbetrieb Sonnleitner} | {bank:0481227300} | {bank:750 500 00} | {bank:BYLADEM1RBG}
+Sparkasse Regensburg, BLZ {bank:75050000}, Konto {bank:481227300}
+Geschäftsjahr 2025/2026 · Steuernummer {id?:244/271/50338}

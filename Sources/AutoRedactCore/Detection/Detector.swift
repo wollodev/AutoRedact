@@ -19,6 +19,9 @@ public struct Detector {
         self.lexicon = lexicon
         // The order matters: later detectors build on what earlier ones found.
         pageDetectors = [
+            // Bank labels first: an account number often looks like a phone number, and the label knows better.
+            LabeledValueDetector.bankNumbers(lexicon),
+            LabeledValueDetector.bankCodes(lexicon),
             PatternDetector(lexicon: lexicon),
             LabeledValueDetector.numbers(lexicon),
             LabeledValueDetector.phoneNumbers(lexicon),
@@ -76,7 +79,7 @@ public struct Detector {
         // At least four digits in a row, but not a year.
         let numberOrCode = #"[\p{L}\d]*\d{4,}[\p{L}\d]*|@"#
         let isOpen = page.lines.enumerated().map { index, line -> Bool in
-            let explained = hits.hits(inLine: index).map(\.range) + Patterns.amountsAndDates(in: line.text)
+            let explained = hits.hits(inLine: index).map(\.range) + lexicon.datesAndAmounts(in: line.text)
             return Regex.matches(numberOrCode, in: line.text).contains { candidate in
                 !Regex.isMatch(#"^(?:19|20)\d{2}$"#, String(line.text[candidate])) && !explained.contains { $0.overlaps(candidate) }
             }

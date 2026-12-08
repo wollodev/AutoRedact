@@ -62,9 +62,17 @@ struct LineGenerator {
             .map(\.element)
     }
 
+    /// The share of lines with a person's name in them. It is fixed, so that adding templates for
+    /// dates or numbers does not leave the model with fewer names to learn from.
+    private let shareOfLinesWithName = 45
+
     func lines(count: Int, language: String, using random: inout SeededGenerator) -> [LabeledLine] {
         let templates = data.list(language)
-        return (0..<count).map { _ in line(from: templates.randomElement(using: &random)!, language: language, using: &random) }
+        let withName = templates.filter { $0.contains("<{") }, withoutName = templates.filter { !$0.contains("<{") }
+        return (0..<count).map { _ in
+            let pool = Int.random(in: 0..<100, using: &random) < shareOfLinesWithName ? withName : withoutName
+            return line(from: (pool.isEmpty ? templates : pool).randomElement(using: &random)!, language: language, using: &random)
+        }
     }
 
     private func line(from template: String, language: String, using random: inout SeededGenerator) -> LabeledLine {
@@ -163,9 +171,47 @@ struct LineGenerator {
             if chance(15) { return amount }
             let isSymbolBefore = ["£", "$"].contains(currency) || (currency == "CHF" && chance(70)) || (currency == "€" && language == "nl") || chance(8)
             return isSymbolBefore ? currency + (currency.count > 1 || chance(30) ? " " : "") + amount : amount + " " + currency
+        // Dates come in every form a document may use, so the model learns to leave all of them alone.
         case "date":
-            let separator = language == "de" ? "." : language == "nl" ? "-" : "/"
-            return [String(Int.random(in: 1...28, using: &random)), String(Int.random(in: 1...12, using: &random)), (chance(50) ? "19" : "20") + digits(2)].joined(separator: separator)
+            let day = Int.random(in: 1...31, using: &random), month = Int.random(in: 1...12, using: &random)
+            let year = chance(75) ? "20" + pick(["1", "2"]) + digits(1) : (chance(50) ? "19" : "20") + digits(2)
+            func padded(_ number: Int) -> String { number < 10 ? "0\(number)" : String(number) }
+            let monthName = pick(data.list("\(language).month"))
+            let shortYear = String(year.suffix(2))
+            let ordinary = ["de": ".", "nl": "-"][language] ?? "/"
+            let numeric: [String] = [
+                padded(day) + ordinary + padded(month) + ordinary + year, padded(day) + ordinary + padded(month) + ordinary + year,
+                String(day) + ordinary + String(month) + ordinary + year, padded(day) + ordinary + padded(month) + ordinary + shortYear,
+                padded(day) + "." + padded(month) + "." + year, padded(day) + "/" + padded(month) + "/" + year, padded(day) + "-" + padded(month) + "-" + year,
+                year + "-" + padded(month) + "-" + padded(day), padded(day) + ". " + padded(month) + ". " + year, padded(day) + "." + padded(month) + ".",
+            ]
+            let written: [String]
+            switch language {
+            case "de": written = ["\(day). \(monthName) \(year)", "\(day). \(monthName) \(year)", "\(day).\(monthName) \(year)", "\(day) \(monthName) \(year)", "\(day). \(monthName)"]
+            case "en": written = ["\(day) \(monthName) \(year)", "\(monthName) \(day), \(year)", "\(monthName) \(day) \(year)", "\(day)\(pick(["st", "nd", "rd", "th"])) \(monthName) \(year)",
+                                  padded(month) + "/" + padded(day) + "/" + year, "\(day) \(monthName)"]
+            case "fr": written = ["\(day) \(monthName) \(year)", "\(day) \(monthName) \(year)", "1er \(monthName) \(year)", "\(day) \(monthName)"]
+            case "es": written = ["\(day) de \(monthName) de \(year)", "\(day) de \(monthName) de \(year)", "\(day) \(monthName) \(year)", "\(day) de \(monthName)"]
+            case "it": written = ["\(day) \(monthName) \(year)", "\(day) \(monthName) \(year)", "\(day)° \(monthName) \(year)", "\(day) \(monthName)"]
+            default: written = ["\(day) \(monthName) \(year)", "\(day) \(monthName) \(year)", "\(day) \(monthName)"]
+            }
+            return chance(65) ? pick(numeric) : pick(written)
+        // A month of a year: "Januar 2026", "Jan. 2026", "01/2026".
+        case "month":
+            let month = Int.random(in: 1...12, using: &random), year = "20" + pick(["1", "2"]) + digits(1)
+            let monthName = pick(data.list("\(language).month"))
+            let number = month < 10 ? "0\(month)" : String(month)
+            if chance(65) { return language == "es" && chance(50) ? "\(monthName) de \(year)" : "\(monthName) \(year)" }
+            return pick([number + "/" + year, number + "/" + year, number + "." + year, number + "-" + year, String(month) + "/" + year, year + "-" + number])
+        // Two years as a period: "2025/2026", "2024/25".
+        case "years":
+            let first = Int.random(in: 2010...2028, using: &random)
+            return pick(["\(first)/\(first + 1)", "\(first)/\(String(first + 1).suffix(2))", "\(first)-\(first + 1)", "\(first) / \(first + 1)", "\(first)–\(first + 1)"])
+        case "time":
+            let hour = Int.random(in: 0...23, using: &random), minute = Int.random(in: 0...59, using: &random)
+            func padded(_ number: Int) -> String { number < 10 ? "0\(number)" : String(number) }
+            let time = (chance(60) ? padded(hour) : String(hour)) + ":" + padded(minute)
+            return chance(12) ? time + ":" + padded(Int.random(in: 0...59, using: &random)) : time
 
         case "street":
             if chance(25) { return pick(data.list("\(language).street")) }
@@ -216,7 +262,18 @@ struct LineGenerator {
             if chance(25) { return compact }
             return stride(from: 0, to: compact.count, by: 4).map { String(compact.dropFirst($0).prefix(4)) }.joined(separator: " ")
         case "bic": return letters(4) + pick(["DE", "AT", "CH", "GB", "FR", "ES", "IT", "NL"]) + pick([letters(2), letters(1) + digits(1), digits(1) + letters(1)]) + (chance(50) ? pick(["XXX", letters(3), digits(3)]) : "")
-        case "account": return digits(Int.random(in: 8...10, using: &random))
+        case "account":
+            if chance(12) { return digits(3) + " " + digits(3) + " " + digits(Int.random(in: 2...4, using: &random)) }
+            return digits(Int.random(in: 7...11, using: &random))
+        // The number of a bank: the German Bankleitzahl has eight digits, the Austrian one five.
+        case "blz":
+            let number = digits(8)
+            if chance(8) { return digits(5) }
+            if chance(30) { return number.prefix(3) + " " + number.dropFirst(3).prefix(3) + " " + number.suffix(2) }
+            if chance(10) { return number.prefix(4) + " " + number.suffix(4) }
+            return number
+        // The shorter numbers of a bank and its branch in France, Spain and Italy.
+        case "bankcode": return digits(chance(50) ? 5 : 4)
         case "sortcode": return digits(2) + "-" + digits(2) + "-" + digits(2)
 
         case "phone":
@@ -237,6 +294,14 @@ struct LineGenerator {
             return pick([first + "." + last, String(first.prefix(1)) + "." + last, last, first + digits(2), "info", "service", "kontakt", last + "." + first]) + "@" + domain
 
         case "id":
+            // Numbers of contracts, claims and invoices often carry their year: "CL-2026-004418", "2026/00417".
+            // The year in them is no date.
+            if chance(14) {
+                let year = "20" + pick(["1", "2"]) + digits(1), number = digits(Int.random(in: 3...6, using: &random))
+                return pick([letters(2) + "-" + year + "-" + number, letters(2) + "-" + year + "-" + number, letters(3) + "-" + year + "-" + number,
+                             year + "-" + number, year + "/" + number, letters(2) + " " + year + "/" + number, letters(1) + year + number,
+                             letters(2) + "-" + number + "-" + year, letters(2) + "/" + year + "/" + number])
+            }
             return pick([digits(Int.random(in: 5...12, using: &random)), digits(3) + " " + digits(4) + " " + digits(3), letters(2) + "-" + digits(6),
                          digits(2) + "/" + digits(3) + "/" + digits(5), letters(1) + "-" + digits(7), letters(1) + digits(9), digits(1) + letters(3) + digits(10),
                          digits(3) + "." + digits(4) + "." + digits(4) + "." + digits(2), letters(2) + "-" + digits(4) + "-" + digits(5), digits(8) + letters(1),

@@ -1,11 +1,110 @@
 # Lines as they appear in bills, payslips, statements, contracts and letters.
 # <...> marks a person's name, <a:...> an address, <b:...> a bank detail, <c:...> a contact detail
 # and <i:...> a number that identifies a person or contract. Placeholders: {first} {last} {initial} {company} {street} {town}
-# {ziptown} {zip} {iban} {bic} {account} {sortcode} {email} {id} {idlabel}
-# {num} {amount} {date} {year} {phone} {word} {org}, {pseudo} (an invented word)
+# {ziptown} {zip} {iban} {bic} {account} {blz} {bankcode} {sortcode} {email} {id} {idlabel}
+# {num} {amount} {date} {month} {years} {time} {year} {phone} {word} {org}, {pseudo} (an invented word)
 # and {noun} (an invented ordinary word with a typical ending). Lines without <...> teach what is not a name.
+#
+# Dates are never marked, not even a date of birth: a rule finds that one by its label. The model
+# must learn that "14.01.2026", "March 2022" or "2025/26" are not personal, wherever they stand.
 
 [de]
+# A trade with a surname is a company, not a person.
+Der Monteur der Firma {org} {last} war vor Ort.
+ein Angebot von der Firma {org} {last}
+{date} Kartenzahlung {org} {last} -{amount}
+{date} Lastschrift {org} {first} {last} -{amount}
+{org} {last} · Inhaber <{first} {last}> · <a:{street}> · <a:{ziptown}>
+Bitte überweisen Sie an die {org} {last} GmbH.
+{org} {last}
+{last} {org}
+{last} & {last} {org}
+# Dates in every form, which stay, and bank details, which go.
+Tarif {pseudo} Flat M
+Tarif {pseudo} {word} L
+{pseudo} Flat S | {amount}
+Ihr Tarif: {pseudo} XL
+Paket {word} M
+Rechnung <i:{id}> vom {date}
+Vorgang <i:{id}>
+Schadennummer <i:{id}> | Schadentag {date}
+Datum: {date}
+Datum {date}
+Datum | {date}
+Rechnungsdatum: {date}
+Rechnungsdatum {date} | {idlabel} <i:{id}>
+{idlabel}: <i:{id}> | Datum: {date}
+{idlabel} <i:{id}> vom {date}
+{town}, {date}
+{town}, den {date}
+{town}, im {month}
+Leistungszeitraum: {month}
+Abrechnungsmonat {month}
+Abrechnung für {month}
+Abschlag ab {month} {amount}
+Im {month} wurden {num} Tage abgerechnet.
+Am {date} erfolgte die Ablesung.
+Zum {date} erhöht sich der Abschlag auf {amount}.
+Ihr Schreiben vom {date}
+Zahlbar bis {date} ohne Abzug
+Fällig am {date}
+Vertragsbeginn: {date}
+Mietbeginn {date}
+Stand: {date}
+Gültig bis {month}
+Gültig ab {date}
+Erstellt am {date} um {time} Uhr
+Druckdatum: {date} {time}
+Termin am {date} um {time} Uhr
+Kündigung zum {date}
+Buchungstag {date} | Wertstellung {date}
+{date} | {date} | {word} | {amount}
+{date} {date} {word} {amount}
+vom {date} bis zum {date} ({num} Tage)
+Zeitraum {month} - {month}
+Ablesedatum {date} | Zählerstand {num}
+Lieferdatum {date}
+Eintritt: {date}
+Ausstellungsdatum {date} | Gültig bis {date}
+Geschäftsjahr {years}
+Heizperiode {years}
+{word} {years}
+Kontoauszug {month} vom {date}
+{date}
+{month}
+{date} {time}
+Geburtsdatum: {date}
+geb. {date}
+<{first} {last}>, geb. {date}, <a:{street}>, <a:{ziptown}>
+wohnhaft seit {date} in der <a:{street}>
+<a:{street}>, <a:{ziptown}> seit {month}
+<a:{ziptown}>, den {date}
+Mietverhältnis <a:{street}> vom {date} bis {date}
+Die Wohnung <a:{street}> wurde am {date} übergeben.
+<{first} {last}> ist seit {date} Mieter.
+<{first} {last}> hat am {date} gekündigt.
+Unterschrift <{first} {last}>, {town}, {date}
+BLZ <b:{blz}>
+BLZ: <b:{blz}>
+Bankleitzahl: <b:{blz}>
+Bankleitzahl <b:{blz}>
+Bankleitzahl (BLZ): <b:{blz}>
+BLZ <b:{blz}> | Konto <b:{account}>
+BLZ <b:{blz}> Konto <b:{account}>
+Konto-Nr. <b:{account}> | BLZ <b:{blz}>
+Konto <b:{account}>, BLZ <b:{blz}>, {company}
+Kto. <b:{account}> BLZ <b:{blz}>
+Kto.-Nr.: <b:{account}> (BLZ <b:{blz}>)
+Kontonummer: <b:{account}>
+Konto-Nr.: <b:{account}>
+Bankverbindung: Sparkasse {town}, BLZ <b:{blz}>, Kto. <b:{account}>
+Bankverbindung: Konto <b:{account}> bei der Volksbank {town} (BLZ <b:{blz}>)
+Bitte überweisen Sie auf das Konto <b:{account}>, BLZ <b:{blz}>.
+BIC: <b:{bic}>
+BIC <b:{bic}>
+SWIFT/BIC: <b:{bic}>
+IBAN: <b:{iban}> | BIC: <b:{bic}> | Bank: Sparkasse {town}
+Kontoinhaber: <{first} {last}> | IBAN: <b:{iban}> | BLZ: <b:{blz}>
 {zip} {word}
 {zip} {noun}
 {year} {word}
@@ -64,8 +163,8 @@ Für Rückfragen bin ich unter <c:{email}> erreichbar.
 wohnhaft <a:{street}>, <a:{ziptown}>
 Lieferanschrift: <a:{street}>, <a:{ziptown}>
 Die Wohnung befindet sich in der <a:{street}> in {town}.
-Geburtsdatum: <i:{date}>
-<{first} {last}>, geboren am <i:{date}> in {town}
+Geburtsdatum: {date}
+<{first} {last}>, geboren am {date} in {town}
 Rechnungsdatum: {date} | Fällig am {date}
 {num} kWh x {amount} = {amount}
 {num} % Umsatzsteuer {amount}
@@ -160,8 +259,8 @@ Ansprechpartner: Herr <{last}> Tel. <c:{phone}>
 Ihr Ansprechpartner ist Frau <{first} {last}>.
 Bei Rückfragen erreichen Sie Herrn <{last}> unter <c:{phone}>
 Bei Fragen wenden Sie sich bitte an Frau <{first} {last}>.
-Versicherte Person: <{first} {last}>, geb. <i:{date}>
-Patientin: <{first} {last}>, geb. <i:{date}>
+Versicherte Person: <{first} {last}>, geb. {date}
+Patientin: <{first} {last}>, geb. {date}
 Patient <{first} {last}> wurde am {date} untersucht.
 Arbeitnehmer <{first} {last}> Personalnummer <i:{id}>
 Dienstnehmerin: <{first} {last}>
@@ -177,10 +276,10 @@ gez. <{last}>
 gez. <{first} {last}>, Hausverwaltung
 zwischen <{first} {last}>, <a:{street}>, <a:{ziptown}> und
 zwischen <{first}> und <{first} {last}>, <a:{street}>, <a:{ziptown}> – Vermieter –
-und Herrn <{first} {last}>, geboren am <i:{date}>, derzeit wohnhaft <a:{street}> – Mieter –
-Herr <{first} {last}>, geboren am <i:{date}>, wohnhaft in {town}
+und Herrn <{first} {last}>, geboren am {date}, derzeit wohnhaft <a:{street}> – Mieter –
+Herr <{first} {last}>, geboren am {date}, wohnhaft in {town}
 ich berichte über Frau <{last}>, die sich am {date} in meiner Sprechstunde vorstellte.
-wir berichten über Herrn <{first} {last}>, geb. <i:{date}>.
+wir berichten über Herrn <{first} {last}>, geb. {date}.
 {date} Überweisung <{first} {last}> {amount}
 {date} Dauerauftrag Miete <{first} {last}> -{amount}
 {date} Gutschrift von <{last} {first}> {amount}
@@ -248,6 +347,81 @@ Ihre Abrechnung für das Jahr {year}
 {date} Lastschrift {company} {amount}
 
 [en]
+# A trade with a surname is a company, not a person.
+The engineer from {last} {org} was on site.
+a quote from {pseudo} {pseudo} {org}
+{date} Card payment {last} {org} -{amount}
+{last} {org} LLC
+{pseudo} {org} LLC
+Payment to {last} {org} Ltd by bank transfer.
+{last} {org}
+{last} & {last} {org}
+# Dates in every form, which stay, and bank details, which go.
+Plan {pseudo} Flat M
+{pseudo} Unlimited L | {amount}
+Your plan: {pseudo} XL
+Package {word} S
+Claim <i:{id}> dated {date}
+Case <i:{id}>
+Date: {date}
+Date {date}
+Date | {date}
+Invoice date: {date}
+Invoice date {date} | {idlabel} <i:{id}>
+{idlabel}: <i:{id}> | Date: {date}
+{idlabel} <i:{id}> dated {date}
+{town}, {date}
+Billing period: {month}
+Statement for {month}
+Payment due {date}
+Due date: {date}
+Your letter of {date}
+As of {date}
+Valid until {month}
+Valid from {date}
+Printed on {date} at {time}
+Appointment on {date} at {time}
+Notice effective {date}
+Posted {date} | Value date {date}
+{date} | {date} | {word} | {amount}
+{date} {date} {word} {amount}
+from {date} to {date} ({num} days)
+Period {month} - {month}
+from {month} until {month}
+Meter read on {date} | Reading {num}
+Delivery date {date}
+Start date: {date}
+Issued {date} | Expires {date}
+Tax year {years}
+Financial year {years}
+{word} {years}
+Statement {month} dated {date}
+{date}
+{month}
+{date} {time}
+Date of birth: {date}
+DOB {date}
+<{first} {last}>, born {date}, <a:{street}>, <a:{ziptown}>
+has lived at <a:{street}> since {date}
+at <a:{street}>, <a:{ziptown}> from {month} until {month}.
+<a:{ziptown}> from {month}
+<a:{ziptown}>, {date}
+Tenancy at <a:{street}> from {date} to {date}
+The flat at <a:{street}> was handed over on {date}.
+<{first} {last}> has been a tenant since {date}.
+<{first} {last}> gave notice on {date}.
+Signed <{first} {last}>, {town}, {date}
+Sort code: <b:{sortcode}>
+Sort code <b:{sortcode}>
+Bank code <b:{blz}>
+Routing number: <b:{account}>
+Account no. <b:{account}> Sort code <b:{sortcode}>
+Bank: {company}, sort code <b:{sortcode}>, account <b:{account}>
+BIC: <b:{bic}>
+SWIFT code <b:{bic}>
+SWIFT/BIC: <b:{bic}>
+IBAN: <b:{iban}> | BIC: <b:{bic}> | Bank: {company}
+Account holder: <{first} {last}> | Sort code: <b:{sortcode}> | Account: <b:{account}>
 {zip} {word}
 {zip} {noun}
 {year} {word}
@@ -303,8 +477,8 @@ Email: <c:{email}>
 Current address: <a:{street}>, <a:{ziptown}>
 Bill to: <{first} {last}>, <a:{street}>, <a:{ziptown}>
 rented my flat at <a:{street}>, <a:{ziptown}> from {date}
-Date of birth: <i:{date}>
-DOB: <i:{date}> | SSN: <i:{id}>
+Date of birth: {date}
+DOB: {date} | SSN: <i:{id}>
 Invoice date: {date} | Due {date}
 {num} kWh x {amount} = {amount}
 {num}% VAT {amount}
@@ -384,7 +558,7 @@ Tenant: <{first} {last}>
 Account holder: <{first} {last}>
 Account name <{first} {last}>
 Employee: <{first} {last}> Employee No: <i:{id}>
-Patient: <{first} {last}> Date of birth: <i:{date}>
+Patient: <{first} {last}> Date of birth: {date}
 Patient name <{last}>, <{first}>
 Applicant: <{first} {last}>
 Policyholder <{first} {last}>
@@ -459,6 +633,75 @@ Monthly rent {amount} Security deposit {amount}
 Great Lakes Health Plan Member Services
 
 [fr]
+# A trade with a surname is a company, not a person.
+Le technicien de la société {org} {last} est passé.
+un devis de l'entreprise {org} {last}
+{date} Carte {org} {last} -{amount}
+{org} {last} SARL
+{org} {last}
+{date} Virement Salaire {org} {pseudo} {last} {amount}
+# Dates in every form, which stay, and bank details, which go.
+Forfait {pseudo} M
+{pseudo} Illimité L | {amount}
+Votre offre : {pseudo} XL
+Sinistre <i:{id}> du {date}
+Dossier <i:{id}>
+Date : {date}
+Date {date}
+Date | {date}
+Date de facture : {date}
+Date de facture {date} | {idlabel} <i:{id}>
+{idlabel} : <i:{id}> | Date : {date}
+{idlabel} <i:{id}> du {date}
+{town}, le {date}
+Fait à {town}, le {date}
+Période de facturation : {month}
+Relevé de {month}
+Échéance le {date}
+Date limite de paiement : {date}
+Votre courrier du {date}
+Valable jusqu'en {month}
+Valable à compter du {date}
+Imprimé le {date} à {time}
+Rendez-vous le {date} à {time}
+Résiliation au {date}
+Date d'opération {date} | Date de valeur {date}
+{date} | {date} | {word} | {amount}
+{date} {date} {word} {amount}
+du {date} au {date} ({num} jours)
+Période {month} - {month}
+de {month} à {month}
+Relevé du compteur le {date} | Index {num}
+Date de livraison {date}
+Date d'entrée : {date}
+Délivré le {date} | Expire le {date}
+Exercice {years}
+Saison de chauffe {years}
+{word} {years}
+Relevé {month} du {date}
+{date}
+{month}
+{date} {time}
+Date de naissance : {date}
+né le {date}
+<{first} {last}>, née le {date}, <a:{street}>, <a:{ziptown}>
+demeure au <a:{street}> depuis le {date}
+<a:{street}>, <a:{ziptown}> depuis {month}
+<a:{ziptown}>, le {date}
+Location du <a:{street}> du {date} au {date}
+L'appartement du <a:{street}> a été remis le {date}.
+<{first} {last}> est locataire depuis le {date}.
+<{first} {last}> a donné congé le {date}.
+Signé <{first} {last}>, {town}, le {date}
+Code banque <b:{bankcode}> Code guichet <b:{bankcode}> N° de compte <b:{account}> Clé RIB {num}
+Code banque : <b:{bankcode}>
+Code guichet : <b:{bankcode}>
+RIB : <b:{bankcode} {bankcode} {account} {bankcode}>
+BIC : <b:{bic}>
+BIC <b:{bic}>
+Code SWIFT : <b:{bic}>
+IBAN : <b:{iban}> | BIC : <b:{bic}> | Domiciliation : {company}
+Titulaire du compte : <{first} {last}> | IBAN : <b:{iban}>
 {zip} {word}
 {zip} {noun}
 {year} {word}
@@ -512,8 +755,8 @@ Courriel : <c:{email}>
 <{first} {last}>, <a:{street}>, <a:{ziptown}>
 demeurant <a:{street}>, <a:{ziptown}>,
 Logement : <a:{street}>, <a:{ziptown}>
-Date de naissance : <i:{date}>
-<{first} {last}>, né le <i:{date}> à {town}
+Date de naissance : {date}
+<{first} {last}>, né le {date} à {town}
 Date de la facture : {date} | Échéance le {date}
 {num} kWh x {amount} = {amount}
 TVA {num} % {amount}
@@ -584,12 +827,12 @@ Titulaire du compte : <{first} {last}>
 Salariée : Mme <{first} {last}>
 Salarié : M. <{first} {last}> Matricule : <i:{id}>
 Nom : <{last}> Prénom : <{first}>
-Patient : <{first} {last}>, né le <i:{date}>
+Patient : <{first} {last}>, né le {date}
 Assuré : <{first} {last}>
 Votre conseiller : <{first} {last}>, <c:{phone}>
 Votre interlocutrice est Mme <{first} {last}>.
 Pour toute question, contactez M. <{last}> au <c:{phone}>.
-Nous certifions que Monsieur <{first} {last}>, né le <i:{date}>,
+Nous certifions que Monsieur <{first} {last}>, né le {date},
 Je soussigné <{first} {last}>, demeurant <a:{street}>, <a:{ziptown}>,
 Entre les soussignés : Madame <{first} {last}>, bailleur, et Monsieur <{first} {last}>, locataire,
 Le bailleur, M. <{first} {last}>, loue au preneur le logement situé <a:{street}>.
@@ -649,6 +892,74 @@ Avis d'échéance Mars {year}
 Consommation heures pleines {num} kWh
 
 [es]
+# A trade with a surname is a company, not a person.
+El técnico de la empresa {org} {last} acudió al domicilio.
+un presupuesto de {org} {last}
+{date} Compra {org} {last} -{amount}
+{org} {last} S.L.
+{org} {last}
+# Dates in every form, which stay, and bank details, which go.
+Tarifa {pseudo} M
+{pseudo} Ilimitada L | {amount}
+Su tarifa: {pseudo} XL
+Siniestro <i:{id}> del {date}
+Expediente <i:{id}>
+Fecha: {date}
+Fecha {date}
+Fecha | {date}
+Fecha de factura: {date}
+Fecha de factura {date} | {idlabel} <i:{id}>
+{idlabel}: <i:{id}> | Fecha: {date}
+{idlabel} <i:{id}> de fecha {date}
+{town}, {date}
+En {town}, a {date}
+Periodo de facturación: {month}
+Extracto de {month}
+Vencimiento: {date}
+Fecha límite de pago: {date}
+Su escrito del {date}
+Válido hasta {month}
+Válido desde el {date}
+Impreso el {date} a las {time}
+Cita el {date} a las {time}
+Baja con efectos del {date}
+Fecha operación {date} | Fecha valor {date}
+{date} | {date} | {word} | {amount}
+{date} {date} {word} {amount}
+del {date} al {date} ({num} días)
+Periodo {month} - {month}
+de {month} a {month}
+Lectura del contador el {date} | Lectura {num}
+Fecha de entrega {date}
+Fecha de alta: {date}
+Expedido el {date} | Caduca el {date}
+Ejercicio {years}
+Temporada {years}
+{word} {years}
+Extracto {month} del {date}
+{date}
+{month}
+{date} {time}
+Fecha de nacimiento: {date}
+nacido el {date}
+<{first} {last}>, nacida el {date}, <a:{street}>, <a:{ziptown}>
+reside en <a:{street}> desde el {date}
+<a:{street}>, <a:{ziptown}> desde {month}
+<a:{ziptown}>, a {date}
+Arrendamiento de <a:{street}> del {date} al {date}
+La vivienda de <a:{street}> se entregó el {date}.
+<{first} {last}> es inquilino desde el {date}.
+<{first} {last} {last}> comunicó la baja el {date}.
+Firmado <{first} {last}>, {town}, {date}
+Entidad <b:{bankcode}> Oficina <b:{bankcode}> DC {num} Cuenta <b:{account}>
+CCC: <b:{bankcode} {bankcode} {account}>
+Código cuenta cliente: <b:{bankcode} {bankcode} {account}>
+Cuenta corriente: <b:{account}>
+BIC: <b:{bic}>
+BIC <b:{bic}>
+Código SWIFT: <b:{bic}>
+IBAN: <b:{iban}> | BIC: <b:{bic}> | Banco: {company}
+Titular de la cuenta: <{first} {last} {last}> | IBAN: <b:{iban}>
 {zip} {word}
 {zip} {noun}
 {year} {word}
@@ -702,8 +1013,8 @@ Correo: <c:{email}>
 <{first} {last}>, <a:{street}>, <a:{ziptown}>
 con domicilio en <a:{street}>, <a:{ziptown}>.
 La vivienda está situada en <a:{street}>, <a:{ziptown}>.
-Fecha de nacimiento: <i:{date}>
-<{first} {last}>, nacido el <i:{date}> en {town}
+Fecha de nacimiento: {date}
+<{first} {last}>, nacido el {date} en {town}
 Fecha de factura: {date} | Vencimiento {date}
 {num} kWh x {amount} = {amount}
 IVA {num} % {amount}
@@ -831,6 +1142,74 @@ Inscrita en el Registro Mercantil de {town}, Tomo {num}
 La fianza asciende a {amount} euros.
 
 [it]
+# A trade with a surname is a company, not a person.
+Il tecnico della ditta {org} {last} è intervenuto.
+un preventivo della ditta {org} {last}
+{date} Pagamento POS {org} {last} -{amount}
+{org} {last} S.r.l.
+{org} {last}
+# Dates in every form, which stay, and bank details, which go.
+Tariffa {pseudo} M
+{pseudo} Illimitato L | {amount}
+La sua offerta: {pseudo} XL
+Sinistro <i:{id}> del {date}
+Pratica <i:{id}>
+Data: {date}
+Data {date}
+Data | {date}
+Data fattura: {date}
+Data fattura {date} | {idlabel} <i:{id}>
+{idlabel}: <i:{id}> | Data: {date}
+{idlabel} <i:{id}> del {date}
+{town}, {date}
+{town}, lì {date}
+Periodo di fatturazione: {month}
+Estratto conto di {month}
+Scadenza: {date}
+Termine di pagamento: {date}
+Vostra lettera del {date}
+Valido fino a {month}
+Valido dal {date}
+Stampato il {date} alle {time}
+Appuntamento il {date} alle {time}
+Disdetta con effetto dal {date}
+Data operazione {date} | Data valuta {date}
+{date} | {date} | {word} | {amount}
+{date} {date} {word} {amount}
+dal {date} al {date} ({num} giorni)
+Periodo {month} - {month}
+da {month} a {month}
+Lettura del contatore il {date} | Lettura {num}
+Data di consegna {date}
+Data di assunzione: {date}
+Rilasciato il {date} | Scade il {date}
+Esercizio {years}
+Stagione termica {years}
+{word} {years}
+Estratto {month} del {date}
+{date}
+{month}
+{date} {time}
+Data di nascita: {date}
+nato il {date}
+<{first} {last}>, nata il {date}, <a:{street}>, <a:{ziptown}>
+residente in <a:{street}> dal {date}
+<a:{street}>, <a:{ziptown}> da {month}
+<a:{ziptown}>, {date}
+Locazione di <a:{street}> dal {date} al {date}
+L'appartamento di <a:{street}> è stato consegnato il {date}.
+<{first} {last}> è inquilino dal {date}.
+<{first} {last}> ha dato disdetta il {date}.
+Firmato <{first} {last}>, {town}, {date}
+ABI <b:{bankcode}> CAB <b:{bankcode}> C/C <b:{account}>
+ABI: <b:{bankcode}> | CAB: <b:{bankcode}>
+Conto corrente n. <b:{account}>
+C/C <b:{account}> presso {company}
+BIC: <b:{bic}>
+BIC <b:{bic}>
+BIC/SWIFT: <b:{bic}>
+IBAN: <b:{iban}> | BIC: <b:{bic}> | Banca: {company}
+Intestatario del conto: <{first} {last}> | IBAN: <b:{iban}>
 {zip} {word}
 {zip} {noun}
 {year} {word}
@@ -884,8 +1263,8 @@ E-mail: <c:{email}>
 <{first} {last}>, <a:{street}>, <a:{ziptown}>
 residente in <a:{street}>, <a:{ziptown}>
 l'immobile sito in <a:{street}>, <a:{ziptown}>.
-Data di nascita: <i:{date}>
-<{first} {last}>, nato il <i:{date}> a {town}
+Data di nascita: {date}
+<{first} {last}>, nato il {date} a {town}
 Data fattura: {date} | Scadenza {date}
 {num} kWh x {amount} = {amount}
 IVA {num} % {amount}
@@ -950,11 +1329,11 @@ Buongiorno <{first}>,
 Intestatario: <{first} {last}>
 Dipendente: <{first} {last}> Matricola: <i:{id}>
 Cognome e nome: <{last} {first}>
-Paziente: <{first} {last}>, nato il <i:{date}>
+Paziente: <{first} {last}>, nato il {date}
 Assicurato: <{first} {last}>
 Il Suo consulente è <{first} {last}>.
 Per informazioni contatti la Sig.ra <{last}> al numero <c:{phone}>.
-Il Sig. <{first} {last}>, nato a {town} il <i:{date}>, locatore,
+Il Sig. <{first} {last}>, nato a {town} il {date}, locatore,
 concede in locazione alla Sig.ra <{first} {last}>, conduttrice,
 Io sottoscritto <{first} {last}>, residente in <a:{street}>,
 Cordiali saluti, <{first} {last}>
@@ -1012,6 +1391,74 @@ Capitale sociale {amount} Registro Imprese di {town} n. {num}
 Deposito cauzionale: {amount} euro
 
 [nl]
+# A trade with a surname is a company, not a person.
+De monteur van {org} {last} is langs geweest.
+een offerte van {org} {last}
+{date} Betaling {org} {last} -{amount}
+{org} {last} B.V.
+{org} {last}
+Notulen van de vergadering van VvE De {pseudo}
+VvE {pseudo}
+# Dates in every form, which stay, and bank details, which go.
+Abonnement {pseudo} M
+{pseudo} Onbeperkt L | {amount}
+Uw bundel: {pseudo} XL
+Schade <i:{id}> van {date}
+Dossier <i:{id}>
+Datum: {date}
+Datum {date}
+Datum | {date}
+Factuurdatum: {date}
+Factuurdatum {date} | {idlabel} <i:{id}>
+{idlabel}: <i:{id}> | Datum: {date}
+{idlabel} <i:{id}> van {date}
+{town}, {date}
+Factuurperiode: {month}
+Afschrift van {month}
+Vervaldatum: {date}
+Uiterste betaaldatum: {date}
+Uw brief van {date}
+Geldig tot {month}
+Geldig vanaf {date}
+Afgedrukt op {date} om {time} uur
+Afspraak op {date} om {time} uur
+Opzegging per {date}
+Boekdatum {date} | Valutadatum {date}
+{date} | {date} | {word} | {amount}
+{date} {date} {word} {amount}
+van {date} tot {date} ({num} dagen)
+Periode {month} - {month}
+van {month} tot en met {month}
+Meteropname op {date} | Stand {num}
+Leverdatum {date}
+Datum in dienst: {date}
+Afgegeven op {date} | Geldig tot {date}
+Boekjaar {years}
+Stookseizoen {years}
+{word} {years}
+Afschrift {month} van {date}
+{date}
+{month}
+{date} {time}
+Geboortedatum: {date}
+geboren op {date}
+<{first} {last}>, geboren op {date}, <a:{street}>, <a:{ziptown}>
+woont sinds {date} aan de <a:{street}>
+<a:{street}>, <a:{ziptown}> sinds {month}
+<a:{ziptown}>, {date}
+Huur van <a:{street}> van {date} tot {date}
+De woning aan de <a:{street}> is op {date} opgeleverd.
+<{first} {last}> is sinds {date} huurder.
+<{first} {last}> heeft op {date} opgezegd.
+Getekend <{first} {last}>, {town}, {date}
+Rekeningnummer: <b:{account}>
+Bankrekening <b:{account}>
+Rekeningnr. <b:{account}> t.n.v. <{initial} {last}>
+BIC: <b:{bic}>
+BIC <b:{bic}>
+SWIFT/BIC: <b:{bic}>
+IBAN: <b:{iban}> | BIC: <b:{bic}> | Bank: {company}
+Rekeninghouder: <{first} {last}> | IBAN: <b:{iban}>
 {zip} {word}
 {zip} {noun}
 {year} {word}
@@ -1065,8 +1512,8 @@ E-mail: <c:{email}>
 <{first} {last}>, <a:{street}>, <a:{ziptown}>
 wonende te <a:{street}>, <a:{ziptown}>
 Het gehuurde: <a:{street}>, <a:{ziptown}>
-Geboortedatum: <i:{date}>
-<{first} {last}>, geboren op <i:{date}> te {town}
+Geboortedatum: {date}
+<{first} {last}>, geboren op {date} te {town}
 Factuurdatum: {date} | Vervaldatum {date}
 {num} kWh x {amount} = {amount}
 Btw {num} % {amount}
@@ -1135,7 +1582,7 @@ Verhuurder: <{first} {last}>, wonende te {town}
 Rekeninghouder: <{first} {last}>
 Werknemer: <{first} {last}> Personeelsnummer: <i:{id}>
 Naam: <{last}> Voornaam: <{first}>
-Betreft: mevrouw <{first} {last}>, geboren <i:{date}>
+Betreft: mevrouw <{first} {last}>, geboren {date}
 Verzekerde: <{first} {last}>
 Uw contactpersoon is <{first} {last}>.
 Voor vragen kunt u contact opnemen met mevrouw <{last}> via <c:{phone}>.
@@ -1411,3 +1858,27 @@ Codice_cliente Numero_contratto Codice_fiscale Numero_polizza Matricola N._prati
 
 [nl.idlabel]
 Klantnummer Contractnummer Polisnummer BSN Relatienummer Personeelsnummer Verzekerdenummer Dossiernummer Lidnummer Debiteurnummer Kenmerk
+
+[de.month]
+Januar Februar März April Mai Juni Juli August September Oktober November Dezember Jänner
+Jan. Feb. Mrz. Apr. Jun. Jul. Aug. Sept. Okt. Nov. Dez. Jan Feb Aug Sep Okt Nov Dez
+
+[en.month]
+January February March April May June July August September October November December
+Jan Feb Mar Apr Jun Jul Aug Sep Sept Oct Nov Dec Jan. Feb. Aug. Sept. Oct. Nov. Dec.
+
+[fr.month]
+janvier février mars avril mai juin juillet août septembre octobre novembre décembre
+janv. févr. avr. juil. sept. oct. nov. déc. Janvier Février Mars Avril Juin Juillet Septembre Octobre Novembre Décembre
+
+[es.month]
+enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre
+ene. feb. mar. abr. jun. jul. ago. sept. oct. nov. dic. Enero Marzo Abril Mayo Junio Julio Agosto Octubre Diciembre
+
+[it.month]
+gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre
+gen. feb. mar. apr. mag. giu. lug. ago. set. ott. nov. dic. Gennaio Marzo Aprile Maggio Giugno Luglio Ottobre Dicembre
+
+[nl.month]
+januari februari maart april mei juni juli augustus september oktober november december
+jan. feb. mrt. apr. jun. jul. aug. sep. okt. nov. dec. jan feb mrt aug sep okt nov dec

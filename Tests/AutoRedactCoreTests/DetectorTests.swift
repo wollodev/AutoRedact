@@ -299,4 +299,86 @@ final class DetectorTests: XCTestCase {
         let found = detect(["Kundennummer Rechnungsnummer 0000000000"])
         XCTAssertEqual(found, ["0000000000"])
     }
+
+    /// Lays rows out like a table: one row below the other, the cells of a row side by side.
+    private func findings(inTable rows: [[String]]) -> [String] {
+        let lines = rows.enumerated().flatMap { rowIndex, cells -> [TextLine] in
+            let width = 0.9 / Double(cells.count)
+            return cells.enumerated().map { column, text in
+                TextLine(text: text, rect: CGRect(x: 0.05 + width * Double(column), y: 0.05 + 0.022 * Double(rowIndex), width: width - 0.02, height: 0.014))
+            }
+        }
+        return Detector().detect(pages: [lines]).map { "\($0.category.rawValue) \($0.text)" }
+    }
+
+    func testBankNumbersAfterTheirLabel() {
+        let expected: [(line: String, numbers: [String])] = [
+            ("BLZ 370 400 44", ["370 400 44"]),
+            ("BLZ: 37040044", ["37040044"]),
+            ("BLZ.: 37040044", ["37040044"]),
+            ("BLZ:37040044", ["37040044"]),
+            ("Bankleitzahl 3704 0044", ["3704 0044"]),
+            ("Bankleitzahl (BLZ): 37040044", ["37040044"]),
+            ("Bankcode: 37040044", ["37040044"]),
+            ("Kto.-Nr. 4711000 (BLZ 37040044)", ["4711000", "37040044"]),
+            ("Konto-Nr.: 123 456 789 BLZ: 500 105 17 Bank: ING", ["123 456 789", "500 105 17"]),
+            ("Bankverbindung: Konto 4711000 bei der Sparkasse Musterstadt (BLZ 37040044)", ["4711000", "37040044"]),
+            ("Bank: Volksbank Musterstadt eG, Kontonr. 4711000, BLZ 370 400 44", ["4711000", "370 400 44"]),
+            // The Austrian Bankleitzahl has five digits and is no postcode with the next word as its town.
+            ("Bankleitzahl 12000 Kontonummer 51234567890", ["12000", "51234567890"]),
+            ("Sort code 20-45-77", ["20-45-77"]),
+            ("Routing No. 021000021", ["021000021"]),
+            ("Code banque 30004 Code guichet 00823", ["30004", "00823"]),
+            ("RIB : 30004 00823 00010123456 89", ["30004 00823 00010123456 89"]),
+            ("CCC: 2100 0418 45 0200051332", ["2100 0418 45 0200051332"]),
+            ("ABI 05428 CAB 11101 C/C 000000123456", ["05428", "11101", "000000123456"]),
+            ("Bankrekening 12.34.56.789", ["12.34.56.789"]),
+            ("SWIFT/BIC: COBADEFFXXX", ["COBADEFFXXX"]),
+        ]
+        for example in expected {
+            XCTAssertEqual(findings(inTable: [[example.line]]), example.numbers.map { "bank \($0)" }, example.line)
+        }
+    }
+
+    func testBankNumbersInTheCellsOfATable() {
+        // The label in one cell and the number in the next one.
+        XCTAssertEqual(findings(inTable: [["BLZ", "37040044"]]), ["bank 37040044"])
+        XCTAssertEqual(findings(inTable: [["Bankleitzahl", "370 400 44"]]), ["bank 370 400 44"])
+        XCTAssertEqual(findings(inTable: [["Bankleitzahl (BLZ):", "37040044"]]), ["bank 37040044"])
+        XCTAssertEqual(findings(inTable: [["BIC", "COBADEFFXXX"]]), ["bank COBADEFFXXX"])
+        XCTAssertEqual(findings(inTable: [["Sort code", "20-45-77"]]), ["bank 20-45-77"])
+        XCTAssertEqual(findings(inTable: [["Kontonummer", "0532013000"]]), ["bank 0532013000"])
+        // The label alone on a line and the number below it.
+        XCTAssertEqual(findings(inTable: [["Bankleitzahl"], ["37040044"]]), ["bank 37040044"])
+        // A header row: the cell to the right is the next label, the number stands below.
+        XCTAssertEqual(findings(inTable: [["Kontonummer", "BLZ", "BIC"], ["0532013000", "37040044", "COBADEFFXXX"]]),
+                       ["bank 0532013000", "bank 37040044", "bank COBADEFFXXX"])
+    }
+
+    func testBankLabelsWithoutABankNumber() {
+        // An amount, a date, a year or a word in capitals after the label is not a bank detail.
+        XCTAssertEqual(findings(inTable: [["Konto", "1.234,56 €"]]), [])
+        XCTAssertEqual(findings(inTable: [["Kontoauszug 12/2025 vom 31.12.2025"]]), [])
+        XCTAssertEqual(findings(inTable: [["Konto 2025"]]), [])
+        XCTAssertEqual(findings(inTable: [["IBAN", "BIC", "BANKNAME"]]), [])
+        XCTAssertEqual(findings(inTable: [["BIC RECHNUNG"]]), [])
+    }
+
+    func testDatesAreNoAddress() {
+        // "Am Hang 3" is a street. What follows "im" or "am" here is a month, a year or an ordinary word.
+        let found = detect([
+            "Im Januar 2026 wurden 31 Tage abgerechnet.", "Am April 2019 erfolgte die Ablesung.", "Im Jahr 2025 fielen Kosten an.",
+            "Im Zeitraum 2025", "Zum Jahresende 2025", "Auf dem Kontoauszug 14 März 2019", "An der Abrechnung 02.10.2025 ändert sich nichts.",
+            "Im Dez. 2025", "Am Montag 12 Uhr", "Im Anhang 3 finden Sie die Aufstellung.", "Am Standort 2 wurde abgelesen.",
+        ])
+        XCTAssertEqual(found, [])
+        XCTAssertEqual(detect(["wohnhaft Am Hang 3, 50667 Köln", "An der Alster 12", "Zur Mühle 4a"]),
+                       ["Am Hang 3", "50667 Köln", "An der Alster 12", "Zur Mühle 4a"])
+    }
+
+    func testOnlyADateOfBirthIsRedacted() {
+        let found = detect(["Geburtsdatum: 12.03.1980", "geboren am 12. März 1980 in Köln", "Date of birth: March 12, 1980",
+                            "Rechnungsdatum: 14.01.2026", "Eintritt: 01.03.2019", "Köln, den 3. März 2025", "Invoice date: January 14, 2026"])
+        XCTAssertEqual(found, ["12.03.1980", "12. März 1980", "March 12, 1980"])
+    }
 }

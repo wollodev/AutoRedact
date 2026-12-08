@@ -19,6 +19,11 @@ extension Vocabulary {
         ],
         phoneLabels: ["Telephone", "Cell", "Ph"],
         birthLabels: [#"date\sof\sbirth"#, #"D\.?O\.?B\.?"#, #"born(?:\son)?"#, #"birth\s?date"#],
+        // "Account number" is left to the number labels: on a bill it is the customer's number.
+        bankLabels: [#"Sort\s?code"#, #"Routing(?:\s(?:transit\s)?(?:number|no\b\.?|[#]))?"#, #"ABA(?:\s(?:number|no\b\.?))?"#,
+                     #"Bank\scode"#, #"(?-i:BSB)\b"#],
+        months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
+                 "December", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec"],
         titles: [#"Mr\b\.?"#, #"Mrs\b\.?"#, #"Ms\b\.?"#, "Miss", #"Mx\b\.?"#, "Messrs"],
         greetings: ["Dear", "Hello", "Hi"],
         nameConnectors: ["and"],

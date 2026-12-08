@@ -17,6 +17,9 @@ extension Vocabulary {
         ],
         phoneLabels: ["Telefono", #"Cellulare"#, #"Cell"#, "Recapito"],
         birthLabels: [#"data\sdi\snascita"#, #"nat[oa](?:\sa\s\p{Lu}[\p{L}'’\- ]{1,30}?)?\sil"#],
+        bankLabels: [#"(?-i:ABI)\b"#, #"(?-i:CAB)\b"#, #"C/C(?:\sn\b\.?)?"#, #"Conto\scorrente(?:\sn\b\.?)?"#],
+        months: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre",
+                 "novembre", "dicembre", "gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "sett", "ott", "nov", "dic"],
         titles: [
             #"Sig\.ra"#, #"Sig\.na"#, #"Sigg\."#, #"Sig\."#, "Signora", "Signorina", "Signor",
             #"Dott\.ssa"#, #"Dott\."#, #"Avv\."#, #"Geom\."#, #"Rag\."#, #"Prof\.ssa"#,

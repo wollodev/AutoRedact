@@ -8,8 +8,6 @@ extension Vocabulary {
         rules: [
             // IBAN: DE89 3704 0044 0532 0130 00
             PatternRule(.bank, #"\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){2,7}(?:\s?\d{1,3})?(?![A-Za-z0-9])"#),
-            // BIC: COBADEFFXXX
-            PatternRule(.bank, #"(?i)\b(?:BIC|SWIFT)(?:-Code)?\s*:?\s*([A-Z]{6}[A-Z0-9]{2}(?:[A-Z0-9]{3})?)\b"#, group: 1),
             // Card number: 1234 5678 9012 3456
             PatternRule(.bank, #"(?<![\d.,])(?:\d{4}[ \-]){3}\d{4}(?![\d.,]\d)"#),
             // E-mail address

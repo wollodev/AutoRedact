@@ -80,6 +80,46 @@ final class SuggestionTests: XCTestCase {
         XCTAssertEqual(added(by: guesses, in: text), [])
     }
 
+    func testDatesInEveryFormAreNeverRedactedOnAModelsWord() {
+        let text = ["Leistungszeitraum: Januar 2026", "Abrechnungsmonat 01/2026", "Heizperiode 2025/2026", "Erstellt am 2026-01-14 um 09:41:22",
+                    "Wertstellung 05.01.", "Statement period 1 Jan 2026 to 31 Jan 2026", "Datum: 14.0l.2026", "Bis Dez. 2025", "Köln, 11 Dez. 2025",
+                    "Fecha: 14 de enero de 2026", "Q3 2025", "Stand 14. Januar"]
+        let guesses = [Suggestion("Januar 2026", .id), Suggestion("01/2026", .id), Suggestion("01/2026", .contact), Suggestion("2025/2026", .id),
+                       Suggestion("2026-01-14", .contact), Suggestion("09:41:22", .id), Suggestion("2026-01-14 um 09:41:22", .bank),
+                       Suggestion("05.01.", .id), Suggestion("1 Jan 2026", .address), Suggestion("31 Jan 2026", .id), Suggestion("14.0l", .id),
+                       Suggestion("14.0l.2026", .id), Suggestion("Bis Dez", .name), Suggestion("11 Dez", .address), Suggestion("Köln, 11 Dez. 2025", .address),
+                       Suggestion("14 de enero de 2026", .id), Suggestion("Q3 2025", .id), Suggestion("14. Januar", .address)]
+        XCTAssertEqual(added(by: guesses, in: text), [])
+    }
+
+    func testWhatStandsBesideADateIsStillRedacted() {
+        // The model marks too much. The date is cut out, and so are the small words left over next to it.
+        let text = ["Mietverhältnis Wiesengrund 8 seit März 2022 bis 31.12.2025", "Vorgang 88213-B vom 14.01.2026", "Jan Petersen 2025 Miete"]
+        let guesses = [Suggestion("Wiesengrund 8 seit März 2022", .address), Suggestion("88213-B vom 14.01.2026", .id), Suggestion("Jan Petersen", .name)]
+        XCTAssertEqual(added(by: guesses, in: text), ["address Wiesengrund 8", "id 88213-B", "name Jan Petersen"])
+    }
+
+    func testSenderLineIsTakenApart() {
+        // The model calls the whole line an address. Only the street and the town are one.
+        let text = ["Malerbetrieb Sonnleitner · Wiesengrund 14 · Ortsteil Kiel 3"]
+        let guesses = [Suggestion("Malerbetrieb Sonnleitner · Wiesengrund 14 · Ortsteil Kiel 3", .address)]
+        XCTAssertEqual(added(by: guesses, in: text), ["address Ortsteil Kiel 3", "address Wiesengrund 14"])
+    }
+
+    func testNumbersAreRedactedWhateverTheModelCallsThem() {
+        // A policy number called an address, half a code, and a number with its label.
+        let text = ["Bitte nennen Sie stets CA-5521-0447.", "Betrifft den Vorgang TO-7741-2290 und 756.1234.5678.97", "Gutschrift auf IBAN 7731 1782 20"]
+        let guesses = [Suggestion("CA-5521-0447", .address), Suggestion("-7741-2290", .id), Suggestion("5678.97", .id), Suggestion("IBAN 7731 1782 20", .bank)]
+        XCTAssertEqual(added(by: guesses, in: text), ["bank 7731 1782 20", "id CA-5521-0447", "id TO-7741-2290"])
+    }
+
+    func testPlainWordsAreNoNumberOrAddress() {
+        let text = ["Nebenkostenabrechnung 2025", "Abrechnung 2024 2025", "Am Standort 2 wurde abgelesen.", "CIF B12345674", "Zählerstand 48213 kWh"]
+        let guesses = [Suggestion("Nebenkostenabrechnung 2025", .id), Suggestion("2024 2025", .id), Suggestion("Abrechnung 2024", .bank),
+                       Suggestion("Am Standort 2", .address), Suggestion("CIF B12345674", .address), Suggestion("48213 kWh", .id)]
+        XCTAssertEqual(added(by: guesses, in: text), [])
+    }
+
     func testSuggestionsThatAreNotInTheTextAreIgnored() {
         XCTAssertEqual(added(by: [Suggestion("DE89 3704 0044 0532 0130 00", .bank), Suggestion("Rosenweg 7a", .address)], in: ["Abschlag ab März"]), [])
     }
