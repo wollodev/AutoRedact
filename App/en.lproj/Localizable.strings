@@ -48,6 +48,10 @@
 "AutoRedact AI" = "AutoRedact AI";
 "Built into AutoRedact. Fast, and works on every device. Recommended." = "Built into AutoRedact. Fast, and works on every device. Recommended.";
 "Choose what finds personal data: AutoRedact AI, Apple Intelligence or rules only" = "Choose what finds personal data: AutoRedact AI, Apple Intelligence or rules only";
+"Settings" = "Settings";
+"Settings…" = "Settings…";
+"Crop Photos Automatically" = "Crop Photos Automatically";
+"A photo of a page is cropped to the page and straightened, as the document camera does. Applies to photos and images you add from now on." = "A photo of a page is cropped to the page and straightened, as the document camera does. Applies to photos and images you add from now on.";
 "Cancel" = "Cancel";
 "More" = "More";
 "Saves the redacted PDF" = "Saves the redacted PDF";

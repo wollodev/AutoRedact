@@ -84,7 +84,7 @@ struct EditorView: View {
                             Button("Choose Photos", systemImage: "photo.on.rectangle") { model.isPickingPhotos = true }
                             Button("Choose Files", systemImage: "folder") { model.isImporting = true }
                         }
-                        Button("Detection…", systemImage: "gearshape") { model.isShowingSettings = true }
+                        Button("Settings…", systemImage: "gearshape") { model.isShowingSettings = true }
                     }
                     if model.isExporting {
                         ProgressView()

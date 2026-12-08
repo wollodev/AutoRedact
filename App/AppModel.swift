@@ -43,6 +43,14 @@ final class AppModel {
     /// The chosen way, or the standard one if the chosen one is not available at the moment.
     var effectiveDetectionMethod: DetectionMethod { detectionMethod.isAvailable ? detectionMethod : .standard }
 
+    /// Whether a photo of a page is cropped to the page and straightened when it is added, as the
+    /// document camera does with its own pictures. Used on iOS, where the photos come from. Switching
+    /// it changes nothing about the pages that are already open.
+    var cropsPhotos: Bool = UserDefaults.standard.object(forKey: AppModel.cropsPhotosKey) as? Bool ?? true {
+        didSet { UserDefaults.standard.set(cropsPhotos, forKey: AppModel.cropsPhotosKey) }
+    }
+
+    private static let cropsPhotosKey = "cropsPhotos"
     private static let detectionMethodKey = "nameDetection" // the name it had when only names were covered
     private static var storedDetectionMethod: DetectionMethod {
         let stored = UserDefaults.standard.string(forKey: detectionMethodKey).flatMap(DetectionMethod.init(rawValue:))
@@ -88,15 +96,31 @@ final class AppModel {
             return (try? FileManager.default.copyItem(at: url, to: copy)) != nil ? .file(copy) : nil
         }
         folders.append(folder)
-        start(inputs, name: first.deletingPathExtension().lastPathComponent, append: append, folder: folder)
+        start(inputs, name: first.deletingPathExtension().lastPathComponent, append: append, folder: folder, mayBePhotos: true)
     }
 
-    private func start(_ newInputs: [DocumentInput], name: String, append: Bool, folder: URL? = nil) {
+    /// - Parameter mayBePhotos: Whether there may be photos of pages among the inputs, to be cropped
+    ///   first (see `cropsPhotos`). Not the pages from the document camera, which crops them itself.
+    private func start(_ newInputs: [DocumentInput], name: String, append: Bool, folder: URL? = nil, mayBePhotos: Bool = false) {
         guard !newInputs.isEmpty else {
             errorMessage = LoadError.unreadable.localizedDescription
             phase = pages.isEmpty ? .empty : .ready
             return
         }
+        #if os(iOS)
+        if mayBePhotos, cropsPhotos {
+            phase = .processing
+            progress = nil
+            Task {
+                // The cropped pictures take the place of the photos, also when the document is analyzed again.
+                let cropped = await Task.detached(priority: .userInitiated) {
+                    newInputs.map { input in autoreleasepool { DocumentCropper.cropped(input) } }
+                }.value
+                start(cropped, name: name, append: append, folder: folder)
+            }
+            return
+        }
+        #endif
         analyze(newInputs) { [self] document in
             if append {
                 // Findings of the new pages point behind the pages that are already there.
@@ -233,7 +257,7 @@ final class AppModel {
             for item in items {
                 if let data = try? await item.loadTransferable(type: Data.self) { inputs.append(.imageData(data)) }
             }
-            start(inputs, name: defaultName, append: append)
+            start(inputs, name: defaultName, append: append, mayBePhotos: true)
         }
     }
 

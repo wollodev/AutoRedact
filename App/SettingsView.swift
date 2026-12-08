@@ -19,17 +19,20 @@ extension DetectionMethod {
     }
 }
 
-/// Lets the user choose what supports the fixed rules in finding personal data.
+/// Lets the user choose what supports the fixed rules in finding personal data and, on iOS, whether
+/// photos of a page are cropped to the page.
 ///
-/// The choice only takes effect with "Done". Until then it is a selection in this sheet, so trying
+/// The choices only take effect with "Done". Until then they are a selection in this sheet, so trying
 /// the options does not start a new analysis, and "Cancel" or an unchanged choice does nothing.
 struct SettingsView: View {
     @Bindable var model: AppModel
     @State private var selection: DetectionMethod
+    @State private var cropsPhotos: Bool
 
     init(model: AppModel) {
         self.model = model
         _selection = State(initialValue: model.detectionMethod)
+        _cropsPhotos = State(initialValue: model.cropsPhotos)
     }
 
     private let choices: [DetectionMethod] = [.trainedModel, .systemModel, .rules]
@@ -68,8 +71,13 @@ struct SettingsView: View {
             } footer: {
                 Text(note)
             }
+            Section {
+                Toggle("Crop Photos Automatically", isOn: $cropsPhotos)
+            } footer: {
+                Text("A photo of a page is cropped to the page and straightened, as the document camera does. Applies to photos and images you add from now on.")
+            }
         }
-        .navigationTitle("Detection")
+        .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             // The X discards the selection, the checkmark applies it.
@@ -82,6 +90,7 @@ struct SettingsView: View {
     /// Applies the selection. The model analyzes the open document again only if the choice changed.
     private func confirm() {
         model.isShowingSettings = false
+        if cropsPhotos != model.cropsPhotos { model.cropsPhotos = cropsPhotos }
         if selection != model.detectionMethod { model.detectionMethod = selection }
     }
 

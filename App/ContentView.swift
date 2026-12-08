@@ -38,7 +38,6 @@ struct ContentView: View {
                 SettingsView(model: model)
                 #else
                 NavigationStack { SettingsView(model: model) }
-                    .presentationDetents([.medium, .large])
                 #endif
             }
             .alert("Error", isPresented: Binding(get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } })) {
@@ -72,10 +71,15 @@ struct ContentView: View {
         #endif
     }
 
-    /// The gear in the toolbar, on every screen: choose the detection method.
+    /// The gear in the toolbar, on every screen: choose the detection method and, on iOS, whether
+    /// photos are cropped.
     private var settingsButton: some View {
+        #if os(iOS)
+        Button("Settings", systemImage: "gearshape") { model.isShowingSettings = true }
+        #else
         Button("Detection", systemImage: "gearshape") { model.isShowingSettings = true }
             .help("Choose what finds personal data: AutoRedact AI, Apple Intelligence or rules only")
+        #endif
     }
 
     @ViewBuilder
