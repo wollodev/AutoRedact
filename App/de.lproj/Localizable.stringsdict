@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Plural forms of the line below the document's name, such as "3 pages · 19 redactions".
+     English leaves them to automatic grammar agreement, which does not know every word of the other languages. -->
+<plist version="1.0">
+	<dict>
+		<key>^[%lld page](inflect: true) · ^[%lld redaction](inflect: true)</key>
+		<dict>
+			<key>NSStringLocalizedFormatKey</key>
+			<string>%1$#@pages@ · %2$#@redactions@</string>
+			<key>pages</key>
+			<dict>
+				<key>NSStringFormatSpecTypeKey</key>
+				<string>NSStringPluralRuleType</string>
+				<key>NSStringFormatValueTypeKey</key>
+				<string>lld</string>
+				<key>one</key>
+				<string>%lld Seite</string>
+				<key>other</key>
+				<string>%lld Seiten</string>
+			</dict>
+			<key>redactions</key>
+			<dict>
+				<key>NSStringFormatSpecTypeKey</key>
+				<string>NSStringPluralRuleType</string>
+				<key>NSStringFormatValueTypeKey</key>
+				<string>lld</string>
+				<key>one</key>
+				<string>%lld Schwärzung</string>
+				<key>other</key>
+				<string>%lld Schwärzungen</string>
+			</dict>
+		</dict>
+	</dict>
+</plist>

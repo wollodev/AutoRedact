@@ -148,10 +148,11 @@ UI strings are in `App/<language>.lproj/`. The keys are always the English texts
 | File | Content |
 |---|---|
 | `Localizable.strings` | The app's own texts |
+| `Localizable.stringsdict` | The plural forms of the line "3 pages · 19 redactions" |
 | `Core.strings` | Texts from the shared library (category names, error messages) |
 | `InfoPlist.strings` | System prompts such as the camera permission |
 
-To add a language, copy `App/en.lproj`, translate the values, and add the language code to `knownRegions` in the Xcode project.
+To add a language, copy the folder of another translation such as `App/de.lproj`, translate the values, and add the language code to `knownRegions` in the Xcode project.
 
 ## Releases
 

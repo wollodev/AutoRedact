@@ -38,7 +38,7 @@ Everything runs on your device. No document, text or image ever leaves it.
 - **Works on scans and photos**: text is read with on-device OCR, so photos and image-only PDFs work like digital PDFs. On iPhone and iPad you can scan with the camera or pick photos, and a photo of a page is cropped to the page and straightened.
 - **Review before export**: every finding is listed and marked on the page. Click or tap a marker to keep that text visible, click or tap any other text to redact it, or drag on the page to add a redaction of your own.
 - **Real redaction**: the exported PDF contains only page images with the black boxes burned in. There is no hidden text layer, and the original's metadata is not carried over.
-- **Six document languages**: German, English, French, Spanish, Italian and Dutch. The apps themselves are available in English and German.
+- **Six document languages**: German, English, French, Spanish, Italian and Dutch. The apps themselves are available in the same six languages.
 - **For scripts and for Claude**: a command-line tool, and a local MCP server that lets Claude redact a document before it reads it.
 
 ## Limitations

@@ -1,0 +1,19 @@
+/* Strings used by AutoRedactCore. Keys are the English texts. */
+
+"Names" = "Nombres";
+"Addresses" = "Direcciones";
+"Bank details" = "Datos bancarios";
+"Contact" = "Contacto";
+"Numbers & IDs" = "Números e identificadores";
+"QR & barcodes" = "Códigos QR y de barras";
+"Faces" = "Caras";
+"Signatures" = "Firmas";
+"Manual" = "Manual";
+"QR code" = "Código QR";
+"Barcode" = "Código de barras";
+"Face" = "Cara";
+"Signature" = "Firma";
+"This file format is not supported. Please choose a PDF or an image." = "Este formato de archivo no es compatible. Elige un PDF o una imagen.";
+"The file could not be read." = "No se ha podido leer el archivo.";
+"The PDF is password-protected." = "El PDF está protegido con contraseña.";
+"The export failed." = "La exportación ha fallado.";
