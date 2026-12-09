@@ -10,7 +10,7 @@ AutoRedact is an app for macOS and iOS that automatically blacks out personal in
 
 Everything runs on your device. No document, text or image ever leaves it.
 
-![AutoRedact showing detected information in a sample document](docs/screenshot.jpg)
+![AutoRedact on the Mac: a document is opened, the personal data in it is marked, one marker is switched off with a click, and the preview shows the rest blacked out](docs/demo-mac.gif)
 
 | Original | Redacted |
 |---|---|
@@ -60,7 +60,7 @@ The release also contains a zip with the command-line tool and the MCP server. T
 
 Both apps are built from one Xcode project with a single app target for Mac, iPhone and iPad.
 
-<img src="docs/screenshot-ios.jpg" alt="AutoRedact on iPhone" width="300">
+<img src="docs/demo-ios.gif" alt="AutoRedact on iPhone: a photo of a page is chosen, the personal data in it is marked and listed, and the preview shows it blacked out" width="300">
 
 Open the project:
 
