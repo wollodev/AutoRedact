@@ -33,7 +33,6 @@ struct EditorView: View {
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     Text("Click a marker to toggle it. Click any text to redact it, or drag on the page to add your own.")
                         .font(.caption).foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 16).padding(.vertical, 10)
                         .background(.bar)
