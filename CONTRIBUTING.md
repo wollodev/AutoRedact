@@ -157,7 +157,7 @@ To add a language, copy `App/en.lproj`, translate the values, and add the langua
 
 Releases are published by the maintainer with the "Release" workflow in the Actions tab, which asks for a version number such as `0.2.0`. It runs the tests, builds the macOS app as a universal disk image and the command-line tools as a zip, and publishes them as GitHub release `v0.2.0`. To build the same files locally, run `scripts/package-release.sh 0.2.0`; they end up in `dist/`.
 
-The workflow signs the app and the tools with a Developer ID certificate and has Apple notarize them, so they open without a warning. It takes what it needs from five repository secrets:
+The workflow signs the app and the tools with a Developer ID certificate and has Apple notarize them, so they open without a warning. It takes what it needs from six repository secrets:
 
 | Secret | What it holds |
 |---|---|
@@ -166,8 +166,18 @@ The workflow signs the app and the tools with a Developer ID certificate and has
 | `NOTARY_KEY_P8` | An App Store Connect API key (the `.p8` file) for the notary service |
 | `NOTARY_KEY_ID` | The ID of that key |
 | `NOTARY_ISSUER_ID` | The issuer ID shown above the keys in App Store Connect |
+| `SPARKLE_PRIVATE_KEY` | The private key that signs updates, as Sparkle's `generate_keys -x` exports it |
 
 Without the certificate the release is signed ad hoc, without the key it is not notarized; the release notes then say how to open the app anyway. Built locally, the files are always signed ad hoc unless the same values are in the environment (see the top of the script).
+
+### Updates of the Mac app
+
+The Mac app updates itself with [Sparkle](https://sparkle-project.org). The release script writes `appcast.xml`, a small feed that names the new version, its build number and the disk image, and publishes it with the other release files. An installed app reads the feed of the latest release (`releases/latest/download/appcast.xml`) about once a day at launch. If the build number there is higher than its own, it offers the update, downloads the disk image and replaces itself.
+
+- The build number is the number of the workflow run, so it grows with every release. A release built by hand needs a build number above the last one: `scripts/package-release.sh 0.9.0 120`.
+- The feed holds a signature of the disk image, made with `SPARKLE_PRIVATE_KEY`. The app checks it against the public key in `Config/Info.plist` (`SUPublicEDKey`) before it installs anything. Without the secret the app is built without its updater and no feed is written, so installed apps do not hear about that release.
+- Only the release script gives the app the address of the feed. An app built from source, in Xcode or with `scripts/build-app.sh`, has no updater and no "Check for Updates…" menu item.
+- A prerelease is not the "latest" release on GitHub, so installed apps do not see it.
 
 ## Reporting problems
 

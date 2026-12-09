@@ -9,5 +9,12 @@
         <key>LSHandlerRank</key><string>Alternate</string>
         <key>LSItemContentTypes</key><array><string>com.adobe.pdf</string><string>public.image</string></array>
     </dict></array>
+    <!-- Updates of the Mac app with Sparkle. The release script fills in the address of the update feed;
+         a build from source has none and does not update itself. iOS ignores these keys. -->
+    <key>SUFeedURL</key><string>$(SPARKLE_FEED_URL)</string>
+    <!-- Check without asking for permission first. Nothing but the request for the feed is sent. -->
+    <key>SUEnableAutomaticChecks</key><true/>
+    <!-- The public half of the key that signs updates. The private half is the secret SPARKLE_PRIVATE_KEY. -->
+    <key>SUPublicEDKey</key><string>YL7sjulFaxqpcK8FGA9TNaTWy95k9lloFnhAdmyKADA=</string>
 </dict>
 </plist>

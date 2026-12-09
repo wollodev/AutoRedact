@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A1A1A1A10000000000000002 /* AutoRedactCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1A1A10000000000000003 /* AutoRedactCore */; };
+		A1A1A1A10000000000000016 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; platformFilters = (macos, ); productRef = A1A1A1A10000000000000017 /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,6 +31,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1A1A1A10000000000000002 /* AutoRedactCore in Frameworks */,
+				A1A1A1A10000000000000016 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -83,6 +85,7 @@
 			name = AutoRedact;
 			packageProductDependencies = (
 				A1A1A1A10000000000000003 /* AutoRedactCore */,
+				A1A1A1A10000000000000017 /* Sparkle */,
 			);
 			productName = AutoRedact;
 			productReference = A1A1A1A10000000000000001 /* AutoRedact.app */;
@@ -115,6 +118,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				A1A1A1A1000000000000000F /* XCLocalSwiftPackageReference "." */,
+				A1A1A1A10000000000000018 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A1A1A1A10000000000000007 /* Products */;
@@ -283,10 +287,26 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		A1A1A1A10000000000000018 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.10.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		A1A1A1A10000000000000003 /* AutoRedactCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = AutoRedactCore;
+		};
+		A1A1A1A10000000000000017 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1A1A1A10000000000000018 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

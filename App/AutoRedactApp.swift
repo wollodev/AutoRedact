@@ -15,6 +15,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 struct AutoRedactApp: App {
     #if os(macOS)
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    /// Nil in a build from source, which does not update itself. See `Updater`.
+    private let updater = Updater()
     #endif
     @State private var model = AppModel.shared
 
@@ -24,6 +26,9 @@ struct AutoRedactApp: App {
             content.frame(minWidth: 900, minHeight: 620)
         }
         .commands {
+            CommandGroup(after: .appInfo) {
+                if let updater { CheckForUpdatesButton(updater: updater) }
+            }
             CommandGroup(replacing: .newItem) {
                 Button("New") { model.close() }.keyboardShortcut("n").disabled(!model.hasDocument)
                 Button("Open…") { model.isImporting = true }.keyboardShortcut("o")

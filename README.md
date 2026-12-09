@@ -47,6 +47,8 @@ Get the latest macOS version from the [releases page](https://github.com/wollode
 
 The app is signed and notarized by Apple, so it opens without a warning.
 
+From then on the Mac app keeps itself up to date: about once a day, when it starts, it asks GitHub whether a newer version exists and offers to download and install it. You can also check yourself with **AutoRedact > Check for Updates…**. The request says nothing about you or your documents. An app built from source does not update itself.
+
 The release also contains a zip with the command-line tool and the MCP server. The iOS app is not distributed yet; build it from source with Xcode.
 
 ## Requirements

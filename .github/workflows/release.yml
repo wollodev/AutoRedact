@@ -84,7 +84,13 @@ jobs:
         env:
           NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
           NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
-        run: scripts/package-release.sh "$VERSION" "${{ github.run_number }}"
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        # The run number is the build number. Installed apps compare it to find out whether this release is newer.
+        run: |
+          if [ -z "$SPARKLE_PRIVATE_KEY" ]; then
+            echo "::warning::No update signing key in the repository secrets. The app is built without its updater, and installed apps will not be told about this release."
+          fi
+          scripts/package-release.sh "$VERSION" "${{ github.run_number }}"
       - name: Remove signing material
         if: always()
         run: |
