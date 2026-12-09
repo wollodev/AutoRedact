@@ -47,6 +47,10 @@ struct Vocabulary {
     var greetings: [String] = []
     /// Plain words that join two names: "und", "and", "&".
     var nameConnectors: [String] = []
+    /// Words that say where someone signs: "Unterschrift", "Signature", "Firma".
+    var signatureWords: [String] = []
+    /// What a letter ends with, just above the signature: "Mit freundlichen Grüßen", "Kind regards".
+    var closings: [String] = []
 
     /// Fixed formats: phone numbers, national ID numbers, street addresses, postcodes.
     var rules: [PatternRule] = []
@@ -77,6 +81,9 @@ struct Lexicon {
     let titles: String
     let greetings: String
     let nameConnectors: String
+    /// Matches a word that says where someone signs, or the closing of a letter. Case-insensitive.
+    let signatureWord: String
+    let closing: String
 
     /// A calendar date in digits or with the month as a word: "12.03.1980", "12 March 1980".
     let date: String
@@ -102,6 +109,8 @@ struct Lexicon {
         greetings = Regex.anyOf(vocabularies.flatMap(\.greetings))
         connectorWords = Set(vocabularies.flatMap(\.nameConnectors))
         nameConnectors = Regex.anyOf(words: connectorWords.sorted())
+        signatureWord = "(?i)(?<!\\p{L})" + Regex.anyOf(vocabularies.flatMap(\.signatureWords)) + "(?!\\p{L})"
+        closing = "(?i)(?<!\\p{L})" + Regex.anyOf(vocabularies.flatMap(\.closings)) + "(?!\\p{L})"
         stopWords = vocabularies.reduce(into: Set<String>()) { $0.formUnion($1.stopWords) }
     }
 

@@ -31,7 +31,10 @@ final class AppModel {
     /// How far the running analysis has come.
     var progress: PipelineProgress?
 
-    /// What supports the rules. The choice is remembered and applied to the open document at once.
+    /// The words of every page, so that any of them can be redacted with a click.
+    private(set) var words: [[TextWord]] = []
+
+    /// Which model supports the rules. The choice is remembered and applied to the open document at once.
     var detectionMethod: DetectionMethod = AppModel.storedDetectionMethod {
         didSet {
             guard detectionMethod != oldValue else { return }
@@ -40,8 +43,16 @@ final class AppModel {
         }
     }
 
-    /// The chosen way, or the standard one if the chosen one is not available at the moment.
-    var effectiveDetectionMethod: DetectionMethod { detectionMethod.isAvailable ? detectionMethod : .standard }
+    /// Whether the user has been asked which model to use. That happens once, in a dialog on the
+    /// start screen the first time the app is opened.
+    var hasChosenDetectionMethod: Bool = UserDefaults.standard.bool(forKey: AppModel.hasChosenDetectionMethodKey) {
+        didSet { UserDefaults.standard.set(hasChosenDetectionMethod, forKey: AppModel.hasChosenDetectionMethodKey) }
+    }
+
+    /// Whether to ask now: not asked before, and there really are two models to choose from.
+    var shouldAskForDetectionMethod: Bool {
+        !hasChosenDetectionMethod && DetectionMethod.allCases.allSatisfy(\.isAvailable)
+    }
 
     /// Whether a photo of a page is cropped to the page and straightened when it is added, as the
     /// document camera does with its own pictures. Used on iOS, where the photos come from. Switching
@@ -51,10 +62,13 @@ final class AppModel {
     }
 
     private static let cropsPhotosKey = "cropsPhotos"
+    private static let hasChosenDetectionMethodKey = "hasChosenDetectionMethod"
     private static let detectionMethodKey = "nameDetection" // the name it had when only names were covered
+    /// The model chosen last time. Without a choice, or if that model is gone: the more thorough
+    /// one where the device has it.
     private static var storedDetectionMethod: DetectionMethod {
         let stored = UserDefaults.standard.string(forKey: detectionMethodKey).flatMap(DetectionMethod.init(rawValue:))
-        return stored.flatMap { $0.isAvailable ? $0 : nil } ?? .standard
+        return DetectionMethod.usable(preferring: stored ?? .systemModel) ?? .standard
     }
 
     /// The name of the open document, shown as the title of the window or navigation bar.
@@ -131,9 +145,11 @@ final class AppModel {
                     return finding
                 }
                 pages += document.pages
+                words += document.words
                 inputs += newInputs
             } else {
                 pages = document.pages
+                words = document.words
                 findings = document.findings
                 inputs = newInputs
                 documentName = name
@@ -145,12 +161,13 @@ final class AppModel {
     }
 
     /// Analyzes the open document again, for example after the detection method was changed.
-    /// Redactions the user drew by hand are kept.
+    /// Redactions the user drew by hand or picked word by word are kept.
     private func analyzeAgain() {
         guard hasDocument, !inputs.isEmpty else { return }
         let drawnByHand = findings.filter { $0.category == .manual }
         analyze(inputs) { [self] document in
             pages = document.pages
+            words = document.words
             findings = document.findings + drawnByHand
         }
     }
@@ -158,7 +175,7 @@ final class AppModel {
     private func analyze(_ inputs: [DocumentInput], then use: @escaping (RedactionDocument) -> Void) {
         phase = .processing
         progress = nil
-        let method = effectiveDetectionMethod
+        let method = detectionMethod
         Task {
             do {
                 let document = try await Task.detached(priority: .userInitiated) {
@@ -188,7 +205,7 @@ final class AppModel {
     // MARK: Editing
 
     func close() {
-        pages = []; findings = []; inputs = []; phase = .empty
+        pages = []; words = []; findings = []; inputs = []; phase = .empty
         removeFolders(except: nil)
     }
 
@@ -204,6 +221,12 @@ final class AppModel {
     func addManual(page: Int, rect: CGRect) {
         findings.append(Finding(pageIndex: page, rect: rect, category: .manual,
                                 text: NSLocalizedString("Manual redaction", comment: "List label")))
+    }
+
+    /// Redacts one word that the user picked on the page. Like a redaction drawn by hand, it goes
+    /// away again with a click on it.
+    func redact(_ word: TextWord, onPage page: Int) {
+        findings.append(Finding(pageIndex: page, word: word))
     }
 
     // MARK: Export

@@ -23,6 +23,8 @@ extension Vocabulary {
         titles: [#"Sr\b\.?"#, #"Sra\b\.?"#, #"Srta\b\.?"#, "Señor", "Señora", "Señorita", "Don", "Doña", #"D\."#, #"Dña\b\.?"#, "Dª"],
         greetings: ["Estimado", "Estimada", "Estimados", "Estimadas", "Querido", "Querida", "Hola", "Apreciado", "Apreciada"],
         nameConnectors: ["y"],
+        signatureWords: ["firma", #"firmad[oa]"#, "firmante"],
+        closings: ["atentamente", #"saludos?"#, "cordialmente"],
         rules: [
             // Phone: 612 345 678, 91 123 45 67, 912 34 56 78
             PatternRule(.contact, #"(?<![\d.,])[6789]\d{2} \d{3} \d{3}(?![\d.,]?\d)"#),

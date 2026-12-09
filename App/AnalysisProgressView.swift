@@ -22,7 +22,7 @@ struct AnalysisProgressView: View {
         switch progress?.step {
         case .readingText(let page, let count): return "Reading text, page \(page) of \(count)"
         case .askingModel(let page, let count): return "Looking for personal data, page \(page) of \(count)"
-        case .lookingAtImages(let page, let count): return "Looking for codes and faces, page \(page) of \(count)"
+        case .lookingAtImages(let page, let count): return "Looking for codes, faces and signatures, page \(page) of \(count)"
         case .loading, nil: return "Loading…"
         }
     }

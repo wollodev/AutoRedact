@@ -11,6 +11,7 @@ extension RedactionCategory {
         case .id: return .purple
         case .code: return .brown
         case .face: return .pink
+        case .signature: return .teal
         case .manual: return .gray
         }
     }
@@ -101,7 +102,8 @@ struct PagesView: View {
     }
 }
 
-/// One page with its redaction markers. A click or tap toggles a marker; dragging adds one when drawing is enabled.
+/// One page with its redaction markers. A click or tap toggles a marker, a click or tap on any other
+/// text redacts that word, and dragging adds a box when drawing is enabled.
 struct PageView: View {
     @Bindable var model: AppModel
     let page: PageImage
@@ -109,6 +111,10 @@ struct PageView: View {
     let drawEnabled: Bool
     let viewport: Viewport
     @State private var dragRect: CGRect?
+    #if os(macOS)
+    /// The word under the pointer, outlined to show that a click will redact it.
+    @State private var hoveredWord: CGRect?
+    #endif
     /// The page's bitmap, held only while the page is in or near the visible area. A document with
     /// many pages would otherwise keep some 15 MB per page in memory, and as much again for drawing it.
     @State private var bitmap: CGImage?
@@ -138,10 +144,24 @@ struct PageView: View {
                     ZStack(alignment: .topLeading) {
                         Color.clear.contentShape(Rectangle())
                             .gesture(drawEnabled ? drawGesture(in: size) : nil)
-                            #if os(iOS)
-                            // A tap that lands next to a marker rather than on it.
-                            .onTapGesture { point in toggleMarker(near: point, in: size) }
+                            .onTapGesture { point in tapped(at: point, in: size) }
+                            #if os(macOS)
+                            .onContinuousHover { phase in
+                                var word: CGRect?
+                                if case .active(let point) = phase { word = self.word(at: point, in: size)?.rect }
+                                if word != hoveredWord { hoveredWord = word }
+                            }
                             #endif
+                        #if os(macOS)
+                        if let word = hoveredWord, dragRect == nil {
+                            let outline = Finding.padded(word)
+                            RoundedRectangle(cornerRadius: 2).fill(Color.gray.opacity(0.18))
+                                .overlay { RoundedRectangle(cornerRadius: 2).strokeBorder(Color.gray.opacity(0.8), lineWidth: 1) }
+                                .frame(width: outline.width * size.width, height: outline.height * size.height)
+                                .offset(x: outline.minX * size.width, y: outline.minY * size.height)
+                                .allowsHitTesting(false)
+                        }
+                        #endif
                         ForEach(model.findings.filter { $0.pageIndex == index }) { finding in
                             marker(finding)
                                 .frame(width: finding.rect.width * size.width, height: finding.rect.height * size.height)
@@ -187,6 +207,49 @@ struct PageView: View {
                 }
                 dragRect = nil
             }
+    }
+
+    /// A click or tap on the page, next to the markers: on a word, it redacts that word. On iOS,
+    /// where a finger is less exact, a tap that misses every word toggles the marker next to it.
+    private func tapped(at point: CGPoint, in size: CGSize) {
+        if let word = word(at: point, in: size) {
+            model.redact(word, onPage: index)
+            #if os(macOS)
+            hoveredWord = nil
+            #endif
+            return
+        }
+        #if os(iOS)
+        toggleMarker(near: point, in: size)
+        #endif
+    }
+
+    /// The word at a point of the page that is not redacted yet. A word counts a little beyond its
+    /// letters, and of two words the nearer one wins.
+    private func word(at point: CGPoint, in size: CGSize) -> TextWord? {
+        guard model.words.indices.contains(index), size.width > 0, size.height > 0 else { return nil }
+        let spot = CGPoint(x: point.x / size.width, y: point.y / size.height)
+        // Zoomed in, the same pointer or finger covers fewer points of the page.
+        let reach = PageView.wordReach / viewport.scale
+        var closest: (word: TextWord, distance: CGFloat)?
+        for word in model.words[index] {
+            guard word.rect.insetBy(dx: -reach / size.width, dy: -reach / size.height).contains(spot) else { continue }
+            let distance = hypot((word.rect.midX - spot.x) * size.width, (word.rect.midY - spot.y) * size.height)
+            if distance < closest?.distance ?? .infinity { closest = (word, distance) }
+        }
+        guard let word = closest?.word else { return nil }
+        // Already covered by a marker that is switched on: nothing to add.
+        let isCovered = model.findings.contains { $0.pageIndex == index && $0.enabled && $0.rect.contains(CGPoint(x: word.rect.midX, y: word.rect.midY)) }
+        return isCovered ? nil : word
+    }
+
+    /// How far around its letters a word still counts as hit, in points on screen.
+    private static var wordReach: CGFloat {
+        #if os(iOS)
+        6
+        #else
+        2
+        #endif
     }
 
     #if os(iOS)

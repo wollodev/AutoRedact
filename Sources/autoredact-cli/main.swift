@@ -5,17 +5,17 @@ var args = Array(CommandLine.arguments.dropFirst())
 let verbose = args.contains("--verbose")
 args.removeAll { $0 == "--verbose" }
 
-// --method apple|model|rules chooses what supports the rules. --names is the older spelling.
+// --method apple|model chooses which model supports the rules. --names is the older spelling.
 var method = DetectionMethod.standard
 if let option = args.firstIndex(where: { $0 == "--method" || $0 == "--names" }) {
-    let choices: [String: DetectionMethod] = ["apple": .systemModel, "model": .trainedModel, "rules": .rules]
+    let choices: [String: DetectionMethod] = ["apple": .systemModel, "model": .trainedModel]
     guard option + 1 < args.count, let choice = choices[args[option + 1]] else {
-        FileHandle.standardError.write(Data("Error: --method needs one of: apple, model, rules\n".utf8))
+        FileHandle.standardError.write(Data("Error: --method needs one of: apple, model\n".utf8))
         exit(64)
     }
-    guard choice.isAvailable else {
-        FileHandle.standardError.write(Data("Error: \"\(args[option + 1])\" is not available on this computer.\n".utf8))
-        exit(1)
+    if choice == .systemModel, !choice.isAvailable {
+        // The pipeline falls back by itself. Say so, because the result will differ from what was asked for.
+        FileHandle.standardError.write(Data("Note: Apple Intelligence is not available on this computer. Using AutoRedact's own model instead.\n".utf8))
     }
     method = choice
     args.removeSubrange(option...option + 1)
@@ -23,12 +23,12 @@ if let option = args.firstIndex(where: { $0 == "--method" || $0 == "--names" }) 
 
 guard let first = args.first else {
     print("""
-    Usage: autoredact-cli [--verbose] [--method apple|model|rules] <input.pdf|image> [output.pdf]
+    Usage: autoredact-cli [--verbose] [--method apple|model] <input.pdf|image> [output.pdf]
 
     Writes a redacted PDF and prints how much was redacted.
       --verbose   Also print the redacted values (sensitive!).
-      --method    What supports the rules: Apple's on-device language model (apple), AutoRedact's
-                  own model (model) or nothing (rules). Default: model.
+      --method    Which model supports the rules: Apple's on-device language model (apple), which
+                  finds more and is slower, or AutoRedact's own model (model). Default: model.
     """)
     exit(64)
 }

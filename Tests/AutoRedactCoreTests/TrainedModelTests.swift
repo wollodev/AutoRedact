@@ -130,18 +130,30 @@ final class TrainedModelTests: XCTestCase {
     }
 
     func testChoicesOfDetectionMethod() async {
-        XCTAssertTrue(DetectionMethod.rules.isAvailable)
+        XCTAssertEqual(DetectionMethod.allCases, [.systemModel, .trainedModel], "Two models to choose from, the more thorough one first.")
         XCTAssertTrue(DetectionMethod.trainedModel.isAvailable)
         XCTAssertEqual(DetectionMethod.standard, .trainedModel)
+        XCTAssertNil(DetectionMethod(rawValue: "rules"), "A stored choice of the rules alone no longer counts.")
 
         let line = TextLine(text: "Die Berechnung hat unsere Mitarbeiterin Anna Müller erstellt.", rect: CGRect(x: 0.1, y: 0.1, width: 0.8, height: 0.02))
         let detector = Detector()
-        let withRules = await DetectionMethod.rules.suggestions(on: [line], detector: detector)
         let withModel = await DetectionMethod.trainedModel.suggestions(on: [line], detector: detector)
-        XCTAssertEqual(withRules, [])
         XCTAssertNotNil(withModel)
-        XCTAssertEqual(detector.analyze(pages: [[line]], suggestions: [withRules]).findings.map(\.text), [])
+        XCTAssertEqual(detector.analyze(pages: [[line]], suggestions: [[]]).findings.map(\.text), [])
         XCTAssertEqual(detector.analyze(pages: [[line]], suggestions: [[Suggestion("Anna Müller", .name)]]).findings.map(\.text), ["Anna Müller"])
+    }
+
+    func testOwnModelStepsInWithoutAppleIntelligence() {
+        // A device without Apple Intelligence: only AutoRedact's own model works.
+        let withoutAppleIntelligence: (DetectionMethod) -> Bool = { $0 == .trainedModel }
+        XCTAssertEqual(DetectionMethod.usable(preferring: .systemModel, isAvailable: withoutAppleIntelligence), .trainedModel)
+        XCTAssertEqual(DetectionMethod.usable(preferring: .trainedModel, isAvailable: withoutAppleIntelligence), .trainedModel)
+
+        // With both, the choice counts.
+        XCTAssertEqual(DetectionMethod.usable(preferring: .systemModel, isAvailable: { _ in true }), .systemModel)
+        XCTAssertEqual(DetectionMethod.usable(preferring: .trainedModel, isAvailable: { _ in true }), .trainedModel)
+        // Without any model the rules work alone.
+        XCTAssertNil(DetectionMethod.usable(preferring: .systemModel, isAvailable: { _ in false }))
     }
 
     func testPipelineReportsProgress() async throws {

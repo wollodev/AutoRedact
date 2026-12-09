@@ -6,20 +6,18 @@ extension DetectionMethod {
         switch self {
         case .systemModel: return "Apple Intelligence"
         case .trainedModel: return "AutoRedact AI"
-        case .rules: return "Rules only"
         }
     }
 
     var explanation: LocalizedStringKey {
         switch self {
-        case .systemModel: return "Apple's on-device language model. Finds the most and takes a few seconds per page."
-        case .trainedModel: return "Built into AutoRedact. Fast, and works on every device. Recommended."
-        case .rules: return "Fixed formats, labels and address blocks only. Fastest, but misses names in running text and unusual numbers."
+        case .systemModel: return "Apple's on-device language model. More accurate, but takes a few seconds per page."
+        case .trainedModel: return "Built into AutoRedact. Faster, but less accurate."
         }
     }
 }
 
-/// Lets the user choose what supports the fixed rules in finding personal data and, on iOS, whether
+/// Lets the user choose which model supports the fixed rules in finding personal data and, on iOS, whether
 /// photos of a page are cropped to the page.
 ///
 /// The choices only take effect with "Done". Until then they are a selection in this sheet, so trying
@@ -35,8 +33,8 @@ struct SettingsView: View {
         _cropsPhotos = State(initialValue: model.cropsPhotos)
     }
 
-    private let choices: [DetectionMethod] = [.trainedModel, .systemModel, .rules]
-    private let note: LocalizedStringKey = "All three run on this device only. The rules always apply; a model adds what they miss. Amounts and dates always stay visible."
+    private let choices = DetectionMethod.allCases
+    private let note: LocalizedStringKey = "Both run on this device only. Fixed rules always apply; the model adds what they miss. Amounts and dates always stay visible."
 
     var body: some View {
         #if os(macOS)

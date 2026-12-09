@@ -26,6 +26,8 @@ extension Vocabulary {
         ],
         greetings: ["Gentile", "Gentili", "Egregio", #"Egr\."#, #"Gent\.mo"#, #"Gent\.ma"#, "Caro", "Cara", "Buongiorno", "Spettabile"],
         nameConnectors: ["e"],
+        signatureWords: ["firma", #"firmat[oa]"#, "firmatario", "in fede"],
+        closings: ["saluti", "cordialmente"],
         rules: [
             // Mobile phone: 333 123 4567, 3471234567
             PatternRule(.contact, #"(?<![\d.,])3\d{2}[ .]?\d{3}[ .]?\d{4}(?![\d.,]?\d)"#),

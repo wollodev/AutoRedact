@@ -23,16 +23,17 @@ public enum Pipeline {
 
     /// Combines several inputs into one document, in the given order.
     ///
-    /// `method` chooses what supports the rules in finding personal information. A choice that is
-    /// not available on this device falls back to the rules alone.
+    /// `method` chooses which model supports the rules in finding personal information. If it is not
+    /// available on this device, the other model steps in, and without any model the rules work alone.
     public static func process(inputs: [DocumentInput], method: DetectionMethod = .standard,
                                progress: (@Sendable (PipelineProgress) -> Void)? = nil) async throws -> RedactionDocument {
         progress?(PipelineProgress(step: .loading, fraction: 0))
         let pages = try inputs.flatMap { try DocumentLoader.load($0) }
         let pageCount = pages.count
 
+        var source = DetectionMethod.usable(preferring: method)
         // Rough shares of the time per page: reading text takes longest, except for the system's language model.
-        let modelShare = method == .systemModel ? 3.0 : method == .trainedModel ? 0.1 : 0
+        let modelShare = source == .systemModel ? 3.0 : source == .trainedModel ? 0.1 : 0
         let imageShare = 0.3
         let total = max(Double(pageCount) * (1 + modelShare + imageShare), 1)
         var done = 0.0
@@ -48,33 +49,38 @@ public enum Pipeline {
             report(.readingText(page: index + 1, of: pageCount))
             try autoreleasepool {
                 guard let image = page.makeImage() else { throw LoadError.unreadable }
-                lines.append(try TextRecognizer.recognize(image))
+                let pageLines = try TextRecognizer.recognize(image)
+                lines.append(pageLines)
                 done += 1
                 report(.lookingAtImages(page: index + 1, of: pageCount))
                 visualFindings += VisualDetector.findings(in: image, pageIndex: index)
+                visualFindings += SignatureDetector.findings(in: image, lines: pageLines, pageIndex: index)
                 done += imageShare
             }
         }
 
         let detector = Detector()
         var suggestions: [[Suggestion]?] = []
-        // A choice that does not work on this device leaves everything to the rules.
-        var source = method.isAvailable ? method : .rules
         if source == .systemModel { SystemModel.prepare() }
         for (index, pageLines) in lines.enumerated() {
-            if source != .rules { report(.askingModel(page: index + 1, of: pageCount)) }
-            var answer = await source.suggestions(on: pageLines, detector: detector)
-            if answer == nil, source == .systemModel {
+            guard let model = source else {
+                suggestions.append(nil)
+                continue
+            }
+            report(.askingModel(page: index + 1, of: pageCount))
+            var answer = await model.suggestions(on: pageLines, detector: detector)
+            if answer == nil, model == .systemModel {
                 // The language model refused the page or took too long. The own model takes over for the
                 // rest of the document, so the user is not kept waiting page after page.
                 source = .trainedModel
-                answer = await source.suggestions(on: pageLines, detector: detector)
+                answer = await DetectionMethod.trainedModel.suggestions(on: pageLines, detector: detector)
             }
             suggestions.append(answer)
             done += modelShare
         }
         let result = detector.analyze(pages: lines, suggestions: suggestions)
 
-        return RedactionDocument(pages: pages, findings: result.findings + visualFindings, redactedText: result.redactedText)
+        return RedactionDocument(pages: pages, findings: result.findings + visualFindings, redactedText: result.redactedText,
+                                 words: lines.map { $0.flatMap(\.words) })
     }
 }

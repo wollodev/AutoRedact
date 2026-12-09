@@ -22,6 +22,8 @@ extension Vocabulary {
         titles: [#"[Dd]e\sheer"#, #"Dhr\b\.?"#, "Mevrouw", "mevrouw", #"Mevr\b\.?"#, #"Mw\b\.?"#, "Meneer", "heer", #"Drs\."#, #"Ir\."#],
         greetings: ["Geachte", "Beste", "Hallo"],
         nameConnectors: ["en"],
+        signatureWords: ["handtekening", "ondertekening", "ondertekend", "getekend"],
+        closings: [#"vriendelijke\s+groet(?:en)?"#, "hoogachtend", "groeten"],
         rules: [
             // Phone: 06-12345678, 020-1234567, 0113-123456
             PatternRule(.contact, #"(?<![\d.,\-])0\d{1,3}-\d{6,8}(?![\d\-])"#),

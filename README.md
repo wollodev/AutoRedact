@@ -22,11 +22,13 @@ The documents shown here are synthetic test data.
 
 - **Automatic detection** of names, postal addresses, IBANs and other bank details, phone numbers, e-mail addresses, and labelled numbers such as customer, contract, meter, invoice or tax numbers.
 - **QR codes, barcodes and faces**: payment codes repeat the name and IBAN in machine-readable form, and ID cards carry a photo. Both are found with the on-device image models built into macOS and iOS.
-- **Rules plus a model**: fixed rules find what has a fixed form or a label. What they miss (names in running text, numbers with unusual labels, addresses in unusual forms) is found by a model. By default that is AutoRedact AI, AutoRedact's own small model, which is fast and works on every device. On devices with Apple Intelligence you can switch to Apple's on-device language model, which finds a little more and takes a few seconds per page, or switch both off and use rules only. Amounts and dates stay visible whatever a model says. See the [benchmark](docs/benchmark.md).
+- **Signatures**: a handwritten signature is found where a document asks for one: next to a word like "Signature" or "Unterschrift", or below the closing of a letter.
+- **Rules plus a model**: fixed rules find what has a fixed form or a label. What they miss (names in running text, numbers with unusual labels, addresses in unusual forms) is found by a model. There are two to choose from, and the app asks which one the first time it is opened: Apple Intelligence, Apple's on-device language model, which is more accurate and takes a few seconds per page, or AutoRedact AI, AutoRedact's own small model, which is faster, less accurate and works on every device. Amounts and dates stay visible whatever a model says. See the [benchmark](docs/benchmark.md).
 - **Works on scans and photos**: text is read with the on-device OCR built into macOS and iOS, so image files and image-only PDFs work like digital PDFs.
 - **Scan with the iPhone or iPad camera**: capture one or more pages, or pick photos and files, and get a single redacted PDF to share with any app.
 - **Photos are cropped to the page**: on iPhone and iPad, a photo of a page on a table is cropped to the page and straightened automatically, with the document detection built into iOS. It can be switched off in the settings.
-- **Review before export**: every finding is listed and marked on the page. Click a marker to keep that text visible, or drag on the page to add your own redaction.
+- **Review before export**: every finding is listed and marked on the page. Click a marker to keep that text visible, click any other text to redact it, or drag on the page to add your own redaction.
+- **Boxes that fit**: every box is fitted to the ink of the words it covers, so it does not reach into the line above or below, also on a photo taken at an angle.
 - **Real redaction**: the exported PDF contains only flattened page images with the black boxes burned in. There is no hidden text layer, and the original's metadata is not carried over.
 - **Six document languages**: German, English, French, Spanish, Italian and Dutch, including the address, phone and ID formats of Germany, Austria, Switzerland, the UK, the US, France, Spain, Italy and the Netherlands. The apps themselves are available in English and German.
 - **Works with Claude**: a local MCP server lets Claude redact a document before reading it.
@@ -35,7 +37,7 @@ The documents shown here are synthetic test data.
 ## Limitations
 
 - Detection is automatic and will miss things or redact too much now and then. **Always review the result before you share a document.**
-- Signatures, handwriting and logos are not detected. Add a manual redaction for those.
+- Handwriting and logos are not detected, and a signature only where the document has a word for it nearby. Add a manual redaction for those.
 - Because pages are exported as images, text in the redacted PDF can no longer be selected or searched.
 - Documents in other languages than German, English, French, Spanish, Italian and Dutch are not covered yet.
 
@@ -74,7 +76,7 @@ To build the macOS app from the command line instead:
 
 This writes `build/AutoRedact.app`. It is signed to run locally, which is enough for the Mac that built it.
 
-On the Mac, drop files on the window or choose them. On iPhone and iPad, scan a document, choose photos or choose files. Several pages or files are combined into one document, and you can keep adding pages to an open document with the plus button or by dropping more files. Click or tap a marker to keep that text visible, add your own redactions by dragging on the page (on iOS, switch on the draw button first), pinch to zoom, and export or share the redacted PDF.
+On the Mac, drop files on the window or choose them. On iPhone and iPad, scan a document, choose photos or choose files. Several pages or files are combined into one document, and you can keep adding pages to an open document with the plus button or by dropping more files. Click or tap a marker to keep that text visible, click or tap any other text to redact it, add your own redactions by dragging on the page (on iOS, switch on the draw button first), pinch to zoom, and export or share the redacted PDF.
 
 ## Command-line use
 
@@ -117,13 +119,13 @@ Keep in mind:
 - **Give Claude the path, not the file.** A file that you attach to the chat, drag into it or reference with `@` is sent to Claude as it is, before any tool can run.
 - The tool description tells Claude not to read the original. That is an instruction, not a technical barrier.
 - Detection is automatic and can miss things. Check the redacted PDF before you share it with other people.
-- The command-line tool prints only counts by default. `--verbose` also prints the redacted values, and `--method apple|model|rules` chooses what supports the rules.
+- The command-line tool prints only counts by default. `--verbose` also prints the redacted values, and `--method apple|model` chooses which model supports the rules.
 
 ## How it works
 
 1. **Load**: every PDF page or image is rendered to a bitmap (`DocumentLoader`).
-2. **Read**: Apple's Vision framework recognizes the text and the position of every word (`TextRecognizer`).
-3. **Detect**: a chain of small detectors decides what is sensitive (`Detector`). They take their labels, formats and word lists from one vocabulary per language. A name found once is redacted everywhere in the document. What no rule catches is suggested by AutoRedact's own model (`TrainedModel`) or by the system's on-device language model (`SystemModel`), and checked before it counts. Vision also looks at the page itself for QR codes, barcodes and faces (`VisualDetector`).
+2. **Read**: Apple's Vision framework recognizes the text and the position of every word (`TextRecognizer`). The box of every word is then fitted to its ink on the page (`InkMap`).
+3. **Detect**: a chain of small detectors decides what is sensitive (`Detector`). They take their labels, formats and word lists from one vocabulary per language. A name found once is redacted everywhere in the document. What no rule catches is suggested by AutoRedact's own model (`TrainedModel`) or by the system's on-device language model (`SystemModel`), and checked before it counts. Vision also looks at the page itself for QR codes, barcodes and faces (`VisualDetector`), and the ink that is not printed text is searched for signatures (`SignatureDetector`).
 4. **Export**: the selected areas are painted black on the bitmap, and the pages are written to a new PDF (`Exporter`).
 
 The repository is laid out like this:

@@ -104,10 +104,8 @@ public struct Detector {
     private func findings(on page: TextPage, hits: PageHits, pageIndex: Int) -> [Finding] {
         page.lines.enumerated().flatMap { index, line in
             hits.hits(inLine: index).map { hit in
-                let box = line.box(for: hit.range)
-                let padding = box.height * 0.12
-                return Finding(pageIndex: pageIndex, rect: box.insetBy(dx: -padding, dy: -padding),
-                               category: hit.category, text: String(line.text[hit.range]))
+                Finding(pageIndex: pageIndex, rect: Finding.padded(line.box(for: hit.range)),
+                        category: hit.category, text: String(line.text[hit.range]))
             }
         }
     }

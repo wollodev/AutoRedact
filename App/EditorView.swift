@@ -31,8 +31,9 @@ struct EditorView: View {
         NavigationSplitView(columnVisibility: $columns) {
             FindingsList(model: model)
                 .safeAreaInset(edge: .bottom, spacing: 0) {
-                    Text("Click a marker to toggle it, drag on the page to add your own.")
+                    Text("Click a marker to toggle it. Click any text to redact it, or drag on the page to add your own.")
                         .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 16).padding(.vertical, 10)
                         .background(.bar)
@@ -53,7 +54,7 @@ struct EditorView: View {
                 Toggle("Preview", systemImage: "eye", isOn: $model.previewFinal)
                     .help("Shows the result exactly as it will be exported")
                 Button("Detection", systemImage: "gearshape") { model.isShowingSettings = true }
-                    .help("Choose what finds personal data: AutoRedact AI, Apple Intelligence or rules only")
+                    .help("Choose which model finds personal data: Apple Intelligence or AutoRedact AI")
             }
             ToolbarItem(placement: .primaryAction) {
                 Button("Export", systemImage: "square.and.arrow.up") { model.export() }
@@ -63,7 +64,7 @@ struct EditorView: View {
         #else
         PagesView(model: model, drawEnabled: drawMode)
             .safeAreaInset(edge: .bottom) {
-                Text(drawMode ? "Drag on the page to add a redaction." : "\(model.activeCount) areas will be redacted. Tap a marker to toggle it.")
+                Text(drawMode ? "Drag on the page to add a redaction." : "\(model.activeCount) areas will be redacted. Tap a marker to toggle it, tap any text to redact it.")
                     .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     .padding(.horizontal, 12).padding(.vertical, 6)
                     .frame(maxWidth: .infinity)

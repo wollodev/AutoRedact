@@ -27,6 +27,8 @@ extension Vocabulary {
         titles: [#"Mr\b\.?"#, #"Mrs\b\.?"#, #"Ms\b\.?"#, "Miss", #"Mx\b\.?"#, "Messrs"],
         greetings: ["Dear", "Hello", "Hi"],
         nameConnectors: ["and"],
+        signatureWords: [#"signatures?"#, "signed", "sign here", #"signator(?:y|ies)"#],
+        closings: [#"(?:yours\s+)?(?:sincerely|faithfully|truly)"#, #"(?:kind|kindest|best|warm)\s+regards"#, #"^\s*regards"#, "best wishes", "respectfully"],
         rules: [
             // UK sort code: 20-45-77
             PatternRule(.bank, #"(?i)\bsort\s?code\s*:?\s*(\d{2}[- ]?\d{2}[- ]?\d{2})(?!\d)"#, group: 1),

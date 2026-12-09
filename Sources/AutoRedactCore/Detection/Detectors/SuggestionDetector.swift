@@ -201,7 +201,7 @@ struct SuggestionDetector: SpanDetector {
             // Numbers and codes, never a plain word. Short plain numbers ("1042") are mostly counts,
             // shop numbers or cheque numbers.
             return digits >= (hasLetters ? 3 : 5) && words.count <= 6 && isCode
-        case .name, .code, .face, .manual:
+        case .name, .code, .face, .signature, .manual:
             return false
         }
     }

@@ -15,11 +15,39 @@ public enum TextRecognizer {
         #endif
         try VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
 
+        let ink = InkMap(image)
         return (request.results ?? []).compactMap { observation in
             guard let candidate = observation.topCandidates(1).first else { return nil }
-            return TextLine(text: candidate.string, rect: flip(observation.boundingBox)) { range in
+            return line(candidate.string, rect: flip(observation.boundingBox), ink: ink) { range in
                 (try? candidate.boundingBox(for: range)).map { flip($0.boundingBox) }
             }
+        }
+    }
+
+    /// A line whose boxes are fitted to the ink on the page.
+    ///
+    /// `roughBox` is where text recognition sees a part of the line. That is good from left to right
+    /// and rough from top to bottom. So every word is measured once against the ink (see `InkMap`),
+    /// and the box of a part of the line is put together from the words it touches.
+    static func line(_ text: String, rect: CGRect, ink: InkMap?, roughBox: @escaping (Range<String.Index>) -> CGRect?) -> TextLine {
+        guard let ink else { return TextLine(text: text, rect: rect, boxProvider: roughBox) }
+        let words = TextLine.pieces(of: text)
+        let wordBoxes = words.map { roughBox($0).map(ink.tightened) }
+        return TextLine(text: text, rect: rect) { range in
+            guard let rough = roughBox(range) else { return nil }
+            var fitted: CGRect?
+            var coversWholeWords = true
+            for (word, box) in zip(words, wordBoxes) where word.overlaps(range) {
+                guard let box else { return rough }
+                fitted = fitted?.union(box) ?? box
+                if word.lowerBound < range.lowerBound || word.upperBound > range.upperBound { coversWholeWords = false }
+            }
+            guard let fitted else { return rough }
+            if coversWholeWords { return fitted }
+            // Part of a word, as in "Müller" of "Müller,": as high as the word, as wide as text recognition says.
+            let minX = max(rough.minX, fitted.minX), maxX = min(rough.maxX, fitted.maxX)
+            guard maxX > minX else { return rough }
+            return CGRect(x: minX, y: fitted.minY, width: maxX - minX, height: fitted.height)
         }
     }
 

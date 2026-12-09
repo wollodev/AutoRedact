@@ -7,10 +7,12 @@
 "Numbers & IDs" = "Numbers & IDs";
 "QR & barcodes" = "QR & barcodes";
 "Faces" = "Faces";
+"Signatures" = "Signatures";
 "Manual" = "Manual";
 "QR code" = "QR code";
 "Barcode" = "Barcode";
 "Face" = "Face";
+"Signature" = "Signature";
 "This file format is not supported. Please choose a PDF or an image." = "This file format is not supported. Please choose a PDF or an image.";
 "The file could not be read." = "The file could not be read.";
 "The PDF is password-protected." = "The PDF is password-protected.";

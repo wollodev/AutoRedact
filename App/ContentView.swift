@@ -78,7 +78,7 @@ struct ContentView: View {
         Button("Settings", systemImage: "gearshape") { model.isShowingSettings = true }
         #else
         Button("Detection", systemImage: "gearshape") { model.isShowingSettings = true }
-            .help("Choose what finds personal data: AutoRedact AI, Apple Intelligence or rules only")
+            .help("Choose which model finds personal data: Apple Intelligence or AutoRedact AI")
         #endif
     }
 

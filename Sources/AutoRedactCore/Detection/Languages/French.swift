@@ -24,6 +24,8 @@ extension Vocabulary {
         titles: ["Monsieur", "Madame", "Mademoiselle", #"M\."#, #"Mme\b\.?"#, #"Mlle\b\.?"#, "MM\\."],
         greetings: ["Cher", "Chère", "Chers", "Chères", "Bonjour"],
         nameConnectors: ["et"],
+        signatureWords: [#"signatures?"#, #"signée?"#, "signataire", "lu et approuvé", "bon pour accord"],
+        closings: ["cordialement", "salutations", "bien à vous"],
         rules: [
             // Phone: 01 23 45 67 89, 06.12.34.56.78, 0612345678
             PatternRule(.contact, #"(?<![\d.,])0[1-9](?: \d{2}){4}(?![\d.,]?\d)"#),

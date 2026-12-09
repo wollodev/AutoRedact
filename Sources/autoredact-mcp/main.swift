@@ -29,7 +29,7 @@ let tools: [[String: Any]] = [[
     after the call. Continue only with what this tool returns: the text of the redacted document (redacted \
     parts appear as [NAME], [ADDRESS], [BANK], [CONTACT] or [ID]) and the path of the redacted PDF.
 
-    Detection is automatic and may miss things such as signatures or handwriting. Tell the user to check the \
+    Detection is automatic and may miss things such as handwriting or a signature without a label. Tell the user to check the \
     redacted PDF before sharing it with others.
     """,
     "inputSchema": [
@@ -119,7 +119,7 @@ func redactDocument(_ arguments: [String: Any]) async throws -> [[String: Any]] 
     Redacted areas: \(document.findings.count)\(counts.isEmpty ? "" : " (" + counts.joined(separator: ", ") + ")")
 
     The original file was not changed. Do not read the original; work only with the redacted version.
-    Detection is automatic and can miss things (for example signatures or handwriting).
+    Detection is automatic and can miss things (for example handwriting, or a signature without a label).
 
     Text of the redacted document. Redacted parts are shown as [NAME], [ADDRESS], [BANK], [CONTACT] or [ID]:
     """

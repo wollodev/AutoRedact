@@ -3,7 +3,7 @@ import Foundation
 
 /// What kind of sensitive information a finding covers.
 public enum RedactionCategory: String, CaseIterable, Sendable {
-    case name, address, bank, contact, id, code, face, manual
+    case name, address, bank, contact, id, code, face, signature, manual
 
     /// Localized display name. Translations live in the app bundle; the fallback is English.
     public var title: String {
@@ -15,6 +15,7 @@ public enum RedactionCategory: String, CaseIterable, Sendable {
         case .id: return NSLocalizedString("Numbers & IDs", tableName: "Core", comment: "Redaction category")
         case .code: return NSLocalizedString("QR & barcodes", tableName: "Core", comment: "Redaction category")
         case .face: return NSLocalizedString("Faces", tableName: "Core", comment: "Redaction category")
+        case .signature: return NSLocalizedString("Signatures", tableName: "Core", comment: "Redaction category")
         case .manual: return NSLocalizedString("Manual", tableName: "Core", comment: "Redaction category")
         }
     }
@@ -46,6 +47,17 @@ public struct Finding: Identifiable {
         self.rect = rect
         self.category = category
         self.text = text
+    }
+
+    /// The box of a piece of text, enlarged a little on every side so that no edge of a letter shows.
+    public static func padded(_ box: CGRect) -> CGRect {
+        let padding = box.height * 0.12
+        return box.insetBy(dx: -padding, dy: -padding)
+    }
+
+    /// A redaction of one word that the user picked on the page.
+    public init(pageIndex: Int, word: TextWord) {
+        self.init(pageIndex: pageIndex, rect: Finding.padded(word.rect), category: .manual, text: word.text)
     }
 }
 
@@ -96,6 +108,56 @@ public struct TextLine {
         return CGRect(x: rect.minX + rect.width * start / total, y: rect.minY,
                       width: rect.width * length / total, height: rect.height)
     }
+
+    /// The pieces of the line that a reader can pick one by one: its words. A number written in
+    /// groups, such as a phone number or an IBAN, is one piece.
+    public var words: [TextWord] {
+        var ranges: [Range<String.Index>] = []
+        for piece in Self.pieces(of: text) {
+            if let last = ranges.last, Self.continuesNumber(text[last], with: text[piece]) {
+                ranges[ranges.count - 1] = last.lowerBound..<piece.upperBound
+            } else {
+                ranges.append(piece)
+            }
+        }
+        return ranges.map { TextWord(text: String(text[$0]), rect: box(for: $0)) }
+    }
+
+    /// The parts of a text between its spaces.
+    static func pieces(of text: String) -> [Range<String.Index>] {
+        var pieces: [Range<String.Index>] = []
+        var start: String.Index?
+        for index in text.indices {
+            if text[index].isWhitespace {
+                if let from = start { pieces.append(from..<index) }
+                start = nil
+            } else if start == nil {
+                start = index
+            }
+        }
+        if let from = start { pieces.append(from..<text.endIndex) }
+        return pieces
+    }
+
+    /// Whether two neighbouring pieces are groups of one number, as in "0171 2345678" or
+    /// "DE89 3704 0044". Not across a comma or a bracket: "14.01.2026, 10:30" are two things.
+    private static func continuesNumber(_ first: Substring, with second: Substring) -> Bool {
+        guard first.contains(where: \.isNumber), second.contains(where: \.isNumber),
+              let end = first.last, let start = second.first else { return false }
+        return !",;:)".contains(end) && start != "("
+    }
+}
+
+/// A word on a page, or a number written in groups, and where it stands. `rect` is normalized with
+/// a top-left origin.
+public struct TextWord: Sendable {
+    public let text: String
+    public let rect: CGRect
+
+    public init(text: String, rect: CGRect) {
+        self.text = text
+        self.rect = rect
+    }
 }
 
 /// A loaded document together with everything that should be blacked out.
@@ -105,10 +167,14 @@ public struct RedactionDocument {
     /// Recognized text per page with the automatic findings replaced by placeholders like `[NAME]`.
     /// It reflects the detection result, not later manual changes to `findings`.
     public var redactedText: [String]
+    /// The words of every page as they stand in the original, for redacting one with a click.
+    /// They are not redacted: never hand them to anything that must not see the original.
+    public var words: [[TextWord]]
 
-    public init(pages: [PageImage], findings: [Finding], redactedText: [String] = []) {
+    public init(pages: [PageImage], findings: [Finding], redactedText: [String] = [], words: [[TextWord]] = []) {
         self.pages = pages
         self.findings = findings
         self.redactedText = redactedText
+        self.words = words
     }
 }

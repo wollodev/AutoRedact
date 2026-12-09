@@ -33,6 +33,9 @@ extension Vocabulary {
         titles: ["Herrn", "Herr", "Frau", "Familie", #"Fam\."#, "Eheleute"],
         greetings: ["Hallo", "Liebe", "Lieber", "Guten Tag"],
         nameConnectors: ["und", "u."],
+        signatureWords: [#"Unterschrift\p{L}*"#, "unterschrieben", #"Unterzeichn\p{L}*"#, "gezeichnet", #"gez\."#],
+        closings: [#"(?:freundliche[nmr]?|beste[nm]?|herzliche[nm]?|viele|liebe)\s+Gr(?:ü|ue)(?:ß|ss)(?:en|e)?"#, "Hochachtungsvoll", "MfG",
+                   #"Freundlich\s+gr(?:ü|ue)(?:ß|ss)t"#],
         rules: [
             // Bank account and sort code before IBAN: "Konto 1234567", "BLZ 370 400 44"
             PatternRule(.bank, #"(?i)\b(?:Konto(?:nummer|-?Nr\.?)?|Kto\.?(?:-?Nr\.?)?|BLZ|Bankleitzahl)\s*:?\s*(\d[\d ]{3,}\d)"#, group: 1),
