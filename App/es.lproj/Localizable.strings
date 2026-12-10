@@ -36,7 +36,6 @@
 "Reading text, page %lld of %lld" = "Leyendo el texto, página %lld de %lld";
 "Loading…" = "Cargando…";
 "Detection" = "Detección";
-"Detection…" = "Detección…";
 "Check for Updates…" = "Buscar actualizaciones…";
 "Find personal data with" = "Buscar datos personales con";
 "Looking for personal data, page %lld of %lld" = "Buscando datos personales, página %lld de %lld";
@@ -45,6 +44,8 @@
 "Settings…" = "Ajustes…";
 "Crop Photos Automatically" = "Recortar fotos automáticamente";
 "A photo of a page is cropped to the page and straightened, as the document camera does. Applies to photos and images you add from now on." = "La foto de una página se recorta a la página y se endereza, como hace la cámara de documentos. Se aplica a las fotos e imágenes que añadas a partir de ahora.";
+"Keep Text Selectable" = "Mantener el texto seleccionable";
+"In a PDF that has text, the text that is not redacted can still be selected, copied and searched. Scans and photos stay pictures without text." = "En un PDF que contiene texto, el texto no censurado se puede seguir seleccionando, copiando y buscando. Los escaneos y las fotos siguen siendo imágenes sin texto.";
 "Cancel" = "Cancelar";
 "More" = "Más";
 "Saves the redacted PDF" = "Guarda el PDF censurado";
@@ -52,7 +53,7 @@
 "Apple's on-device language model. More accurate, but takes a few seconds per page." = "El modelo de lenguaje de Apple en el dispositivo. Más preciso, pero tarda unos segundos por página.";
 "Built into AutoRedact. Faster, but less accurate." = "Integrado en AutoRedact. Más rápido, pero menos preciso.";
 "Both run on this device only. Fixed rules always apply; the model adds what they miss. Amounts and dates always stay visible." = "Ambos se ejecutan solo en este dispositivo. Las reglas fijas se aplican siempre; el modelo añade lo que se les escapa. Los importes y las fechas siguen siempre visibles.";
-"Choose which model finds personal data: Apple Intelligence or AutoRedact AI" = "Elegir qué modelo busca los datos personales: Apple Intelligence o AutoRedact IA";
+"Choose which model finds personal data and whether text stays selectable" = "Elige qué modelo encuentra los datos personales y si el texto sigue siendo seleccionable";
 "Looking for codes, faces and signatures, page %lld of %lld" = "Buscando códigos, caras y firmas, página %lld de %lld";
 "%lld areas will be redacted. Tap a marker to toggle it, tap any text to redact it." = "Se censurarán %lld áreas. Toca una marca para activarla o desactivarla; toca un texto para censurarlo.";
 "Click a marker to toggle it. Click any text to redact it, or drag on the page to add your own." = "Haz clic en una marca para activarla o desactivarla. Haz clic en un texto para censurarlo, o arrastra sobre la página para añadir un área propia.";

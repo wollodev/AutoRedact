@@ -23,8 +23,14 @@ public enum Exporter {
         return ctx.makeImage()
     }
 
-    /// Writes a new PDF made only of flattened page images. No text layer or metadata of the original survives.
-    public static func exportPDF(_ document: RedactionDocument, to url: URL) throws {
+    /// Writes a new PDF made of flattened page images. Nothing of the original file is carried over:
+    /// not its metadata, and nothing that lies under a black box.
+    ///
+    /// - Parameter keepsText: Whether the text of a PDF that has text is written on top of the page
+    ///   images, invisibly, so that it can still be selected, copied and searched. Only the words
+    ///   that are not blacked out, see `PageImage.selectableText`. Without it, and for images and
+    ///   scans, the pages are pictures only.
+    public static func exportPDF(_ document: RedactionDocument, to url: URL, keepsText: Bool = true) throws {
         let data = NSMutableData()
         guard let consumer = CGDataConsumer(data: data as CFMutableData),
               let pdf = CGContext(consumer: consumer, mediaBox: nil, nil) else { throw ExportError.failed }
@@ -38,6 +44,7 @@ public enum Exporter {
                 let boxData = Data(bytes: &box, count: MemoryLayout<CGRect>.size)
                 pdf.beginPDFPage([kCGPDFContextMediaBox: boxData] as CFDictionary)
                 pdf.draw(jpeg, in: box)
+                if keepsText { TextLayer.draw(page.selectableText, except: rects, in: pdf, box: box) }
                 pdf.endPDFPage()
                 return true
             }

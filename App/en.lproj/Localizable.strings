@@ -36,7 +36,6 @@
 "Reading text, page %lld of %lld" = "Reading text, page %lld of %lld";
 "Loading…" = "Loading…";
 "Detection" = "Detection";
-"Detection…" = "Detection…";
 "Check for Updates…" = "Check for Updates…";
 "Find personal data with" = "Find personal data with";
 "Looking for personal data, page %lld of %lld" = "Looking for personal data, page %lld of %lld";
@@ -45,6 +44,8 @@
 "Settings…" = "Settings…";
 "Crop Photos Automatically" = "Crop Photos Automatically";
 "A photo of a page is cropped to the page and straightened, as the document camera does. Applies to photos and images you add from now on." = "A photo of a page is cropped to the page and straightened, as the document camera does. Applies to photos and images you add from now on.";
+"Keep Text Selectable" = "Keep Text Selectable";
+"In a PDF that has text, the text that is not redacted can still be selected, copied and searched. Scans and photos stay pictures without text." = "In a PDF that has text, the text that is not redacted can still be selected, copied and searched. Scans and photos stay pictures without text.";
 "Cancel" = "Cancel";
 "More" = "More";
 "Saves the redacted PDF" = "Saves the redacted PDF";
@@ -53,7 +54,7 @@
 "Apple's on-device language model. More accurate, but takes a few seconds per page." = "Apple's on-device language model. More accurate, but takes a few seconds per page.";
 "Built into AutoRedact. Faster, but less accurate." = "Built into AutoRedact. Faster, but less accurate.";
 "Both run on this device only. Fixed rules always apply; the model adds what they miss. Amounts and dates always stay visible." = "Both run on this device only. Fixed rules always apply; the model adds what they miss. Amounts and dates always stay visible.";
-"Choose which model finds personal data: Apple Intelligence or AutoRedact AI" = "Choose which model finds personal data: Apple Intelligence or AutoRedact AI";
+"Choose which model finds personal data and whether text stays selectable" = "Choose which model finds personal data and whether text stays selectable";
 "Looking for codes, faces and signatures, page %lld of %lld" = "Looking for codes, faces and signatures, page %lld of %lld";
 "%lld areas will be redacted. Tap a marker to toggle it, tap any text to redact it." = "%lld areas will be redacted. Tap a marker to toggle it, tap any text to redact it.";
 "Click a marker to toggle it. Click any text to redact it, or drag on the page to add your own." = "Click a marker to toggle it. Click any text to redact it, or drag on the page to add your own.";

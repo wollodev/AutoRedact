@@ -38,7 +38,7 @@ struct AutoRedactApp: App {
             }
             SidebarCommands()
             CommandGroup(replacing: .appSettings) {
-                Button("Detection…") { model.isShowingSettings = true }.keyboardShortcut(",")
+                Button("Settings…") { model.isShowingSettings = true }.keyboardShortcut(",")
             }
         }
         #else

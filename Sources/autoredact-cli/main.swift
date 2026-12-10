@@ -4,6 +4,8 @@ import Foundation
 var args = Array(CommandLine.arguments.dropFirst())
 let verbose = args.contains("--verbose")
 args.removeAll { $0 == "--verbose" }
+let keepsText = !args.contains("--no-text")
+args.removeAll { $0 == "--no-text" }
 
 // --method apple|model chooses which model supports the rules. --names is the older spelling.
 var method = DetectionMethod.standard
@@ -23,10 +25,12 @@ if let option = args.firstIndex(where: { $0 == "--method" || $0 == "--names" }) 
 
 guard let first = args.first else {
     print("""
-    Usage: autoredact-cli [--verbose] [--method apple|model] <input.pdf|image> [output.pdf]
+    Usage: autoredact-cli [--verbose] [--no-text] [--method apple|model] <input.pdf|image> [output.pdf]
 
     Writes a redacted PDF and prints how much was redacted.
       --verbose   Also print the redacted values (sensitive!).
+      --no-text   Write pictures of the pages only. By default the text of a PDF that has text can
+                  still be selected and searched in the result, as far as it is not redacted.
       --method    Which model supports the rules: Apple's on-device language model (apple), which
                   finds more and is slower, or AutoRedact's own model (model). Default: model.
     """)
@@ -45,7 +49,7 @@ do {
             print("p.\(finding.pageIndex + 1)  \(category) \(finding.text)")
         }
     }
-    try Exporter.exportPDF(document, to: output)
+    try Exporter.exportPDF(document, to: output, keepsText: keepsText)
     let counts = RedactionCategory.allCases.compactMap { category -> String? in
         let count = document.findings.filter { $0.category == category }.count
         return count > 0 ? "\(category.rawValue): \(count)" : nil

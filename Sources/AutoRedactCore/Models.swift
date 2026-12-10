@@ -72,11 +72,19 @@ public struct PageImage {
     /// The size of the full bitmap in pixels.
     public let pixelWidth: Int, pixelHeight: Int
     private let render: (_ maxPixelSize: Int?) -> CGImage?
+    /// Reads the words of the page's own text, for a page of a PDF that has text.
+    let ownText: (() -> [TextWord])?
+    /// The words that stay text in the exported PDF, so they can be selected, copied and searched
+    /// there. They are the page's own text as far as it can be seen on the page (see `TextLayer`).
+    /// Empty for images and scans. They are not redacted: the export leaves out what a black box covers.
+    public var selectableText: [TextWord] = []
 
-    public init(pointSize: CGSize, pixelWidth: Int, pixelHeight: Int, render: @escaping (_ maxPixelSize: Int?) -> CGImage?) {
+    public init(pointSize: CGSize, pixelWidth: Int, pixelHeight: Int, ownText: (() -> [TextWord])? = nil,
+                render: @escaping (_ maxPixelSize: Int?) -> CGImage?) {
         self.pointSize = pointSize
         self.pixelWidth = pixelWidth
         self.pixelHeight = pixelHeight
+        self.ownText = ownText
         self.render = render
     }
 

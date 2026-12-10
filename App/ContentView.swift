@@ -71,14 +71,14 @@ struct ContentView: View {
         #endif
     }
 
-    /// The gear in the toolbar, on every screen: choose the detection method and, on iOS, whether
-    /// photos are cropped.
+    /// The gear in the toolbar, on every screen: choose the detection method, whether text stays
+    /// selectable in the exported PDF and, on iOS, whether photos are cropped.
     private var settingsButton: some View {
         #if os(iOS)
         Button("Settings", systemImage: "gearshape") { model.isShowingSettings = true }
         #else
-        Button("Detection", systemImage: "gearshape") { model.isShowingSettings = true }
-            .help("Choose which model finds personal data: Apple Intelligence or AutoRedact AI")
+        Button("Settings", systemImage: "gearshape") { model.isShowingSettings = true }
+            .help("Choose which model finds personal data and whether text stays selectable")
         #endif
     }
 

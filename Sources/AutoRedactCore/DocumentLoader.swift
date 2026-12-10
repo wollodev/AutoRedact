@@ -57,7 +57,8 @@ public enum DocumentLoader {
             if page.rotation % 180 != 0 { size = CGSize(width: size.height, height: size.width) }
             guard size.width > 0, size.height > 0 else { continue }
             let scale = min(dpi / 72, maxPixels / max(size.width, size.height))
-            pages.append(PageImage(pointSize: size, pixelWidth: Int((size.width * scale).rounded()), pixelHeight: Int((size.height * scale).rounded())) { maxPixelSize in
+            pages.append(PageImage(pointSize: size, pixelWidth: Int((size.width * scale).rounded()), pixelHeight: Int((size.height * scale).rounded()),
+                                   ownText: { source.words(page: index, size: size) }) { maxPixelSize in
                 let scale = min(scale, maxPixelSize.map { CGFloat($0) / max(size.width, size.height) } ?? scale)
                 return source.render(page: index, size: size, scale: scale)
             })
@@ -121,5 +122,22 @@ private final class PDFSource: @unchecked Sendable {
         context.scaleBy(x: scale, y: scale)
         page.draw(with: .cropBox, to: context)
         return context.makeImage()
+    }
+
+    /// The words of a page's own text and where they stand, normalized with a top-left origin.
+    func words(page index: Int, size: CGSize) -> [TextWord] {
+        lock.lock(); defer { lock.unlock() }
+        guard let page = document.page(at: index), let text = page.string else { return [] }
+        // From the page's own coordinates to the page as it is drawn: turned, and cut to its crop box.
+        let transform = page.transform(for: .cropBox)
+        return TextLine.pieces(of: text).compactMap { piece in
+            // A selection, not `characterBounds(at:)`: that one miscounts after every line break.
+            guard let selection = page.selection(for: NSRange(piece, in: text)) else { return nil }
+            let box = selection.bounds(for: page).applying(transform)
+            let rect = CGRect(x: box.minX / size.width, y: 1 - box.maxY / size.height,
+                              width: box.width / size.width, height: box.height / size.height)
+            guard rect.width > 0, rect.height > 0, CGRect(x: 0, y: 0, width: 1, height: 1).contains(rect) else { return nil }
+            return TextWord(text: String(text[piece]), rect: rect)
+        }
     }
 }

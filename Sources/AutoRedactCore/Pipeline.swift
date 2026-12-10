@@ -28,7 +28,7 @@ public enum Pipeline {
     public static func process(inputs: [DocumentInput], method: DetectionMethod = .standard,
                                progress: (@Sendable (PipelineProgress) -> Void)? = nil) async throws -> RedactionDocument {
         progress?(PipelineProgress(step: .loading, fraction: 0))
-        let pages = try inputs.flatMap { try DocumentLoader.load($0) }
+        var pages = try inputs.flatMap { try DocumentLoader.load($0) }
         let pageCount = pages.count
 
         var source = DetectionMethod.usable(preferring: method)
@@ -44,6 +44,7 @@ public enum Pipeline {
         // Page by page: the bitmap of a page only exists while its text is read and its picture is
         // looked at. Keeping the bitmaps of all pages would cost about 15 MB per page.
         var lines: [[TextLine]] = []
+        var words: [[TextWord]] = []
         var visualFindings: [Finding] = []
         for (index, page) in pages.enumerated() {
             report(.readingText(page: index + 1, of: pageCount))
@@ -51,6 +52,9 @@ public enum Pipeline {
                 guard let image = page.makeImage() else { throw LoadError.unreadable }
                 let pageLines = try TextRecognizer.recognize(image)
                 lines.append(pageLines)
+                let pageWords = pageLines.flatMap(\.words)
+                words.append(pageWords)
+                if let ownText = page.ownText { pages[index].selectableText = TextLayer.visible(ownText(), read: pageWords) }
                 done += 1
                 report(.lookingAtImages(page: index + 1, of: pageCount))
                 visualFindings += VisualDetector.findings(in: image, pageIndex: index)
@@ -81,6 +85,6 @@ public enum Pipeline {
         let result = detector.analyze(pages: lines, suggestions: suggestions)
 
         return RedactionDocument(pages: pages, findings: result.findings + visualFindings, redactedText: result.redactedText,
-                                 words: lines.map { $0.flatMap(\.words) })
+                                 words: words)
     }
 }

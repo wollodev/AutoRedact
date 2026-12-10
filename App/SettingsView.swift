@@ -17,8 +17,8 @@ extension DetectionMethod {
     }
 }
 
-/// Lets the user choose which model supports the fixed rules in finding personal data and, on iOS, whether
-/// photos of a page are cropped to the page.
+/// Lets the user choose which model supports the fixed rules in finding personal data, whether text
+/// stays selectable in the exported PDF and, on iOS, whether photos of a page are cropped to the page.
 ///
 /// The choices only take effect with "Done". Until then they are a selection in this sheet, so trying
 /// the options does not start a new analysis, and "Cancel" or an unchanged choice does nothing.
@@ -26,14 +26,17 @@ struct SettingsView: View {
     @Bindable var model: AppModel
     @State private var selection: DetectionMethod
     @State private var cropsPhotos: Bool
+    @State private var keepsText: Bool
 
     init(model: AppModel) {
         self.model = model
         _selection = State(initialValue: model.detectionMethod)
         _cropsPhotos = State(initialValue: model.cropsPhotos)
+        _keepsText = State(initialValue: model.keepsText)
     }
 
     private let choices = DetectionMethod.allCases
+    private let textNote: LocalizedStringKey = "In a PDF that has text, the text that is not redacted can still be selected, copied and searched. Scans and photos stay pictures without text."
     private let note: LocalizedStringKey = "Both run on this device only. Fixed rules always apply; the model adds what they miss. Amounts and dates always stay visible."
 
     var body: some View {
@@ -52,6 +55,9 @@ struct SettingsView: View {
             .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color.primary.opacity(0.06)))
             Text(note).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Text("Export").font(.title3.bold()).padding(.top, 6)
+            Toggle("Keep Text Selectable", isOn: $keepsText)
+            Text(textNote).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
                 Spacer()
                 Button("Cancel") { cancel() }.keyboardShortcut(.cancelAction)
@@ -68,6 +74,11 @@ struct SettingsView: View {
                 Text("Find personal data with")
             } footer: {
                 Text(note)
+            }
+            Section {
+                Toggle("Keep Text Selectable", isOn: $keepsText)
+            } footer: {
+                Text(textNote)
             }
             Section {
                 Toggle("Crop Photos Automatically", isOn: $cropsPhotos)
@@ -89,6 +100,7 @@ struct SettingsView: View {
     private func confirm() {
         model.isShowingSettings = false
         if cropsPhotos != model.cropsPhotos { model.cropsPhotos = cropsPhotos }
+        if keepsText != model.keepsText { model.keepsText = keepsText }
         if selection != model.detectionMethod { model.detectionMethod = selection }
     }
 

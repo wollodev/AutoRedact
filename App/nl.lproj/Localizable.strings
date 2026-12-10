@@ -36,7 +36,6 @@
 "Reading text, page %lld of %lld" = "Tekst lezen, pagina %lld van %lld";
 "Loading…" = "Laden…";
 "Detection" = "Herkenning";
-"Detection…" = "Herkenning…";
 "Check for Updates…" = "Zoek naar updates…";
 "Find personal data with" = "Zoek persoonsgegevens met";
 "Looking for personal data, page %lld of %lld" = "Persoonsgegevens zoeken, pagina %lld van %lld";
@@ -45,6 +44,8 @@
 "Settings…" = "Instellingen…";
 "Crop Photos Automatically" = "Snijd foto’s automatisch bij";
 "A photo of a page is cropped to the page and straightened, as the document camera does. Applies to photos and images you add from now on." = "Een foto van een pagina wordt bijgesneden tot de pagina en rechtgezet, zoals de documentcamera dat doet. Geldt voor foto’s en afbeeldingen die je vanaf nu toevoegt.";
+"Keep Text Selectable" = "Houd tekst selecteerbaar";
+"In a PDF that has text, the text that is not redacted can still be selected, copied and searched. Scans and photos stay pictures without text." = "In een pdf met tekst kan de tekst die niet zwartgemaakt is nog steeds worden geselecteerd, gekopieerd en doorzocht. Scans en foto’s blijven afbeeldingen zonder tekst.";
 "Cancel" = "Annuleer";
 "More" = "Meer";
 "Saves the redacted PDF" = "Bewaart de zwartgemaakte pdf";
@@ -52,7 +53,7 @@
 "Apple's on-device language model. More accurate, but takes a few seconds per page." = "Het taalmodel van Apple op het apparaat. Nauwkeuriger, maar heeft een paar seconden per pagina nodig.";
 "Built into AutoRedact. Faster, but less accurate." = "Ingebouwd in AutoRedact. Sneller, maar minder nauwkeurig.";
 "Both run on this device only. Fixed rules always apply; the model adds what they miss. Amounts and dates always stay visible." = "Beide werken alleen op dit apparaat. Vaste regels gelden altijd; het model vult aan wat ze missen. Bedragen en datums blijven altijd zichtbaar.";
-"Choose which model finds personal data: Apple Intelligence or AutoRedact AI" = "Kies welk model persoonsgegevens vindt: Apple Intelligence of AutoRedact AI";
+"Choose which model finds personal data and whether text stays selectable" = "Kies welk model persoonsgegevens vindt en of tekst selecteerbaar blijft";
 "Looking for codes, faces and signatures, page %lld of %lld" = "Codes, gezichten en handtekeningen zoeken, pagina %lld van %lld";
 "%lld areas will be redacted. Tap a marker to toggle it, tap any text to redact it." = "%lld gebieden worden zwartgemaakt. Tik op een markering om deze aan of uit te zetten, tik op tekst om die zwart te maken.";
 "Click a marker to toggle it. Click any text to redact it, or drag on the page to add your own." = "Klik op een markering om deze aan of uit te zetten. Klik op tekst om die zwart te maken, of sleep op de pagina om zelf een gebied toe te voegen.";

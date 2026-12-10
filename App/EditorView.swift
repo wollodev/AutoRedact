@@ -52,8 +52,8 @@ struct EditorView: View {
                     .help("Adds more files as further pages of this document")
                 Toggle("Preview", systemImage: "eye", isOn: $model.previewFinal)
                     .help("Shows the result exactly as it will be exported")
-                Button("Detection", systemImage: "gearshape") { model.isShowingSettings = true }
-                    .help("Choose which model finds personal data: Apple Intelligence or AutoRedact AI")
+                Button("Settings", systemImage: "gearshape") { model.isShowingSettings = true }
+                    .help("Choose which model finds personal data and whether text stays selectable")
             }
             ToolbarItem(placement: .primaryAction) {
                 Button("Export", systemImage: "square.and.arrow.up") { model.export() }

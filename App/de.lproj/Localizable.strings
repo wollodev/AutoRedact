@@ -36,7 +36,6 @@
 "Reading text, page %lld of %lld" = "Text lesen, Seite %lld von %lld";
 "Loading…" = "Laden …";
 "Detection" = "Erkennung";
-"Detection…" = "Erkennung …";
 "Check for Updates…" = "Nach Updates suchen …";
 "Find personal data with" = "Persönliche Daten finden mit";
 "Looking for personal data, page %lld of %lld" = "Persönliche Daten suchen, Seite %lld von %lld";
@@ -45,6 +44,8 @@
 "Settings…" = "Einstellungen …";
 "Crop Photos Automatically" = "Fotos automatisch zuschneiden";
 "A photo of a page is cropped to the page and straightened, as the document camera does. Applies to photos and images you add from now on." = "Ein Foto einer Seite wird auf die Seite zugeschnitten und begradigt, wie bei der Dokumentenkamera. Gilt für Fotos und Bilder, die ab jetzt hinzugefügt werden.";
+"Keep Text Selectable" = "Text auswählbar lassen";
+"In a PDF that has text, the text that is not redacted can still be selected, copied and searched. Scans and photos stay pictures without text." = "In einem PDF mit Text lässt sich der nicht geschwärzte Text weiterhin auswählen, kopieren und durchsuchen. Scans und Fotos bleiben Bilder ohne Text.";
 "Cancel" = "Abbrechen";
 "More" = "Mehr";
 "Saves the redacted PDF" = "Sichert das geschwärzte PDF";
@@ -52,7 +53,7 @@
 "Apple's on-device language model. More accurate, but takes a few seconds per page." = "Apples Sprachmodell auf diesem Gerät. Genauer, braucht aber einige Sekunden pro Seite.";
 "Built into AutoRedact. Faster, but less accurate." = "In AutoRedact eingebaut. Schneller, aber ungenauer.";
 "Both run on this device only. Fixed rules always apply; the model adds what they miss. Amounts and dates always stay visible." = "Beide laufen nur auf diesem Gerät. Feste Regeln gelten immer; das Modell ergänzt, was sie übersehen. Beträge und Daten bleiben immer sichtbar.";
-"Choose which model finds personal data: Apple Intelligence or AutoRedact AI" = "Wählen, welches Modell persönliche Daten findet: Apple Intelligence oder AutoRedact KI";
+"Choose which model finds personal data and whether text stays selectable" = "Wählen, welches Modell persönliche Daten findet und ob Text auswählbar bleibt";
 "Looking for codes, faces and signatures, page %lld of %lld" = "Codes, Gesichter und Unterschriften suchen, Seite %lld von %lld";
 "%lld areas will be redacted. Tap a marker to toggle it, tap any text to redact it." = "%lld Stellen werden geschwärzt. Tippen auf eine Markierung schaltet sie um, Tippen auf einen Text schwärzt ihn.";
 "Click a marker to toggle it. Click any text to redact it, or drag on the page to add your own." = "Klick auf eine Markierung schaltet sie um. Klick auf einen Text schwärzt ihn, Ziehen auf der Seite fügt eine eigene Schwärzung hinzu.";

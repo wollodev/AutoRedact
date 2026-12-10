@@ -61,6 +61,13 @@ final class AppModel {
         didSet { UserDefaults.standard.set(cropsPhotos, forKey: AppModel.cropsPhotosKey) }
     }
 
+    /// Whether the text of a PDF that has text can still be selected, copied and searched in the
+    /// exported PDF, as far as it is not redacted. Scans and photos are exported as pictures either way.
+    var keepsText: Bool = UserDefaults.standard.object(forKey: AppModel.keepsTextKey) as? Bool ?? true {
+        didSet { UserDefaults.standard.set(keepsText, forKey: AppModel.keepsTextKey) }
+    }
+
+    private static let keepsTextKey = "keepsText"
     private static let cropsPhotosKey = "cropsPhotos"
     private static let hasChosenDetectionMethodKey = "hasChosenDetectionMethod"
     private static let detectionMethodKey = "nameDetection" // the name it had when only names were covered
@@ -236,12 +243,13 @@ final class AppModel {
         guard !isExporting else { return }
         isExporting = true
         let document = RedactionDocument(pages: pages, findings: findings)
+        let keepsText = keepsText
         Task {
             defer { isExporting = false }
             do {
                 try await Task.detached(priority: .userInitiated) {
                     try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-                    try Exporter.exportPDF(document, to: url)
+                    try Exporter.exportPDF(document, to: url, keepsText: keepsText)
                 }.value
                 completion()
             } catch {

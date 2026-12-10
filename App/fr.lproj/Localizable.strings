@@ -36,7 +36,6 @@
 "Reading text, page %lld of %lld" = "Lecture du texte, page %lld sur %lld";
 "Loading…" = "Chargement…";
 "Detection" = "Détection";
-"Detection…" = "Détection…";
 "Check for Updates…" = "Rechercher les mises à jour…";
 "Find personal data with" = "Trouver les données personnelles avec";
 "Looking for personal data, page %lld of %lld" = "Recherche de données personnelles, page %lld sur %lld";
@@ -45,6 +44,8 @@
 "Settings…" = "Réglages…";
 "Crop Photos Automatically" = "Recadrer les photos automatiquement";
 "A photo of a page is cropped to the page and straightened, as the document camera does. Applies to photos and images you add from now on." = "La photo d’une page est recadrée sur la page et redressée, comme le fait l’appareil photo pour documents. S’applique aux photos et images ajoutées à partir de maintenant.";
+"Keep Text Selectable" = "Garder le texte sélectionnable";
+"In a PDF that has text, the text that is not redacted can still be selected, copied and searched. Scans and photos stay pictures without text." = "Dans un PDF qui contient du texte, le texte non caviardé peut toujours être sélectionné, copié et recherché. Les scans et les photos restent des images sans texte.";
 "Cancel" = "Annuler";
 "More" = "Plus";
 "Saves the redacted PDF" = "Enregistre le PDF caviardé";
@@ -52,7 +53,7 @@
 "Apple's on-device language model. More accurate, but takes a few seconds per page." = "Le modèle de langage d’Apple, sur l’appareil. Plus précis, mais prend quelques secondes par page.";
 "Built into AutoRedact. Faster, but less accurate." = "Intégré à AutoRedact. Plus rapide, mais moins précis.";
 "Both run on this device only. Fixed rules always apply; the model adds what they miss. Amounts and dates always stay visible." = "Les deux fonctionnent uniquement sur cet appareil. Les règles fixes s’appliquent toujours ; le modèle ajoute ce qui leur échappe. Les montants et les dates restent toujours visibles.";
-"Choose which model finds personal data: Apple Intelligence or AutoRedact AI" = "Choisir le modèle qui trouve les données personnelles : Apple Intelligence ou AutoRedact IA";
+"Choose which model finds personal data and whether text stays selectable" = "Choisir le modèle qui trouve les données personnelles et si le texte reste sélectionnable";
 "Looking for codes, faces and signatures, page %lld of %lld" = "Recherche de codes, visages et signatures, page %lld sur %lld";
 "%lld areas will be redacted. Tap a marker to toggle it, tap any text to redact it." = "%lld zones seront caviardées. Touchez un repère pour l’activer ou le désactiver, touchez un texte pour le caviarder.";
 "Click a marker to toggle it. Click any text to redact it, or drag on the page to add your own." = "Cliquez sur un repère pour l’activer ou le désactiver. Cliquez sur un texte pour le caviarder, ou faites glisser sur la page pour ajouter votre propre caviardage.";
