@@ -252,6 +252,35 @@ h1 {
     box-shadow: 0 20px 36px -18px rgba(0, 0, 0, 0.45);
 }
 
+/* The privacy page: plain running text in the same column. */
+
+.top a:has(img) {
+    display: block;
+    line-height: 0;
+}
+
+.text {
+    max-width: 40rem;
+    margin-top: 0.9rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+.text h2 {
+    margin: 2rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 650;
+}
+
+.text p {
+    margin: 0.5rem 0 0;
+}
+
+.text .updated {
+    margin: 0;
+    color: var(--muted);
+}
+
 footer {
     max-width: 40rem;
     margin-top: 3rem;
