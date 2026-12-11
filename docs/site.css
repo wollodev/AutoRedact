@@ -1,0 +1,302 @@
+/* The website of AutoRedact, served by GitHub Pages from this folder. No external fonts or files. */
+
+:root {
+    /* One quiet, left-aligned column: icon, name, two sentences, the download, then the screenshot.
+       One typeface, and one tint, taken from the app icon, for the marked words. */
+    --bg: #f7f7f9;
+    --ink: #16161a;
+    --muted: #6b6b76;
+    --line: rgba(22, 22, 26, 0.12);
+    --fill: rgba(22, 22, 26, 0.06);
+    --mark: #e3e0fa;
+    --focus: #5a6cf5;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #111114;
+        --ink: #f2f2f5;
+        --muted: #9d9daa;
+        --line: rgba(255, 255, 255, 0.14);
+        --fill: rgba(255, 255, 255, 0.08);
+        --mark: #37335c;
+        --focus: #8f9bff;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 1rem/1.5 var(--sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.page {
+    max-width: 58rem;
+    margin-inline: auto;
+    padding: 2.5rem 1.5rem 3rem;
+}
+
+/* Icon and language */
+
+.top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.top img {
+    display: block;
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.links a {
+    text-decoration: none;
+}
+
+.links a:hover {
+    color: var(--ink);
+}
+
+.links [aria-current] {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.github {
+    display: flex;
+    margin-right: 0.5rem;
+    color: var(--ink);
+}
+
+.links .github:hover {
+    opacity: 0.7;
+}
+
+/* Name, two sentences, download */
+
+h1 {
+    margin: 1.75rem 0 0;
+    font-size: 2.5rem;
+    font-weight: 680;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.lede {
+    max-width: 33rem;
+    margin: 0.9rem 0 0;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+/* A word that the app would find. It is a black bar until the pointer is over the text or over one
+   of the buttons below it, then it shows. On a touch screen a tap on the text does that, see site.js. */
+.lede mark {
+    padding: 0.08em 0.3em;
+    border-radius: 4px;
+    background: var(--mark);
+    color: inherit;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.lede mark:nth-of-type(2) { transition-delay: 0.06s; }
+.lede mark:nth-of-type(3) { transition-delay: 0.12s; }
+.lede mark:nth-of-type(4) { transition-delay: 0.18s; }
+.lede mark:nth-of-type(5) { transition-delay: 0.24s; }
+
+.lede.redacted mark {
+    background: var(--ink);
+    color: transparent;
+}
+
+@media (hover: hover) {
+    .lede mark {
+        background: var(--ink);
+        color: transparent;
+    }
+
+    .lede:hover mark,
+    main:has(.btn:hover) .lede mark,
+    main:has(.btn:focus-visible) .lede mark {
+        background: var(--mark);
+        color: inherit;
+    }
+}
+
+/* The two buttons stand one below the other, equally wide: what it is on the left, a note on the right. */
+.get {
+    display: grid;
+    gap: 0.6rem;
+    width: min(100%, 19rem);
+    margin-top: 2.25rem;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 3.25rem;
+    padding: 0 1.1rem 0 1rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn svg {
+    flex: none;
+}
+
+/* The note at the right end: the number of the latest version, filled in by site.js, or "coming soon". */
+.meta {
+    margin-left: auto;
+    padding-left: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.62;
+}
+
+.meta:empty {
+    display: none;
+}
+
+.primary {
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 8px 18px -10px rgba(0, 0, 0, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 12px 22px -10px rgba(0, 0, 0, 0.45);
+}
+
+.primary:active {
+    transform: none;
+}
+
+/* The iOS app is not out yet: a greyed-out place for its badge. */
+.soon {
+    border-color: var(--line);
+    color: var(--muted);
+    font-weight: 500;
+    cursor: default;
+    user-select: none;
+}
+
+/* Screenshots: the Mac window, with the iPhone standing over its lower right corner */
+
+.shots {
+    position: relative;
+    margin: 3.5rem 0 0;
+    padding: 0 7% 2rem 0;
+}
+
+.shots img {
+    display: block;
+    height: auto;
+}
+
+.shots .mac {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 28px 50px -28px rgba(0, 0, 0, 0.35);
+}
+
+.shots .phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 20%;
+    border: 5px solid #16161a;
+    border-radius: clamp(14px, 2.4vw, 26px);
+    box-shadow: 0 20px 36px -18px rgba(0, 0, 0, 0.45);
+}
+
+footer {
+    max-width: 40rem;
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
+
+footer p {
+    margin: 0;
+}
+
+@media (max-width: 560px) {
+    .page {
+        padding-top: 1.75rem;
+    }
+
+    h1 {
+        font-size: 2.1rem;
+    }
+
+    .lede {
+        font-size: 1.15rem;
+    }
+
+    .get {
+        width: 100%;
+    }
+
+    .shots {
+        margin-top: 2.75rem;
+        padding: 0;
+    }
+
+    /* On a phone the iPhone screenshot stands below the Mac one, overlapping its lower edge. */
+    .shots .phone {
+        position: relative;
+        width: 46%;
+        margin: -2.5rem auto 0;
+        border-radius: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lede mark,
+    .primary {
+        transition: none;
+    }
+}
