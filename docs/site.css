@@ -157,11 +157,12 @@ h1 {
     }
 }
 
-/* The two buttons stand one below the other, equally wide: what it is on the left, a note on the right. */
+/* The two buttons stand side by side, equally wide: what it is on the left, a note on the right. */
 .get {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.6rem;
-    width: min(100%, 19rem);
+    width: min(100%, 34rem);
     margin-top: 2.25rem;
 }
 
@@ -263,6 +264,14 @@ footer p {
     margin: 0;
 }
 
+footer p + p {
+    margin-top: 0.6rem;
+}
+
+footer a:hover {
+    color: var(--ink);
+}
+
 @media (max-width: 560px) {
     .page {
         padding-top: 1.75rem;
@@ -276,8 +285,9 @@ footer p {
         font-size: 1.15rem;
     }
 
+    /* On a phone there is no room for two: one below the other. */
     .get {
-        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .shots {
