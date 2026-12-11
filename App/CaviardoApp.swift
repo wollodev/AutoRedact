@@ -11,8 +11,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 #endif
 
+extension Bundle {
+    /// The app's name, for the texts that mention it. It is set in one place, as the display name in
+    /// the Xcode project, so the translations do not repeat it.
+    static let appName = main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Caviardo"
+}
+
 @main
-struct AutoRedactApp: App {
+struct CaviardoApp: App {
     #if os(macOS)
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     /// Nil in a build from source, which does not update itself. See `Updater`.
@@ -22,7 +28,7 @@ struct AutoRedactApp: App {
 
     var body: some Scene {
         #if os(macOS)
-        Window("AutoRedact", id: "main") {
+        Window(Bundle.appName, id: "main") {
             content.frame(minWidth: 900, minHeight: 620)
         }
         .commands {

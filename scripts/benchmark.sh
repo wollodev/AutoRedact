@@ -13,7 +13,7 @@ TABLE="$(echo "$OUTPUT" | sed -n '/^BENCHMARK-START$/,/^BENCHMARK-END$/p' | sed 
 cat > docs/benchmark.md <<EOF
 # Benchmark: detection methods
 
-AutoRedact always applies its rules. On top of them it can use its own small model or the on-device
+Caviardo always applies its rules. On top of them it can use its own small model or the on-device
 language model of Apple Intelligence, which add what the rules miss: names in running text, numbers
 with unusual labels, addresses in unusual forms. These tables compare the methods. Create them again
 with \`scripts/benchmark.sh\`.
@@ -22,7 +22,7 @@ $TABLE
 
 - **Rules only**: fixed formats, labels, titles, greetings and address blocks.
 - **System name tagger**: the small name tagger of macOS and iOS; a last resort when no model can be loaded.
-- **Own model**: AutoRedact's own model in \`Sources/AutoRedactCore/Resources\`, trained with \`Training/\`.
+- **Own model**: Caviardo's own model in \`Sources/CaviardoCore/Resources\`, trained with \`Training/\`.
 - **Apple language model**: the on-device language model of Apple Intelligence. It is asked two things
   per page: for names on the lines that could hold one, and for a second look at lines with a number
   that no rule explains.

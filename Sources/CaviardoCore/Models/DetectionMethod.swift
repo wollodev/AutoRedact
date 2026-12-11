@@ -5,7 +5,7 @@ public enum DetectionMethod: String, CaseIterable, Sendable {
     /// The language model built into the system with Apple Intelligence (see `SystemModel`). Finds
     /// more, and takes a few seconds per page.
     case systemModel
-    /// AutoRedact's own small model, which ships with the app (see `TrainedModel`). Fast, works on
+    /// Caviardo's own small model, which ships with the app (see `TrainedModel`). Fast, works on
     /// every device, and finds less.
     case trainedModel
 
@@ -17,13 +17,13 @@ public enum DetectionMethod: String, CaseIterable, Sendable {
         }
     }
 
-    /// The method used unless the caller chooses another: AutoRedact's own model, which is fast and
+    /// The method used unless the caller chooses another: Caviardo's own model, which is fast and
     /// works on every device.
     public static let standard = DetectionMethod.trainedModel
 
     /// The model that does the work when `preferred` is asked for: that one if it works on this
     /// device, otherwise the other one. So where Apple Intelligence is not supported, switched off or
-    /// still downloading, AutoRedact's own model steps in. Nil if neither works.
+    /// still downloading, Caviardo's own model steps in. Nil if neither works.
     public static func usable(preferring preferred: DetectionMethod,
                               isAvailable: (DetectionMethod) -> Bool = { $0.isAvailable }) -> DetectionMethod? {
         ([preferred] + allCases).first(where: isAvailable)

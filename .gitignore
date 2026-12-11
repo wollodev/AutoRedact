@@ -9,6 +9,6 @@ dist/
 # Each developer's own signing settings, see Config/Signing.xcconfig
 Config/Local.xcconfig
 
-# Trained models are build products; the one that ships lives in Sources/AutoRedactCore/Resources
+# Trained models are build products; the one that ships lives in Sources/CaviardoCore/Resources
 Training/Output/
 Training/.build/

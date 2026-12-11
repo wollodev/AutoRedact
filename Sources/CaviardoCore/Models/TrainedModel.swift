@@ -2,7 +2,7 @@ import CoreML
 import Foundation
 import NaturalLanguage
 
-/// AutoRedact's own small model for finding personal information. It gives every piece of a line a
+/// Caviardo's own small model for finding personal information. It gives every piece of a line a
 /// label: part of a name, an address, a bank detail, a contact detail, a number, or nothing. It was
 /// trained on generated example lines in all supported languages (see `Training/`) and ships with the app.
 public final class TrainedModel {
@@ -15,7 +15,7 @@ public final class TrainedModel {
     private static let categories: [String: RedactionCategory] = Dictionary(
         uniqueKeysWithValues: [RedactionCategory.name, .address, .bank, .contact, .id].map { (label(for: $0), $0) })
 
-    /// The model that ships with AutoRedact, or nil if its files are missing next to the program.
+    /// The model that ships with Caviardo, or nil if its files are missing next to the program.
     public static let bundled: TrainedModel? = {
         guard let url = bundledModelURL else { return nil }
         return try? TrainedModel(compiledModelAt: url)
@@ -79,8 +79,8 @@ public final class TrainedModel {
         let folders = [Bundle.main.resourceURL, Bundle.main.bundleURL, Bundle.main.executableURL?.deletingLastPathComponent()]
             + Bundle.allBundles.map { $0.bundleURL.deletingLastPathComponent() }
         for folder in folders.compactMap({ $0 }) {
-            for resources in ["AutoRedact_AutoRedactCore.bundle", "AutoRedact_AutoRedactCore.bundle/Contents/Resources", "AutoRedact_AutoRedactCore.resources"] {
-                let url = folder.appendingPathComponent(resources).appendingPathComponent("AutoRedactModel.mlmodelc")
+            for resources in ["Caviardo_CaviardoCore.bundle", "Caviardo_CaviardoCore.bundle/Contents/Resources", "Caviardo_CaviardoCore.resources"] {
+                let url = folder.appendingPathComponent(resources).appendingPathComponent("CaviardoModel.mlmodelc")
                 if FileManager.default.fileExists(atPath: url.path) { return url }
             }
         }

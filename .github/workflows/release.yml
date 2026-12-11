@@ -105,9 +105,9 @@ jobs:
             cat > notes.md <<'NOTES'
           ## Install
 
-          Download `AutoRedact-VERSION.dmg`, open it and drag AutoRedact to Applications. It runs on macOS 26 or later, on Apple silicon and Intel Macs. The app is signed and notarized by Apple.
+          Download `Caviardo-VERSION.dmg`, open it and drag Caviardo to Applications. It runs on macOS 26 or later, on Apple silicon and Intel Macs. The app is signed and notarized by Apple.
 
-          `autoredact-tools-VERSION-macos.zip` contains the command-line tool and the MCP server for Claude. Keep the folder `AutoRedact_AutoRedactCore.bundle` next to them: it holds the detection model.
+          `caviardo-tools-VERSION-macos.zip` contains the command-line tool and the MCP server for Claude. Keep the folder `Caviardo_CaviardoCore.bundle` next to them: it holds the detection model.
 
           The iOS app is not part of the release. Build it from source with Xcode.
           NOTES
@@ -115,15 +115,15 @@ jobs:
             cat > notes.md <<'NOTES'
           ## Install
 
-          Download `AutoRedact-VERSION.dmg`, open it and drag AutoRedact to Applications. It runs on macOS 26 or later, on Apple silicon and Intel Macs.
+          Download `Caviardo-VERSION.dmg`, open it and drag Caviardo to Applications. It runs on macOS 26 or later, on Apple silicon and Intel Macs.
 
           This build is not notarized by Apple. On first start macOS will refuse to open it: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
 
-          `autoredact-tools-VERSION-macos.zip` contains the command-line tool and the MCP server for Claude. Keep the folder `AutoRedact_AutoRedactCore.bundle` next to them: it holds the detection model. After unpacking, run `xattr -dr com.apple.quarantine .` in that folder once so macOS lets them start.
+          `caviardo-tools-VERSION-macos.zip` contains the command-line tool and the MCP server for Claude. Keep the folder `Caviardo_CaviardoCore.bundle` next to them: it holds the detection model. After unpacking, run `xattr -dr com.apple.quarantine .` in that folder once so macOS lets them start.
 
           The iOS app is not part of the release. Build it from source with Xcode.
           NOTES
           fi
           sed -i '' "s/VERSION/$VERSION/g" notes.md
           gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" \
-            --title "AutoRedact $VERSION" --notes-file notes.md --generate-notes
+            --title "Caviardo $VERSION" --notes-file notes.md --generate-notes

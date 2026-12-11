@@ -1,4 +1,4 @@
-import AutoRedactCore
+import CaviardoCore
 import CoreML
 import CreateML
 import Foundation
@@ -7,7 +7,7 @@ import NaturalLanguage
 // Usage: swift run -c release train-model [crf|bert] [lines per language] [output folder] [--show-misses]
 //
 // Generates example lines from the templates and name lists in Data/, trains a word tagger on
-// them with Create ML and writes AutoRedactModel.mlmodel plus the compiled AutoRedactModel.mlmodelc.
+// them with Create ML and writes CaviardoModel.mlmodel plus the compiled CaviardoModel.mlmodelc.
 
 let arguments = Array(CommandLine.arguments.dropFirst())
 let algorithmName = arguments.first ?? "crf"
@@ -83,13 +83,13 @@ try score(validation, title: "Known names, new lines")
 try score(unseenNames, title: "Names never seen in training")
 
 try FileManager.default.createDirectory(at: outputFolder, withIntermediateDirectories: true)
-let modelFile = outputFolder.appendingPathComponent("AutoRedactModel.mlmodel")
+let modelFile = outputFolder.appendingPathComponent("CaviardoModel.mlmodel")
 // The author is set by hand: the default would write this computer's user name into the file.
 try tagger.write(to: modelFile, metadata: MLModelMetadata(
-    author: "AutoRedact contributors",
+    author: "Caviardo contributors",
     shortDescription: "Marks personal information in a line of text: names, addresses, bank details, contact details and identifying numbers. Dates, times and amounts are never marked. Trained on generated lines in German, English, French, Spanish, Italian and Dutch.",
     license: "MIT", version: "3"))
-let compiledFile = outputFolder.appendingPathComponent("AutoRedactModel.mlmodelc")
+let compiledFile = outputFolder.appendingPathComponent("CaviardoModel.mlmodelc")
 try? FileManager.default.removeItem(at: compiledFile)
 try FileManager.default.moveItem(at: try MLModel.compileModel(at: modelFile), to: compiledFile)
 

@@ -1,4 +1,4 @@
-@testable import AutoRedactCore
+@testable import CaviardoCore
 import XCTest
 
 /// What the detector does with the suggestions of a model. No model is asked here.

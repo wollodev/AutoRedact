@@ -1,4 +1,4 @@
-@testable import AutoRedactCore
+@testable import CaviardoCore
 import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
@@ -144,7 +144,7 @@ final class TrainedModelTests: XCTestCase {
     }
 
     func testOwnModelStepsInWithoutAppleIntelligence() {
-        // A device without Apple Intelligence: only AutoRedact's own model works.
+        // A device without Apple Intelligence: only Caviardo's own model works.
         let withoutAppleIntelligence: (DetectionMethod) -> Bool = { $0 == .trainedModel }
         XCTAssertEqual(DetectionMethod.usable(preferring: .systemModel, isAvailable: withoutAppleIntelligence), .trainedModel)
         XCTAssertEqual(DetectionMethod.usable(preferring: .trainedModel, isAvailable: withoutAppleIntelligence), .trainedModel)

@@ -1,8 +1,8 @@
-@testable import AutoRedactCore
+@testable import CaviardoCore
 import XCTest
 
 /// Compares the detection methods on the sample corpus: rules alone, the system's name tagger,
-/// AutoRedact's own model and Apple's on-device language model.
+/// Caviardo's own model and Apple's on-device language model.
 ///
 /// Run `scripts/benchmark.sh` to see the tables. The language model is only measured where it is available.
 final class BenchmarkTests: XCTestCase {
@@ -28,12 +28,12 @@ final class BenchmarkTests: XCTestCase {
         if DetectionMethod.trainedModel.isAvailable {
             methods.append(Method(title: "Rules + own model") { page, detector in await DetectionMethod.trainedModel.suggestions(on: page.lines, detector: detector) })
         }
-        // A model that is still being worked on: AUTOREDACT_MODEL=/path/to/AutoRedactModel.mlmodelc
-        if let path = ProcessInfo.processInfo.environment["AUTOREDACT_MODEL"],
+        // A model that is still being worked on: CAVIARDO_MODEL=/path/to/CaviardoModel.mlmodelc
+        if let path = ProcessInfo.processInfo.environment["CAVIARDO_MODEL"],
            let candidate = try? TrainedModel(compiledModelAt: URL(fileURLWithPath: path)) {
             methods.append(Method(title: "Rules + candidate model") { page, _ in page.lines.flatMap { candidate.suggestions(in: $0.text) } })
         }
-        if SystemModel.isAvailable, ProcessInfo.processInfo.environment["AUTOREDACT_SKIP_SYSTEM_MODEL"] == nil {
+        if SystemModel.isAvailable, ProcessInfo.processInfo.environment["CAVIARDO_SKIP_SYSTEM_MODEL"] == nil {
             methods.append(Method(title: "Rules + Apple language model") { page, detector in
                 // As in the app: where the language model gives no answer, the own model steps in.
                 if let answer = await DetectionMethod.systemModel.suggestions(on: page.lines, detector: detector) { return answer }
@@ -62,8 +62,8 @@ final class BenchmarkTests: XCTestCase {
         }
 
         print(table(results, documentCount: documents.count))
-        // Every miss and needless redaction per method: AUTOREDACT_BENCHMARK_DETAILS=/path/to/folder
-        if let folder = ProcessInfo.processInfo.environment["AUTOREDACT_BENCHMARK_DETAILS"] {
+        // Every miss and needless redaction per method: CAVIARDO_BENCHMARK_DETAILS=/path/to/folder
+        if let folder = ProcessInfo.processInfo.environment["CAVIARDO_BENCHMARK_DETAILS"] {
             for result in results {
                 let file = URL(fileURLWithPath: folder).appendingPathComponent(result.title.replacingOccurrences(of: " + ", with: "-") + ".txt")
                 try result.all.summary.write(to: file, atomically: true, encoding: .utf8)

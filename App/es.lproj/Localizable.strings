@@ -39,7 +39,7 @@
 "Check for Updates…" = "Buscar actualizaciones…";
 "Find personal data with" = "Buscar datos personales con";
 "Looking for personal data, page %lld of %lld" = "Buscando datos personales, página %lld de %lld";
-"AutoRedact AI" = "AutoRedact IA";
+"%@ AI" = "%@ IA";
 "Settings" = "Ajustes";
 "Settings…" = "Ajustes…";
 "Crop Photos Automatically" = "Recortar fotos automáticamente";
@@ -51,7 +51,7 @@
 "Saves the redacted PDF" = "Guarda el PDF censurado";
 "Which model should find the personal data?" = "¿Qué modelo debe buscar los datos personales?";
 "Apple's on-device language model. More accurate, but takes a few seconds per page." = "El modelo de lenguaje de Apple en el dispositivo. Más preciso, pero tarda unos segundos por página.";
-"Built into AutoRedact. Faster, but less accurate." = "Integrado en AutoRedact. Más rápido, pero menos preciso.";
+"Built into %@. Faster, but less accurate." = "Integrado en %@. Más rápido, pero menos preciso.";
 "Both run on this device only. Fixed rules always apply; the model adds what they miss. Amounts and dates always stay visible." = "Ambos se ejecutan solo en este dispositivo. Las reglas fijas se aplican siempre; el modelo añade lo que se les escapa. Los importes y las fechas siguen siempre visibles.";
 "Choose which model finds personal data and whether text stays selectable" = "Elige qué modelo encuentra los datos personales y si el texto sigue siendo seleccionable";
 "Looking for codes, faces and signatures, page %lld of %lld" = "Buscando códigos, caras y firmas, página %lld de %lld";

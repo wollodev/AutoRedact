@@ -1,4 +1,4 @@
-import AutoRedactCore
+import CaviardoCore
 import Foundation
 
 // A minimal Model Context Protocol server (JSON-RPC 2.0 over stdio, one JSON object per line).
@@ -10,7 +10,7 @@ let defaultProtocolVersion = "2025-06-18"
 let maxPageImages = 10
 
 let instructions = """
-AutoRedact blacks out personal information (names, addresses, bank details, contact details, ID numbers) \
+Caviardo blacks out personal information (names, addresses, bank details, contact details, ID numbers) \
 in PDFs and images, locally on this Mac. When the user asks to redact or anonymize a document before \
 you work with it, call redact_document with the file path FIRST. Do not read, open or attach the original \
 file, neither before nor after. Use only the redacted text or redacted PDF that the tool returns.
@@ -153,7 +153,7 @@ while let line = readLine(strippingNewline: true) {
         respond(id, result: [
             "protocolVersion": params["protocolVersion"] as? String ?? defaultProtocolVersion,
             "capabilities": ["tools": [String: Any]()],
-            "serverInfo": ["name": "autoredact", "title": "AutoRedact", "version": serverVersion],
+            "serverInfo": ["name": "caviardo", "title": "Caviardo", "version": serverVersion],
             "instructions": instructions,
         ])
     case "ping":

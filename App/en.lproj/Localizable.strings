@@ -39,7 +39,7 @@
 "Check for Updates…" = "Check for Updates…";
 "Find personal data with" = "Find personal data with";
 "Looking for personal data, page %lld of %lld" = "Looking for personal data, page %lld of %lld";
-"AutoRedact AI" = "AutoRedact AI";
+"%@ AI" = "%@ AI";
 "Settings" = "Settings";
 "Settings…" = "Settings…";
 "Crop Photos Automatically" = "Crop Photos Automatically";
@@ -52,7 +52,7 @@
 "^[%lld page](inflect: true) · ^[%lld redaction](inflect: true)" = "^[%lld page](inflect: true) · ^[%lld redaction](inflect: true)";
 "Which model should find the personal data?" = "Which model should find the personal data?";
 "Apple's on-device language model. More accurate, but takes a few seconds per page." = "Apple's on-device language model. More accurate, but takes a few seconds per page.";
-"Built into AutoRedact. Faster, but less accurate." = "Built into AutoRedact. Faster, but less accurate.";
+"Built into %@. Faster, but less accurate." = "Built into %@. Faster, but less accurate.";
 "Both run on this device only. Fixed rules always apply; the model adds what they miss. Amounts and dates always stay visible." = "Both run on this device only. Fixed rules always apply; the model adds what they miss. Amounts and dates always stay visible.";
 "Choose which model finds personal data and whether text stays selectable" = "Choose which model finds personal data and whether text stays selectable";
 "Looking for codes, faces and signatures, page %lld of %lld" = "Looking for codes, faces and signatures, page %lld of %lld";

@@ -1,4 +1,4 @@
-@testable import AutoRedactCore
+@testable import CaviardoCore
 import CoreText
 import PDFKit
 import XCTest

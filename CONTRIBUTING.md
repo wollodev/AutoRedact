@@ -1,26 +1,26 @@
-# Contributing to AutoRedact
+# Contributing to Caviardo
 
-Thanks for your interest in improving AutoRedact.
+Thanks for your interest in improving Caviardo.
 
 ## Getting started
 
 1. Install Xcode 16 or later.
 2. Clone the repository.
 3. Run the tests with `swift test`.
-4. Open `AutoRedact.xcodeproj` and run the app on your Mac or in an iOS simulator.
+4. Open `Caviardo.xcodeproj` and run the app on your Mac or in an iOS simulator.
 5. To run it on an iPhone or iPad, put your Apple developer team into `Config/Local.xcconfig`, as described in `Config/Signing.xcconfig`. That file is not committed, so the project file stays free of team IDs.
 
 ## Guidelines
 
 - **No real personal data.** Never commit or attach real documents, names, account numbers or addresses. Use made-up examples in tests, issues and pull requests.
-- **Everything stays on the device.** AutoRedact must not send documents or text to any server. Pull requests that add network access will not be accepted.
-- **Add a test** for every new or changed detection rule in `Tests/AutoRedactCoreTests`. Include a case that shows amounts and other harmless text are still kept.
+- **Everything stays on the device.** Caviardo must not send documents or text to any server. Pull requests that add network access will not be accepted.
+- **Add a test** for every new or changed detection rule in `Tests/CaviardoCoreTests`. Include a case that shows amounts and other harmless text are still kept.
 - **One app for all platforms.** Put shared UI in `App/` and keep platform-specific code behind `#if os(macOS)` or `#if os(iOS)`.
 - Code, comments and commit messages are written in English.
 
 ## How detection is organized
 
-The detection code lives in `Sources/AutoRedactCore/Detection` and separates what is language-specific from the logic that uses it.
+The detection code lives in `Sources/CaviardoCore/Detection` and separates what is language-specific from the logic that uses it.
 
 | Part | Role |
 |---|---|
@@ -42,7 +42,7 @@ The detectors, in the order they run:
 | `ShortPostcodeDetector` | Four-digit postcodes, only in an address context |
 | `NamePhraseDetector` | Names after a title, a letter opening or a label |
 | `AddressBlockNameDetector` | The name line of an address block |
-| `SuggestionDetector` | What AutoRedact's own model (`TrainedModel`) or the system's on-device language model (`SystemModel`) proposes, after strict checks: full names only, numbers and codes without plain words, and nothing that touches an amount, a date or a time |
+| `SuggestionDetector` | What Caviardo's own model (`TrainedModel`) or the system's on-device language model (`SystemModel`) proposes, after strict checks: full names only, numbers and codes without plain words, and nothing that touches an amount, a date or a time |
 | `NameTaggerDetector` | Full names known to the system's small name tagger; the last resort when no model could be asked |
 | `RepeatedNameDetector` | Every further occurrence of a name that was found once |
 
@@ -57,7 +57,7 @@ Patterns are written as raw strings (`#"..."#`), so backslashes appear exactly a
 
 ## Measuring detection
 
-`Tests/AutoRedactCoreTests/Corpus/` holds invented sample documents in every supported language. In them, everything sensitive is marked:
+`Tests/CaviardoCoreTests/Corpus/` holds invented sample documents in every supported language. In them, everything sensitive is marked:
 
 ```
 Herrn {name:Jonas Wiedemann}
@@ -82,9 +82,9 @@ When you write new sample documents, measure first and fix rules afterwards: the
 
 ## The model
 
-AutoRedact's own model is a small word tagger (a conditional random field of about 3 MB). It gives every piece
+Caviardo's own model is a small word tagger (a conditional random field of about 3 MB). It gives every piece
 of a line a label: part of a name, an address, a bank detail, a contact detail, an identifying number, or nothing.
-It lives in `Sources/AutoRedactCore/Resources/AutoRedactModel.mlmodelc` and is trained with the package in
+It lives in `Sources/CaviardoCore/Resources/CaviardoModel.mlmodelc` and is trained with the package in
 `Training/`, which needs a Mac because it uses Create ML.
 
 - `Training/Data/names.txt` holds first names and surnames per language.
@@ -108,7 +108,7 @@ cd Training && swift run -c release train-model crf 20000
 ```
 
 ```bash
-rm -rf Sources/AutoRedactCore/Resources/AutoRedactModel.mlmodelc && cp -R Training/Output/AutoRedactModel.mlmodelc Sources/AutoRedactCore/Resources/
+rm -rf Sources/CaviardoCore/Resources/CaviardoModel.mlmodelc && cp -R Training/Output/CaviardoModel.mlmodelc Sources/CaviardoCore/Resources/
 ```
 
 Then compare it with the other methods:
@@ -117,14 +117,14 @@ Then compare it with the other methods:
 scripts/benchmark.sh
 ```
 
-To try a model without installing it, set `AUTOREDACT_MODEL` to the path of its `.mlmodelc` and it appears in the
-benchmark as "candidate model". Set `AUTOREDACT_BENCHMARK_DETAILS` to a folder to get every miss and needless
-redaction per method as a text file, and `AUTOREDACT_SKIP_SYSTEM_MODEL` to leave out Apple's model, which is slow.
+To try a model without installing it, set `CAVIARDO_MODEL` to the path of its `.mlmodelc` and it appears in the
+benchmark as "candidate model". Set `CAVIARDO_BENCHMARK_DETAILS` to a folder to get every miss and needless
+redaction per method as a text file, and `CAVIARDO_SKIP_SYSTEM_MODEL` to leave out Apple's model, which is slow.
 
 Four things to keep in mind:
 
 - A model only proposes. `SuggestionDetector` decides, and it never redacts an amount, a quantity, a date or a
-  time on a model's word. Keep it that way: the point of AutoRedact is that costs and dates stay readable.
+  time on a model's word. Keep it that way: the point of Caviardo is that costs and dates stay readable.
   `TrainedModelTests.testDatesStayInEveryFormAndPlace` checks it with several thousand lines in all languages,
   for the rules alone and with the model. When you add a form of date, add it to that test as well.
 - The only date that is redacted is a date of birth after its label ("geb.", "date of birth"), by a rule.
@@ -179,6 +179,16 @@ The Mac app updates itself with [Sparkle](https://sparkle-project.org). The rele
 - The feed holds a signature of the disk image, made with `SPARKLE_PRIVATE_KEY`. The app checks it against the public key in `Config/Info.plist` (`SUPublicEDKey`) before it installs anything. Without the secret the app is built without its updater and no feed is written, so installed apps do not hear about that release.
 - Only the release script gives the app the address of the feed. An app built from source, in Xcode or with `scripts/build-app.sh`, has no updater and no "Check for Updates…" menu item.
 - A prerelease is not the "latest" release on GitHub, so installed apps do not see it.
+- The Mac app's bundle ID is still `app.autoredact.AutoRedact`, from the name the app had up to version 0.11.0. Do not change it: an app installed under the old name finds its update in the disk image by this ID, and its settings are stored under it. Such an app also keeps its old file name on disk after the update, and still asks for the feed at the repository's old address, which GitHub forwards as long as no other repository takes that name.
+
+### The app for iPhone and iPad
+
+The iOS app goes to the App Store, not to the GitHub release, and is built on the maintainer's Mac: `scripts/release-ios.sh` archives it and exports `build/ios/export/Caviardo.ipa`, signed for the App Store. With `--upload` it sends the build to App Store Connect instead, where it appears under TestFlight and can be submitted for review.
+
+- Signing is left to Xcode: it needs the team in `Config/Local.xcconfig` and that team's Apple account under Settings > Accounts.
+- On iOS the bundle ID is `eu.wolfgangkluth.Caviardo`. The Mac app has a different one, see the updates of the Mac app above.
+- The build number is the number of commits, so it grows by itself. Apple refuses a second upload with the same version and build number; pass a higher one as the last argument if needed.
+- `App/PrivacyInfo.xcprivacy` is the privacy manifest the App Store asks for. Add to it when the app starts to use another API that Apple wants a reason for.
 
 ## Reporting problems
 

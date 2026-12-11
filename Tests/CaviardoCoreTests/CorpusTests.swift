@@ -1,4 +1,4 @@
-@testable import AutoRedactCore
+@testable import CaviardoCore
 import XCTest
 
 /// Measures the detector against the labelled sample documents in `Corpus/`.
@@ -11,7 +11,7 @@ final class CorpusTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(documents.count, 63)
         let model = try XCTUnwrap(TrainedModel.bundled, "The name model is missing from the package resources.")
 
-        // Measured the way every device can run it: rules plus AutoRedact's own model.
+        // Measured the way every device can run it: rules plus Caviardo's own model.
         var report = CorpusReport()
         let detector = Detector()
         for document in documents {

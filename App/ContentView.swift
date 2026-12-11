@@ -1,4 +1,4 @@
-import AutoRedactCore
+import CaviardoCore
 import SwiftUI
 #if os(iOS)
 import PhotosUI
@@ -52,7 +52,7 @@ struct ContentView: View {
         #if os(iOS)
         NavigationStack {
             phaseView
-                .navigationTitle("AutoRedact")
+                .navigationTitle(Bundle.appName)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     if model.phase != .ready {

@@ -1,18 +1,18 @@
-import AutoRedactCore
+import CaviardoCore
 import SwiftUI
 
 extension DetectionMethod {
     var title: LocalizedStringKey {
         switch self {
         case .systemModel: return "Apple Intelligence"
-        case .trainedModel: return "AutoRedact AI"
+        case .trainedModel: return "\(Bundle.appName) AI"
         }
     }
 
     var explanation: LocalizedStringKey {
         switch self {
         case .systemModel: return "Apple's on-device language model. More accurate, but takes a few seconds per page."
-        case .trainedModel: return "Built into AutoRedact. Faster, but less accurate."
+        case .trainedModel: return "Built into \(Bundle.appName). Faster, but less accurate."
         }
     }
 }

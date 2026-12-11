@@ -2,21 +2,21 @@
 import PackageDescription
 
 let package = Package(
-    name: "AutoRedact",
+    name: "Caviardo",
     defaultLocalization: "en",
     // macOS 26 and iOS 26: the first systems with the on-device language model and the current design.
     platforms: [.macOS("26.0"), .iOS("26.0")],
     products: [
-        .library(name: "AutoRedactCore", targets: ["AutoRedactCore"]),
+        .library(name: "CaviardoCore", targets: ["CaviardoCore"]),
     ],
     targets: [
-        // Shared logic: loading, OCR, detection, export. The app itself lives in AutoRedact.xcodeproj.
-        .target(name: "AutoRedactCore", resources: [.copy("Resources/AutoRedactModel.mlmodelc")]),
+        // Shared logic: loading, OCR, detection, export. The app itself lives in Caviardo.xcodeproj.
+        .target(name: "CaviardoCore", resources: [.copy("Resources/CaviardoModel.mlmodelc")]),
         // Command-line front end for scripting and batch use.
-        .executableTarget(name: "autoredact-cli", dependencies: ["AutoRedactCore"]),
+        .executableTarget(name: "caviardo-cli", dependencies: ["CaviardoCore"]),
         // Local MCP server, so AI assistants can redact a document before reading it.
-        .executableTarget(name: "autoredact-mcp", dependencies: ["AutoRedactCore"]),
+        .executableTarget(name: "caviardo-mcp", dependencies: ["CaviardoCore"]),
         // The labelled sample documents in Corpus/ measure how well the detector works.
-        .testTarget(name: "AutoRedactCoreTests", dependencies: ["AutoRedactCore"], resources: [.copy("Corpus")]),
+        .testTarget(name: "CaviardoCoreTests", dependencies: ["CaviardoCore"], resources: [.copy("Corpus")]),
     ]
 )

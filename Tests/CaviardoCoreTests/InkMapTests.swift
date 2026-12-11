@@ -1,4 +1,4 @@
-@testable import AutoRedactCore
+@testable import CaviardoCore
 import XCTest
 
 final class InkMapTests: XCTestCase {

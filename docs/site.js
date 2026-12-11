@@ -3,7 +3,7 @@
 (function () {
     "use strict";
 
-    var repository = "wollodev/AutoRedact";
+    var repository = "wollodev/Caviardo";
 
     // The marked words of the introduction are black bars until the pointer is over them, which the
     // stylesheet does alone. A touch screen has no pointer to hover with: there the words start out
@@ -30,7 +30,7 @@
         })
         .then(function (release) {
             var image = (release.assets || []).filter(function (asset) {
-                return /^AutoRedact-[0-9.]+\.dmg$/.test(asset.name);
+                return /^Caviardo-[0-9.]+\.dmg$/.test(asset.name);
             })[0];
             // Only a download from this repository's releases is ever put on the button.
             var expected = "https://github.com/" + repository + "/releases/download/";

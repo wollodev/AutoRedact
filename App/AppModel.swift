@@ -1,4 +1,4 @@
-import AutoRedactCore
+import CaviardoCore
 import SwiftUI
 #if os(iOS)
 import PhotosUI

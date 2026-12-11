@@ -1,4 +1,4 @@
-import AutoRedactCore
+import CaviardoCore
 import Foundation
 
 var args = Array(CommandLine.arguments.dropFirst())
@@ -17,7 +17,7 @@ if let option = args.firstIndex(where: { $0 == "--method" || $0 == "--names" }) 
     }
     if choice == .systemModel, !choice.isAvailable {
         // The pipeline falls back by itself. Say so, because the result will differ from what was asked for.
-        FileHandle.standardError.write(Data("Note: Apple Intelligence is not available on this computer. Using AutoRedact's own model instead.\n".utf8))
+        FileHandle.standardError.write(Data("Note: Apple Intelligence is not available on this computer. Using Caviardo's own model instead.\n".utf8))
     }
     method = choice
     args.removeSubrange(option...option + 1)
@@ -25,14 +25,14 @@ if let option = args.firstIndex(where: { $0 == "--method" || $0 == "--names" }) 
 
 guard let first = args.first else {
     print("""
-    Usage: autoredact-cli [--verbose] [--no-text] [--method apple|model] <input.pdf|image> [output.pdf]
+    Usage: caviardo-cli [--verbose] [--no-text] [--method apple|model] <input.pdf|image> [output.pdf]
 
     Writes a redacted PDF and prints how much was redacted.
       --verbose   Also print the redacted values (sensitive!).
       --no-text   Write pictures of the pages only. By default the text of a PDF that has text can
                   still be selected and searched in the result, as far as it is not redacted.
       --method    Which model supports the rules: Apple's on-device language model (apple), which
-                  finds more and is slower, or AutoRedact's own model (model). Default: model.
+                  finds more and is slower, or Caviardo's own model (model). Default: model.
     """)
     exit(64)
 }

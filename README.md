@@ -1,13 +1,13 @@
-<img src="docs/icon.png" alt="AutoRedact app icon" width="128">
+<img src="docs/icon.png" alt="Caviardo app icon" width="128">
 
-# AutoRedact
+# Caviardo
 
-[![Website](https://img.shields.io/badge/website-wollodev.github.io%2FAutoRedact-blue)](https://wollodev.github.io/AutoRedact/)
-[![CI](https://github.com/wollodev/AutoRedact/actions/workflows/ci.yml/badge.svg)](https://github.com/wollodev/AutoRedact/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/wollodev/AutoRedact)](https://github.com/wollodev/AutoRedact/releases/latest)
+[![Website](https://img.shields.io/badge/website-wollodev.github.io%2FCaviardo-blue)](https://wollodev.github.io/Caviardo/)
+[![CI](https://github.com/wollodev/Caviardo/actions/workflows/ci.yml/badge.svg)](https://github.com/wollodev/Caviardo/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/wollodev/Caviardo)](https://github.com/wollodev/Caviardo/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-AutoRedact is an app for macOS and iOS that automatically blacks out personal information in PDFs and scanned documents. Drop in a utility bill, a statement or a letter, and it hides names, addresses, bank details, contact details and ID numbers, while amounts, dates and cost items stay readable.
+Caviardo is an app for macOS and iOS that automatically blacks out personal information in PDFs and scanned documents. Drop in a utility bill, a statement or a letter, and it hides names, addresses, bank details, contact details and ID numbers, while amounts, dates and cost items stay readable.
 
 Everything runs on your device. No document, text or image ever leaves it.
 
@@ -15,7 +15,7 @@ Everything runs on your device. No document, text or image ever leaves it.
   <tr>
     <td align="center">
       <sub>Mac</sub><br>
-      <img src="docs/demo-mac.gif" alt="AutoRedact on the Mac: a document is opened, the personal data in it is marked, one marker is switched off with a click, and the preview shows the rest blacked out" width="720">
+      <img src="docs/demo-mac.gif" alt="Caviardo on the Mac: a document is opened, the personal data in it is marked, one marker is switched off with a click, and the preview shows the rest blacked out" width="720">
     </td>
   </tr>
 </table>
@@ -24,7 +24,7 @@ Everything runs on your device. No document, text or image ever leaves it.
   <tr>
     <td align="center">
       <sub>iPhone</sub><br>
-      <img src="docs/demo-ios.gif" alt="AutoRedact on iPhone: a photo of a page is chosen, the personal data in it is marked and listed, and the preview shows it blacked out" width="300">
+      <img src="docs/demo-ios.gif" alt="Caviardo on iPhone: a photo of a page is chosen, the personal data in it is marked and listed, and the preview shows it blacked out" width="300">
     </td>
   </tr>
 </table>
@@ -35,7 +35,7 @@ Everything runs on your device. No document, text or image ever leaves it.
 
 - **Finds personal data by itself**: names, postal addresses, IBANs and other bank details, phone numbers, e-mail addresses, and labelled numbers such as customer, contract, meter, invoice or tax numbers. Amounts and dates always stay visible.
 - **Finds what is not text, too**: QR codes and barcodes, faces on ID cards, and handwritten signatures.
-- **Two models to choose from**: Apple Intelligence, which is more accurate, or AutoRedact's own small model, which is faster and works on every device. See the [benchmark](docs/benchmark.md).
+- **Two models to choose from**: Apple Intelligence, which is more accurate, or Caviardo's own small model, which is faster and works on every device. See the [benchmark](docs/benchmark.md).
 - **Works on scans and photos**: text is read with on-device OCR, so photos and image-only PDFs work like digital PDFs. On iPhone and iPad you can scan with the camera or pick photos, and a photo of a page is cropped to the page and straightened.
 - **Review before export**: every finding is listed and marked on the page. Click or tap a marker to keep that text visible, click or tap any other text to redact it, or drag on the page to add a redaction of your own.
 - **Real redaction**: the exported PDF is made of page images with the black boxes burned in. Nothing of the original file is carried over, neither its metadata nor anything under a black box.
@@ -53,7 +53,7 @@ Detection is automatic and will miss things or redact too much now and then. **A
 
 ## Download
 
-Get the latest macOS version from the [releases page](https://github.com/wollodev/AutoRedact/releases/latest): download the `.dmg`, open it and drag AutoRedact to Applications. It needs macOS 26 or later, is signed and notarized by Apple, and keeps itself up to date.
+Get the latest macOS version from the [releases page](https://github.com/wollodev/Caviardo/releases/latest): download the `.dmg`, open it and drag Caviardo to Applications. It needs macOS 26 or later, is signed and notarized by Apple, and keeps itself up to date.
 
 The iOS app is not distributed yet. Build it from source, for iOS or iPadOS 26 or later.
 
@@ -62,7 +62,7 @@ The iOS app is not distributed yet. Build it from source, for iOS or iPadOS 26 o
 Both apps are built from one Xcode project. It needs Xcode 26 or later.
 
 ```bash
-open AutoRedact.xcodeproj
+open Caviardo.xcodeproj
 ```
 
 Choose "My Mac", a simulator or your device as the destination and press Run. To run on a real iPhone or iPad, select your development team under Signing & Capabilities first.
@@ -72,7 +72,7 @@ Choose "My Mac", a simulator or your device as the destination and press Run. To
 The command-line tool takes a PDF or an image and writes the redacted PDF. Add `--no-text` to get pictures of the pages only:
 
 ```bash
-swift run autoredact-cli input.pdf output.pdf
+swift run caviardo-cli input.pdf output.pdf
 ```
 
 The MCP server lets Claude redact a document on your Mac before it looks at it. Install it and register it in Claude Code:
@@ -82,7 +82,7 @@ The MCP server lets Claude redact a document on your Mac before it looks at it. 
 ```
 
 ```bash
-claude mcp add --scope user autoredact -- ~/.local/bin/autoredact-mcp
+claude mcp add --scope user caviardo -- ~/.local/bin/caviardo-mcp
 ```
 
 Then give Claude the path of the file, not the file itself: a file that is attached to the chat is sent to Claude as it is, before any tool can run.

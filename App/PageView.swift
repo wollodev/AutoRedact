@@ -1,4 +1,4 @@
-import AutoRedactCore
+import CaviardoCore
 import SwiftUI
 
 extension RedactionCategory {

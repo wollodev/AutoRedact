@@ -1,4 +1,4 @@
-import AutoRedactCore
+import CaviardoCore
 import Foundation
 
 /// A line of text with the sensitive pieces marked: the tokens and one label per token.

@@ -7,12 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A1A1A1A10000000000000002 /* AutoRedactCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1A1A10000000000000003 /* AutoRedactCore */; };
+		A1A1A1A10000000000000002 /* CaviardoCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1A1A10000000000000003 /* CaviardoCore */; };
 		A1A1A1A10000000000000016 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; platformFilters = (macos, ); productRef = A1A1A1A10000000000000017 /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A1A1A1A10000000000000001 /* AutoRedact.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AutoRedact.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1A1A1A10000000000000001 /* Caviardo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Caviardo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1A1A1A1000000000000000E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A1A1A1A10000000000000015 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -30,7 +30,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1A1A1A10000000000000002 /* AutoRedactCore in Frameworks */,
+				A1A1A1A10000000000000002 /* CaviardoCore in Frameworks */,
 				A1A1A1A10000000000000016 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -50,7 +50,7 @@
 		A1A1A1A10000000000000007 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A1A1A1A10000000000000001 /* AutoRedact.app */,
+				A1A1A1A10000000000000001 /* Caviardo.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -67,9 +67,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A1A1A1A10000000000000008 /* AutoRedact */ = {
+		A1A1A1A10000000000000008 /* Caviardo */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A1A1A1A10000000000000009 /* Build configuration list for PBXNativeTarget "AutoRedact" */;
+			buildConfigurationList = A1A1A1A10000000000000009 /* Build configuration list for PBXNativeTarget "Caviardo" */;
 			buildPhases = (
 				A1A1A1A1000000000000000A /* Sources */,
 				A1A1A1A10000000000000005 /* Frameworks */,
@@ -82,13 +82,13 @@
 			fileSystemSynchronizedGroups = (
 				A1A1A1A10000000000000004 /* App */,
 			);
-			name = AutoRedact;
+			name = Caviardo;
 			packageProductDependencies = (
-				A1A1A1A10000000000000003 /* AutoRedactCore */,
+				A1A1A1A10000000000000003 /* CaviardoCore */,
 				A1A1A1A10000000000000017 /* Sparkle */,
 			);
-			productName = AutoRedact;
-			productReference = A1A1A1A10000000000000001 /* AutoRedact.app */;
+			productName = Caviardo;
+			productReference = A1A1A1A10000000000000001 /* Caviardo.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -106,7 +106,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A1A1A1A1000000000000000D /* Build configuration list for PBXProject "AutoRedact" */;
+			buildConfigurationList = A1A1A1A1000000000000000D /* Build configuration list for PBXProject "Caviardo" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -129,7 +129,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A1A1A1A10000000000000008 /* AutoRedact */,
+				A1A1A1A10000000000000008 /* Caviardo */,
 			);
 		};
 /* End PBXProject section */
@@ -208,10 +208,11 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AutoRedact;
+				INFOPLIST_KEY_CFBundleDisplayName = Caviardo;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "AutoRedact uses the camera to scan documents.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Caviardo uses the camera to scan documents.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -220,6 +221,7 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 0.11.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.autoredact.AutoRedact;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphone*]" = eu.wolfgangkluth.Caviardo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -240,10 +242,11 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AutoRedact;
+				INFOPLIST_KEY_CFBundleDisplayName = Caviardo;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "AutoRedact uses the camera to scan documents.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Caviardo uses the camera to scan documents.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -252,6 +255,7 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 0.11.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.autoredact.AutoRedact;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphone*]" = eu.wolfgangkluth.Caviardo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -264,7 +268,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A1A1A1A10000000000000009 /* Build configuration list for PBXNativeTarget "AutoRedact" */ = {
+		A1A1A1A10000000000000009 /* Build configuration list for PBXNativeTarget "Caviardo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1A1A1A10000000000000012 /* Debug */,
@@ -273,7 +277,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A1A1A1A1000000000000000D /* Build configuration list for PBXProject "AutoRedact" */ = {
+		A1A1A1A1000000000000000D /* Build configuration list for PBXProject "Caviardo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1A1A1A10000000000000010 /* Debug */,
@@ -303,9 +307,9 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		A1A1A1A10000000000000003 /* AutoRedactCore */ = {
+		A1A1A1A10000000000000003 /* CaviardoCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = AutoRedactCore;
+			productName = CaviardoCore;
 		};
 		A1A1A1A10000000000000017 /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;

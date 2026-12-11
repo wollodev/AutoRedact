@@ -1,4 +1,4 @@
-import AutoRedactCore
+import CaviardoCore
 import XCTest
 
 final class DetectorTests: XCTestCase {

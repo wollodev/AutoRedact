@@ -30,11 +30,11 @@ jobs:
         run: swift test
       - name: Build macOS app
         run: >
-          xcodebuild -project AutoRedact.xcodeproj -scheme AutoRedact
+          xcodebuild -project Caviardo.xcodeproj -scheme Caviardo
           -destination 'platform=macOS'
           CODE_SIGNING_ALLOWED=NO build
       - name: Build iOS app
         run: >
-          xcodebuild -project AutoRedact.xcodeproj -scheme AutoRedact
+          xcodebuild -project Caviardo.xcodeproj -scheme Caviardo
           -destination 'generic/platform=iOS Simulator'
           CODE_SIGNING_ALLOWED=NO build

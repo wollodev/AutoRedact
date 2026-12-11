@@ -15,7 +15,7 @@ VERSION="${1:?Usage: scripts/package-release.sh <version> [build-number]}"
 BUILD="${2:-1}"
 # Where the releases are published. An installed app asks for the appcast of the latest release there
 # and compares its own build number with the one in it, so the build number must grow with each release.
-RELEASES="https://github.com/wollodev/AutoRedact/releases"
+RELEASES="https://github.com/wollodev/Caviardo/releases"
 # The app only gets an updater when its updates can be signed. See App/Updater.swift.
 FEED_URL=""
 if [ -n "${SPARKLE_PRIVATE_KEY:-}" ]; then
@@ -55,46 +55,46 @@ notarize() {
     fi
 }
 
-echo "Building AutoRedact.app $VERSION ($BUILD), universal"
-if ! xcodebuild -project AutoRedact.xcodeproj -scheme AutoRedact -configuration Release \
+echo "Building Caviardo.app $VERSION ($BUILD), universal"
+if ! xcodebuild -project Caviardo.xcodeproj -scheme Caviardo -configuration Release \
     -destination 'generic/platform=macOS' -derivedDataPath build/release/DerivedData \
     MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" \
     SPARKLE_FEED_URL="$FEED_URL" build > build/release/xcodebuild.log 2>&1; then
     grep -E "error" build/release/xcodebuild.log || tail -30 build/release/xcodebuild.log
     exit 1
 fi
-cp -R build/release/DerivedData/Build/Products/Release/AutoRedact.app build/release/dmg/
+cp -R build/release/DerivedData/Build/Products/Release/Caviardo.app build/release/dmg/
 # Sparkle, the updater, brings helpers of its own. They are signed from the inside out before the app,
 # as its documentation asks: https://sparkle-project.org/documentation/sandboxing/#code-signing
-SPARKLE=build/release/dmg/AutoRedact.app/Contents/Frameworks/Sparkle.framework
+SPARKLE=build/release/dmg/Caviardo.app/Contents/Frameworks/Sparkle.framework
 sign "$SPARKLE/Versions/B/XPCServices/Installer.xpc"
 sign --preserve-metadata=entitlements "$SPARKLE/Versions/B/XPCServices/Downloader.xpc"
 sign "$SPARKLE/Versions/B/Autoupdate" "$SPARKLE/Versions/B/Updater.app"
 sign "$SPARKLE"
-sign build/release/dmg/AutoRedact.app
-codesign --verify --strict --deep build/release/dmg/AutoRedact.app
+sign build/release/dmg/Caviardo.app
+codesign --verify --strict --deep build/release/dmg/Caviardo.app
 ln -s /Applications build/release/dmg/Applications
-hdiutil create -volname "AutoRedact" -srcfolder build/release/dmg -ov -format UDZO "dist/AutoRedact-$VERSION.dmg" > /dev/null
+hdiutil create -volname "Caviardo" -srcfolder build/release/dmg -ov -format UDZO "dist/Caviardo-$VERSION.dmg" > /dev/null
 if [ -n "${SIGNING_IDENTITY:-}" ]; then
-    codesign --force --timestamp --sign "$SIGNING_IDENTITY" "dist/AutoRedact-$VERSION.dmg"
+    codesign --force --timestamp --sign "$SIGNING_IDENTITY" "dist/Caviardo-$VERSION.dmg"
 fi
 
 echo "Building command-line tools, universal"
-swift build -c release --arch arm64 --arch x86_64 --product autoredact-cli > /dev/null
-swift build -c release --arch arm64 --arch x86_64 --product autoredact-mcp > /dev/null
+swift build -c release --arch arm64 --arch x86_64 --product caviardo-cli > /dev/null
+swift build -c release --arch arm64 --arch x86_64 --product caviardo-mcp > /dev/null
 BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
-cp "$BIN/autoredact-cli" "$BIN/autoredact-mcp" build/release/tools/
+cp "$BIN/caviardo-cli" "$BIN/caviardo-mcp" build/release/tools/
 # The model lives in this bundle and must stay next to the tools.
-cp -R "$BIN/AutoRedact_AutoRedactCore.bundle" build/release/tools/
-sign build/release/tools/autoredact-cli build/release/tools/autoredact-mcp
-ditto -c -k build/release/tools "dist/autoredact-tools-$VERSION-macos.zip"
+cp -R "$BIN/Caviardo_CaviardoCore.bundle" build/release/tools/
+sign build/release/tools/caviardo-cli build/release/tools/caviardo-mcp
+ditto -c -k build/release/tools "dist/caviardo-tools-$VERSION-macos.zip"
 
 if [ -n "${SIGNING_IDENTITY:-}" ] && [ -n "${NOTARY_KEY_FILE:-}" ]; then
-    notarize "dist/AutoRedact-$VERSION.dmg"
+    notarize "dist/Caviardo-$VERSION.dmg"
     # The ticket travels with the disk image, so the app also opens on a Mac that is offline.
-    xcrun stapler staple "dist/AutoRedact-$VERSION.dmg"
+    xcrun stapler staple "dist/Caviardo-$VERSION.dmg"
     # A zip cannot carry a ticket; macOS looks the tools up online when they first run.
-    notarize "dist/autoredact-tools-$VERSION-macos.zip"
+    notarize "dist/caviardo-tools-$VERSION-macos.zip"
     touch build/release/notarized
 else
     echo "Not notarized: no signing identity or no notarization key in the environment."
@@ -104,7 +104,7 @@ fi
 # written last: stapling the ticket changed the image. The tools that write it come with Sparkle.
 if [ -n "${SPARKLE_PRIVATE_KEY:-}" ]; then
     mkdir build/release/appcast
-    cp "dist/AutoRedact-$VERSION.dmg" build/release/appcast/
+    cp "dist/Caviardo-$VERSION.dmg" build/release/appcast/
     echo "$SPARKLE_PRIVATE_KEY" | build/release/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_appcast \
         --ed-key-file - --download-url-prefix "$RELEASES/download/v$VERSION/" \
         --link "$RELEASES/latest" --full-release-notes-url "$RELEASES" -o dist/appcast.xml build/release/appcast

@@ -1,4 +1,4 @@
-import AutoRedactCore
+import CaviardoCore
 import SwiftUI
 
 /// Shown while a document is analyzed: a small redaction animation, what the analysis is doing right
