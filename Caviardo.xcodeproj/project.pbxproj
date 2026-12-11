@@ -219,7 +219,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 0.11.0;
+				MARKETING_VERSION = 0.12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.autoredact.AutoRedact;
 				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphone*]" = eu.wolfgangkluth.Caviardo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -253,7 +253,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 0.11.0;
+				MARKETING_VERSION = 0.12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.autoredact.AutoRedact;
 				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphone*]" = eu.wolfgangkluth.Caviardo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
