@@ -2,6 +2,7 @@
 
 # AutoRedact
 
+[![Website](https://img.shields.io/badge/website-wollodev.github.io%2FAutoRedact-blue)](https://wollodev.github.io/AutoRedact/)
 [![CI](https://github.com/wollodev/AutoRedact/actions/workflows/ci.yml/badge.svg)](https://github.com/wollodev/AutoRedact/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/wollodev/AutoRedact)](https://github.com/wollodev/AutoRedact/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
