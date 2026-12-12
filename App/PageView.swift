@@ -35,43 +35,27 @@ struct PagesView: View {
     @Bindable var model: AppModel
     let drawEnabled: Bool
     @State private var viewport = Viewport()
-    #if os(macOS)
-    @State private var zoom: CGFloat = 1
-    @State private var pinchStart: CGFloat?
-    #endif
 
     var body: some View {
-        #if os(iOS)
         // The scroll view reaches under the bars and keeps the pages clear of them itself.
-        ZoomingScrollView(viewport: viewport, oneFingerDraws: drawEnabled) {
-            pageStack
-                .frame(maxWidth: 920)
-                .frame(maxWidth: .infinity)
-                // The height the pages need at this width, whatever height is on offer.
-                .fixedSize(horizontal: false, vertical: true)
-                .coordinateSpace(name: PagesView.pages)
-        }
-        .ignoresSafeArea()
-        .background(background)
+        #if os(iOS)
+        ZoomingScrollView(viewport: viewport, oneFingerDraws: drawEnabled) { content }
+            .ignoresSafeArea()
+            .background(background)
         #else
-        GeometryReader { geo in
-            ScrollView([.vertical, .horizontal]) {
-                pageStack
-                    .frame(width: min(geo.size.width, 920) * zoom)
-                    .frame(minWidth: geo.size.width)
-            }
-            .coordinateSpace(name: PagesView.pages)
-            .onChange(of: geo.size, initial: true) { _, size in viewport.rect = CGRect(origin: .zero, size: size) }
-            .simultaneousGesture(MagnifyGesture()
-                .onChanged { value in
-                    let base = pinchStart ?? zoom
-                    pinchStart = base
-                    zoom = min(5, max(1, base * value.magnification))
-                }
-                .onEnded { _ in pinchStart = nil })
-        }
-        .background(background)
+        ZoomingScrollView(viewport: viewport) { content }
+            .ignoresSafeArea()
+            .background(background)
         #endif
+    }
+
+    private var content: some View {
+        pageStack
+            .frame(maxWidth: 920)
+            .frame(maxWidth: .infinity)
+            // The height the pages need at this width, whatever height is on offer.
+            .fixedSize(horizontal: false, vertical: true)
+            .coordinateSpace(name: PagesView.pages)
     }
 
     // Not a lazy stack: a lazy stack keeps the rows that have scrolled away alive but stops telling
@@ -89,8 +73,7 @@ struct PagesView: View {
         .padding(12)
     }
 
-    /// The coordinates in which the pages and the viewport are measured: the scroll view's visible part
-    /// on the Mac, the unzoomed content on iOS.
+    /// The coordinates in which the pages and the viewport are measured: the unzoomed content.
     static let pages = "pages"
 
     private var background: Color {
