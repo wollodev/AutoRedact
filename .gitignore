@@ -12,3 +12,6 @@ Config/Local.xcconfig
 # Trained models are build products; the one that ships lives in Sources/CaviardoCore/Resources
 Training/Output/
 Training/.build/
+
+# What the App Store page needs (texts, screenshots, notes for App Review) stays on the maintainer's Mac
+AppStore/
